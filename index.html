@@ -1324,7 +1324,7 @@ function holdable(b,f){let t;const hold=on=>{clearTimeout(t);b.classList.toggle(
 holdable($('stop'),()=>send(S.p,now()));holdable($('recall'),()=>setRun(look().lastNo-1,now()+5*MIN));
 $('snd').onclick=()=>setSnd(!snd);$('son').onclick=()=>setSnd(true);
 document.addEventListener('pointerdown',()=>{if(snd)wake().catch(()=>{});awake()});
-const base=()=>location.href.split('#')[0],link=()=>base()+'#'+code;
+const base=()=>location.origin+location.pathname,link=()=>base()+'#'+code;
 const copy=async(s,ok)=>{try{await navigator.clipboard.writeText(s);say(ok)}catch{say('Kopieren ging nicht. Link bitte lange antippen und kopieren.')}};
 $('copy').onclick=()=>copy(link(),'Link für die Boote kopiert.');$('copyl').onclick=()=>copy(location.href,'Leitungs-Link kopiert.');
 $('share').onclick=async()=>{if(!navigator.share)return copy(link(),'Link für die Boote kopiert.');try{await navigator.share({title:'Regatta-Start',text:'Countdown zum Regattastart',url:link()})}catch{}};
