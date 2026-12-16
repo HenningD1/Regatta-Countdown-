@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#071a2c" media="(prefers-color-scheme:dark)">
 <meta name="referrer" content="no-referrer">
 <style>
-:root{color-scheme:light dark;--sky1:#fff;--sky2:#c4e8f9;--ink:#0a1e33;--soft:#3d5166;--sea:#0a4c86;--deep:#083d6d;--card:#1b5a93;--line:#ffffffb3;--on:#fff;--key:#fff;--keyink:#0a1e33;--go1:#d23c1f;--go2:#bd2c12;--last1:#ffd21f;--last2:#ffe784;--lastink:#0a1e33;--hull:#0a1e33;--sail:#fff;--wood:#8a5a34;--ease:cubic-bezier(.22,1,.36,1)}
+:root{color-scheme:light dark;--sky1:#fff;--sky2:#c4e8f9;--ink:#0a1e33;--soft:#3d5166;--sea:#0a4c86;--deep:#083d6d;--card:#1b5a93;--line:#ffffffb3;--on:#fff;--key:#fff;--keyink:#0a1e33;--go1:#d23c1f;--go2:#bd2c12;--last1:#ffd21f;--last2:#ffe784;--lastink:#0a1e33;--hull:#0a1e33;--sail:#fff;--wood:#8a5a34;--pink:#ff4fa3;--pinkd:#d42a7f;--pinkl:#ff8ac4;--ease:cubic-bezier(.22,1,.36,1)}
 @media (prefers-color-scheme:dark){:root{--sky1:#071a2c;--sky2:#0d3350;--ink:#f2f8fc;--soft:#b4c8d8;--sea:#05263f;--deep:#041d31;--card:#0d3856;--key:#1b5078;--keyink:#fff;--last1:#071a2c;--last2:#0d3350;--lastink:#ffd21f;--hull:#dcebf5;--sail:#dcebf5}}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -23,15 +23,18 @@ button:active{transform:scale(.96)}button:disabled{opacity:.5;cursor:default;tra
 .sky{background:linear-gradient(var(--sky1),var(--sky2));padding:8px 16px 0;display:grid;grid-template-rows:auto auto auto 1fr;overflow:hidden}
 .last .sky{background:linear-gradient(var(--last1),var(--last2))}
 header{display:flex;justify-content:space-between;align-items:center;gap:16px}
-h1{font-size:17px;font-weight:600;margin:0}
+h1{font-size:20px;line-height:1.2;font-weight:600;margin:0;overflow-wrap:anywhere}
 #snd{background:none;padding:0 0 0 16px;display:flex;gap:8px;align-items:center;white-space:nowrap}
 #snd svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #snd[aria-pressed=false] .w,#snd[aria-pressed=true] .m{display:none}
 #t{font-weight:700;font-size:min(37vw,30vh,280px);line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;text-align:center;white-space:nowrap}
-#t.long{font-size:min(25vw,26vh,200px)}.last #t{color:var(--lastink)}
+#t.mid{font-size:min(29vw,30vh,240px)}#t.long{font-size:min(21vw,26vh,180px)}.last #t{color:var(--lastink)}
 #ph{text-align:center;margin:0 0 8px;color:var(--soft);font-variant-numeric:tabular-nums}
 #ph b{display:block;font-size:22px;font-weight:600;color:var(--ink)}
 .last #ph,.last #ph b{color:var(--lastink)}
+#ph span{display:block}#ph span:empty{display:none}
+#t span{position:relative;display:inline-block}#t{margin-bottom:24px}
+#t [data-u]::after{content:attr(data-u);position:absolute;left:-20px;right:-20px;top:100%;font-size:16px;line-height:20px;letter-spacing:0;font-weight:500;color:var(--soft)}.last #t [data-u]::after{color:var(--lastink)}
 .intro{font-size:34px;line-height:1.1;font-weight:700;margin:24px auto 8px;max-width:14em;text-align:center;text-wrap:balance}
 #scene{grid-row:4;display:block;width:calc(100% + 32px);margin-inline:-16px;overflow:visible;height:100%;min-height:104px;max-height:200px;align-self:end}
 #sail{transition:transform 1s linear}
@@ -46,9 +49,8 @@ h1{font-size:17px;font-weight:600;margin:0}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .q{background:none;box-shadow:inset 0 0 0 1.500px var(--line);padding:8px 12px}
 .lab{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:24px}
-#undo{background:none;min-height:48px;padding:0;text-decoration:underline;text-underline-offset:4px}
-#stop{position:relative;overflow:hidden}#stop i{position:absolute;inset:0;background:var(--go2);transform:scaleX(0);transform-origin:left;transition:transform 200ms var(--ease)}
-#stop.h i{transform:scaleX(1);transition:transform 1s linear}#stop span{position:relative}
+.h{position:relative;overflow:hidden}.h i{position:absolute;inset:0;background:var(--go2);transform:scaleX(0);transform-origin:left;transition:transform 200ms var(--ease)}
+.h.on i{transform:scaleX(1);transition:transform 1s linear}.h span{position:relative}
 .card{background:var(--card);border-radius:16px;padding:16px;display:grid;gap:16px}
 .card h2,summary{font-size:17px;font-weight:600;margin:0}.card p,.sea p{margin:0}
 #qr{background:#fff;border-radius:12px;padding:8px;width:min(100%,232px);margin:auto}#qr svg{display:block;width:100%}
@@ -57,12 +59,25 @@ summary{cursor:pointer;min-height:48px;display:flex;align-items:center;justify-c
 summary::after{content:"";width:9px;height:9px;border:solid;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform 220ms var(--ease);margin-right:4px}
 details[open] summary::after{transform:rotate(225deg)}
 details.card{padding:0 16px;display:block}details.card>div{display:grid;gap:8px;padding-bottom:16px}
-input[type=time]{background:var(--key);color:var(--keyink);min-height:48px;padding:0 12px;font-size:20px;width:100%;-webkit-appearance:none;appearance:none}
+input[type=text]{background:var(--key);color:var(--keyink);min-height:48px;padding:0 12px;font-size:17px;width:100%}
+input::placeholder{color:inherit;opacity:.68}
+#fin ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+#fin li{display:grid;grid-template-columns:32px minmax(0,1fr) auto 48px;gap:8px;align-items:center}
+#fin li b{font-size:20px;text-align:right;font-variant-numeric:tabular-nums}#fin li time{font-size:17px;font-weight:600;font-variant-numeric:tabular-nums}
+#fin li button{background:none;padding:0}#fin li svg{width:18px;height:18px;display:block;margin:auto;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.lnk{background:none;min-height:48px;padding:0;text-decoration:underline;text-underline-offset:4px}
+#old>div>div{display:grid;gap:8px;padding:8px 0}
+input[type=datetime-local]{background:var(--key);color:var(--keyink);min-height:48px;padding:0 8px;font-size:16px;width:100%;-webkit-appearance:none;appearance:none}
+#plan ol,#plist ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+#plan li{display:grid;grid-template-columns:52px minmax(0,1fr) 40px;gap:8px;align-items:center;min-height:32px}
+#plan li.done{grid-template-columns:56px minmax(0,1fr)}#plan li button{background:none;padding:0}#plan li svg{width:18px;height:18px;display:block;margin:auto;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+#plist li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px}#plist li.next{font-weight:700}
+#plan .go{min-height:48px;font-size:17px;border-radius:12px}#pm:empty{display:none}
 #st{font-size:15px;display:grid;gap:4px}
 #st span{display:flex;gap:8px;align-items:center}#st span::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:#5fe08a}
 #st .w::before{background:none;border:2px solid #ffd21f}
-#say{min-height:24px;text-align:center}
-@media (orientation:landscape) and (max-height:560px){#app{grid-template:auto/1.200fr 1fr;align-items:stretch}.sky{position:sticky;top:0;height:100vh}#t{font-size:min(22vw,50vh)}#t.long{font-size:min(15vw,40vh)}.sea{overflow:auto}}
+#say{min-height:24px}
+@media (orientation:landscape) and (max-height:560px){#app{grid-template:auto/1.200fr 1fr;align-items:stretch}.sky{position:sticky;top:0;height:100vh}#t{font-size:min(22vw,44vh)}#t.mid{font-size:min(17vw,40vh)}#t.long{font-size:min(12.500vw,36vh)}.sea{overflow:auto}}
 @media (prefers-contrast:more){:root{--line:#fff;--soft:var(--ink)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
 </style>
@@ -70,39 +85,57 @@ input[type=time]{background:var(--key);color:var(--keyink);min-height:48px;paddi
 <body>
 <main id="app">
 <section class="sky" aria-label="Countdown">
-<header><h1>Regatta-Start</h1>
+<header><h1 id="h">Regatta-Start</h1>
 <button id="snd" type="button" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="w" d="M16.5 8.500a5 5 0 0 1 0 7M19 6a8.500 8.500 0 0 1 0 12"/><path class="m" d="m17 9.500 5 5m0-5-5 5"/></svg><span id="sndt">Ton aus</span></button></header>
 <p class="intro" data-v="home" hidden>Eine Startzeit für alle Boote</p>
 <div id="t" role="timer" data-v="lead boat" hidden>5:00</div>
-<p id="ph" data-v="lead boat" hidden><b id="p1" aria-live="polite"></b><span id="p2"></span></p>
+<p id="ph" data-v="lead boat" hidden><b id="p1" aria-live="polite"></b><span id="p2"></span><span id="p3"></span></p>
 <svg id="scene" viewBox="0 0 360 120" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
 <g fill="var(--wood)"><path d="M296 78h70v9h-70z"/><path d="M304 84h7v40h-7zM340 84h7v40h-7z"/></g>
 <path d="M318 78V60" stroke="var(--hull)" stroke-width="4"/><path d="m330 48-24 8v4l24 8z" fill="#d23c1f"/><path d="M302 52q-6 6 0 12M295 48q-10 10 0 20" fill="none" stroke="var(--ink)" stroke-width="2.500" stroke-linecap="round"/>
-<path d="m252 112 8-30h4l8 30z" fill="#f26b1d"/><path d="M256.500 97h11l2 7h-15z" fill="#fff"/>
-<g id="sail"><path d="M40 12v78" stroke="var(--hull)" stroke-width="3"/><path d="M44 14q28 34 30 68H44z" fill="var(--sail)" stroke="var(--hull)" stroke-width="2"/><path d="M36 26Q14 54 10 82h26z" fill="#d23c1f"/><path d="M2 90h84q-8 20-22 24H18Q8 106 2 90z" fill="var(--hull)"/></g>
+<g transform="rotate(-5 32 112)"><path d="M12 66v48h40V66z" fill="var(--pink)"/><path d="M42 66v48h10V66z" fill="var(--pinkd)"/><path d="M12 80q20 9 40 0v15q-20 9-40 0z" fill="#fff"/><path d="M42 83.600q5-1.200 10-3.600v15q-5 2.400-10 3.600z" fill="#e3d3dc"/><ellipse cx="32" cy="66" rx="20" ry="6.500" fill="var(--pinkl)"/><ellipse cx="32" cy="66" rx="5" ry="1.800" fill="var(--pinkd)"/></g>
+<g id="sail" style="transform:translate(161px,0)"><path d="M40 12v78" stroke="var(--hull)" stroke-width="3"/><path d="M44 14q28 34 30 68H44z" fill="var(--sail)" stroke="var(--hull)" stroke-width="2"/><path d="M36 26Q14 54 10 82h26z" fill="#d23c1f"/><path d="M2 90h84q-8 20-22 24H18Q8 106 2 90z" fill="var(--hull)"/></g>
 <path d="M-400 112h1160v12H-400z" fill="var(--sea)"/>
 </svg>
 </section>
 <section class="sea" aria-label="Bedienung"><div class="in">
 <div class="grp" data-v="home" hidden>
+<label for="nm0">Name der Regatta (kannst du später ändern)</label><input id="nm0" type="text" maxlength="60" placeholder="z. B. Pfingstregatta" autocomplete="off" enterkeyhint="done">
 <button class="go" id="new" type="button">Regatta anlegen</button>
 <p>Du bekommst einen Link für alle Boote. Wer mitsegelt, braucht hier nichts zu tun und öffnet einfach den Link der Regattaleitung.</p></div>
 
-<div class="grp" data-v="lead" hidden>
+<div class="grp" id="fin" hidden>
+<button class="go" id="plus" type="button">Zieldurchlauf</button>
+<div class="lab"><span id="cnt"></span><button class="lnk" id="undoF" type="button" hidden>Rückgängig</button></div>
+<ol id="list" reversed></ol>
+<div class="two" id="exp" hidden><button class="q" type="button" data-x="share">Ergebnis teilen</button><button class="q" type="button" data-x="csv">Tabelle sichern</button></div>
+<div class="two"><button class="q h" id="recall" type="button"><i></i><span>Neu starten (halten)</span></button><button class="q" id="again" type="button">Nächster Start</button></div></div>
+
+<div class="grp" data-v="lead" id="begin" hidden>
+<button class="q" id="back" type="button" hidden>Zurück zum Zieleinlauf</button>
 <button class="go" id="k5" data-n="5" type="button" disabled>Start in 5 Minuten</button>
-<div class="lab"><span>Oder Restzeit setzen</span><button id="undo" type="button" hidden>Rückgängig</button></div>
+<p>Oder Restzeit setzen</p>
 <div class="keys" id="keys"></div></div>
 
-<div class="grp" data-v="lead" id="run" hidden>
-<div class="two"><button class="q" type="button" id="m1">1 s früher</button><button class="q" type="button" id="p1s">1 s später</button></div>
-<button class="q" id="stop" type="button"><i></i><span>Abbrechen (gedrückt halten)</span></button></div>
+<div class="grp" id="run" hidden>
+<p id="shl">Verschieben</p>
+<div class="keys"><button type="button" data-m="5" disabled><b>+5</b>min</button><button type="button" data-m="10" disabled><b>+10</b>min</button><button type="button" data-m="15" disabled><b>+15</b>min</button><button type="button" data-m="30" disabled><b>+30</b>min</button></div>
+<div class="two" id="sec"><button class="q" type="button" id="m1">1 s früher</button><button class="q" type="button" id="p1s">1 s später</button></div>
+<button class="q h" id="stop" type="button"><i></i><span>Start aussetzen (gedrückt halten)</span></button></div>
 
 <button class="go" data-v="boat" id="son" type="button" hidden>Ton einschalten</button>
-<div class="grp"><p id="say" role="status"></p>
+<div class="grp"><div class="lab"><p id="say" role="status"></p><button class="lnk" id="undo" type="button" hidden>Rückgängig</button></div>
 <div id="st" data-v="lead boat" hidden><span id="net" class="w">Verbinde …</span><span id="clk" class="w">Uhr wird abgeglichen …</span></div></div>
 
-<details class="card" data-v="lead" hidden><summary>Zu fester Uhrzeit starten</summary><div>
-<label for="at">Start um</label><input id="at" type="time"><button class="q" id="atgo" type="button" disabled>Startzeit festlegen</button></div></details>
+<section class="card" id="plist" hidden><h2>Geplante Läufe</h2><ol></ol></section>
+
+<section class="card" id="plan" data-v="lead" hidden><h2>Laufplan</h2><p id="pe">Noch kein Lauf geplant. Trag Datum und Uhrzeit ein, dann sehen alle Boote den Countdown schon jetzt.</p><ol></ol><p id="pm" role="alert"></p>
+<div class="two"><button class="q" id="padd" type="button">Lauf hinzufügen</button><button class="go" id="psend" type="button" disabled>Plan senden</button></div>
+<button class="lnk" id="pclr" type="button" hidden>Plan leeren</button></section>
+
+<div class="grp" data-v="lead" hidden><label for="nm">Name der Regatta</label><input id="nm" type="text" maxlength="60" placeholder="z. B. Pfingstregatta" autocomplete="off" enterkeyhint="done"></div>
+
+<details class="card" id="old" hidden><summary>Frühere Läufe</summary><div></div></details>
 
 <section class="card" data-v="lead" hidden><h2>Link für die Boote</h2><div id="qr" role="img" aria-label="QR-Code mit dem Link für die Boote"></div>
 <div class="two"><button class="q" id="share" type="button">Link teilen</button><button class="q" id="copy" type="button">Link kopieren</button></div>
@@ -1003,14 +1036,25 @@ module.exports = QRCode;
 M["index"]=module.exports})({});
 return M.index})();</script>
 <script>{
-const $=i=>document.getElementById(i),MIN=6e4,HUB='https://ntfy.sh/',RACE=6*36e5;
+const $=i=>document.getElementById(i),MIN=6e4,RACE=6*36e5;
 const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=/g,'');
 const un64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
 const enc=s=>new TextEncoder().encode(s),sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const ALG={name:'ECDSA',namedCurve:'P-256'},SIG={name:'ECDSA',hash:'SHA-256'};
-let view='home',topic='',code='',key=null,pub='',S={t:null,n:0},sayT;
+let view='home',topic='',code='',key=null,pub='',S={n:0,r:'',p:[],h:0},sayT,prep=false;
 const store={get(k){try{return JSON.parse(localStorage.getItem('regatta:'+k))}catch{return null}},set(k,v){try{localStorage.setItem('regatta:'+k,JSON.stringify(v))}catch{}}};
 const say=(s,ms=5000)=>{$('say').textContent=s;clearTimeout(sayT);if(ms)sayT=setTimeout(()=>$('say').textContent='',ms)};
+
+/* ---------- Stand der Regatta ----------
+   n: wann gesendet (der neueste Stand gewinnt), r: Name, p: alle Startzeiten in Reihenfolge, h: ausgesetzt seit.
+   Welcher Lauf gerade dran ist, rechnet jedes Gerät daraus selbst aus. */
+const clean=d=>({n:d.n,r:String(d.r??'').slice(0,60),p:(Array.isArray(d.p)?d.p:[d.t]).filter(Number.isFinite).slice(0,30).sort((a,b)=>a-b),h:Number(d.h)||0});
+const started=t=>t<=now()&&!(S.h&&t>S.h);
+function look(){
+  const i=S.p.findIndex(t=>!started(t)),next=i<0?null:S.p[i],li=(i<0?S.p.length:i)-1,last=li>=0&&now()-S.p[li]<RACE?S.p[li]:null;
+  const soon=next!==null&&!S.h&&(last===null||prep||next-now()<=10*MIN);   // ab 10 Minuten vorher zeigt die Uhr den nächsten Lauf
+  return{i,next,no:i<0?S.p.length+1:i+1,last,lastNo:li+1,soon,a:last!==null&&!soon?{t:last,no:li+1}:next===null?null:S.h?{hold:1,no:i+1}:{t:next,no:i+1}}}
+const lauf=n=>S.p.length>1?'Lauf '+n:'';
 
 /* ---------- Gemeinsame Uhr ----------
    Handy-Uhren gehen oft leicht verschieden. Darum fragt jedes Gerät denselben Zeitdienst. Der nennt nur ganze
@@ -1020,7 +1064,7 @@ const now=()=>Date.now()+offset;
 const limit=(ms,f)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);return f(c.signal).finally(()=>clearTimeout(t))};
 const SOURCES=[
   ()=>limit(4000,async signal=>+/ts=(\d+)/.exec(await(await fetch('https://www.cloudflare.com/cdn-cgi/trace?'+Math.random(),{cache:'no-store',signal})).text())[1]),
-  ()=>new Promise((ok,no)=>{const e=new EventSource(HUB+topic+'/sse'),end=(f,v)=>{clearTimeout(t);e.close();f(v)},t=setTimeout(()=>end(no,Error('timeout')),4000);
+  ()=>new Promise((ok,no)=>{const e=new EventSource('https://ntfy.sh/regatta-uhr/sse'),end=(f,v)=>{clearTimeout(t);e.close();f(v)},t=setTimeout(()=>end(no,Error('timeout')),4000);
     e.addEventListener('open',v=>{if(v.data)end(ok,JSON.parse(v.data).time)});e.onerror=()=>end(no,Error('sse'))})];
 async function syncClock(){
   if(syncing)return;syncing=true;
@@ -1038,42 +1082,62 @@ async function syncClock(){
   }
   syncing=false;status();if(!synced)setTimeout(syncClock,10000)}
 
-/* ---------- Verbindung ---------- */
-let es,beat=0,online=false,sending=false,queue=null;
-const newer=async raw=>{   // nur Nachrichten annehmen, die mit dem Schlüssel dieser Regatta unterschrieben sind
-  try{const m=JSON.parse(raw),p=un64(m.k);
-    if(b64(await crypto.subtle.digest('SHA-256',p)).slice(0,16)!==code)return;
+/* ---------- Verbindung ----------
+   Drei offene MQTT-Server gleichzeitig: Fällt einer aus, reichen die anderen. Jede Nachricht der Leitung ist
+   unterschrieben. Darum darf auch jedes Boot den neuesten Stand weitergeben, wenn ein anderes danach fragt. */
+const HUBS=[['wss://public.cloud.shiftr.io','public','public'],['wss://broker.hivemq.com:8884/mqtt'],['wss://broker.emqx.io:8084/mqtt']];
+let hubs=[],raw='',queue=null,asked=0,heard=0;
+const str=t=>{const b=enc(t);return[b.length>>8,b.length&255,...b]};
+const packet=(h,b)=>{let n=b.length;const l=[];do{const d=n%128;n>>=7;l.push(n?d|128:d)}while(n);return new Uint8Array([h,...l,...b])};
+class Hub{
+  constructor(def){this.def=def;this.wait=1500;this.open()}
+  open(){
+    const[url,user,pass]=this.def;this.ready=false;this.buf=[];this.fresh=0;
+    try{this.ws=new WebSocket(url,'mqtt')}catch{return}
+    const ws=this.ws;ws.binaryType='arraybuffer';this.seen=Date.now();
+    ws.onopen=()=>ws.send(packet(0x10,[...str('MQTT'),4,user?0xC2:2,0,60,...str('r'+Math.random().toString(36).slice(2,14)),...(user?[...str(user),...str(pass)]:[])]));
+    ws.onmessage=e=>{if(ws!==this.ws)return;this.seen=Date.now();this.buf.push(...new Uint8Array(e.data));this.read()};
+    ws.onclose=()=>{if(ws!==this.ws)return;this.ready=false;status();if(!this.off){this.timer=setTimeout(()=>this.open(),this.wait);this.wait=Math.min(this.wait*2,15000)}}}
+  read(){for(;;){
+    let n=0,i=1,m=1;for(;;i++,m*=128){if(i>=this.buf.length)return;n+=(this.buf[i]&127)*m;if(!(this.buf[i]&128))break}
+    if(this.buf.length<i+1+n)return;const h=this.buf[0],b=this.buf.slice(i+1,i+1+n);this.buf.splice(0,i+1+n);const k=h>>4;
+    if(k===2){if(b[1]===0)this.ws.send(packet(0x82,[0,1,...str(topic),0,...str(topic+'/frage'),0]))}
+    else if(k===9){this.ready=true;this.wait=1500;status();if(queue||view==='lead'&&raw)this.put(raw);else this.ask()}
+    else if(k===4&&queue===raw){queue=null;say('An alle Boote gesendet.'+note);note=''}
+    else if(k===3){const l=b[0]<<8|b[1],t=new TextDecoder().decode(new Uint8Array(b.slice(2,2+l))),x=new TextDecoder().decode(new Uint8Array(b.slice(2+l+(h&6?2:0))));
+      t===topic?newer(x,this):answer(this)}}}
+  put(m){if(m&&this.ready)this.ws.send(packet(0x33,[...str(topic),0,7,...enc(m)]))}     // bleibt auf dem Server liegen, wenn er das kann
+  ask(){if(this.ready)this.ws.send(packet(0x30,[...str(topic+'/frage'),...enc('?')]))}
+  ping(){if(Date.now()-this.seen>45000){const w=this.ws;this.ws=null;w?.close();this.open()}else if(this.ready)this.ws.send(new Uint8Array([0xC0,0]))}
+  close(){this.off=true;clearTimeout(this.timer);this.ready=false;this.ws?.close()}}
+const online=()=>hubs.some(h=>h.ready);
+function answer(h){asked=Date.now();if(!raw)return;const at=Date.now();setTimeout(()=>{if(h.fresh<at)h.put(raw)},view==='lead'?50:300+Math.random()*1500)}   // nur antworten, wenn es noch niemand getan hat
+async function newer(x,h){   // nur annehmen, was mit dem Schlüssel dieser Regatta unterschrieben ist
+  try{const m=JSON.parse(x),p=un64(m.k);
+    if(b64(await crypto.subtle.digest('SHA-256',p)).slice(0,16)!==code)throw 0;
     const k=await crypto.subtle.importKey('raw',p,ALG,false,['verify']);
-    if(!await crypto.subtle.verify(SIG,k,un64(m.s),enc(m.d)))return;
-    const d=JSON.parse(m.d);if(!(d.n>S.n)||d.t!==null&&!Number.isFinite(d.t))return;
-    const was=S.t;S={t:d.t,n:d.n};store.set(code,S);
-    if(view==='boat'&&was!==S.t)say(S.t===null?'Die Regattaleitung hat den Start abgebrochen.':'Neue Startzeit von der Regattaleitung.');
-    prev=null;draw()}catch{}};
-async function catchUp(){try{const x=await limit(8000,signal=>fetch(HUB+topic+'/json?poll=1',{cache:'no-store',signal}).then(r=>r.ok?r.text():Promise.reject()));
-  for(const l of x.split('\n'))if(l){const m=JSON.parse(l);if(m.event==='message')await newer(m.message)}}catch{}}
-function connect(){
-  es?.close();es=new EventSource(HUB+topic+'/sse');beat=Date.now();
-  const alive=()=>{beat=Date.now();if(!online){online=true;status()}};
-  es.onopen=()=>{alive();catchUp();flush()};
-  es.addEventListener('keepalive',alive);
-  es.onmessage=e=>{alive();newer(JSON.parse(e.data).message)};
-  es.onerror=()=>{online=false;status();if(es.readyState===2)setTimeout(()=>{if(es.readyState===2)connect()},5000)}}
-async function send(t){
-  if(S.t!==t){old={t:S.t}}
-  S={t,n:Math.max(now(),S.n+1)};store.set(code,S);prev=t===null?null:Math.ceil((t-now())/1000);draw();
-  const d=JSON.stringify({t,n:S.n});
-  queue=JSON.stringify({d,k:pub,s:b64(await crypto.subtle.sign(SIG,key,enc(d)))});
-  flush()}
-async function flush(){
-  if(sending||!queue)return;sending=true;
-  while(queue){const q=queue;say('Wird gesendet …',0);
-    try{const r=await limit(6000,signal=>fetch(HUB+topic,{method:'POST',body:q,signal}));if(!r.ok)throw 0;if(queue===q)queue=null;say('An alle Boote gesendet.')}
-    catch{say('Noch nicht gesendet, kein Netz. Neuer Versuch läuft …',0);await sleep(2000)}}
-  sending=false}
+    if(!await crypto.subtle.verify(SIG,k,un64(m.s),enc(m.d)))throw 0;
+    const d=clean(JSON.parse(m.d));heard=Date.now();
+    if(d.n>=S.n)h.fresh=Date.now();
+    if(!(d.n>S.n))return;
+    const was=S;S=d;raw=x;store.set(code,S);store.set(code+':post',raw);name();
+    if(view==='boat'&&was.p+'|'+was.h!==S.p+'|'+S.h)say(S.h?'Der Start ist verschoben.':S.p.length?'Neue Startzeit von der Regattaleitung.':'');
+    plan();prev=null;draw()}catch{}}
+function connect(){if(hubs.length)return;hubs=HUBS.map(h=>new Hub(h))}
+function disconnect(){for(const h of hubs)h.close();hubs=[]}
+let note='';
+async function send(p,h=0,r=S.r){
+  const turn=p+'|'+h!==S.p+'|'+S.h;
+  if(turn){old={p:S.p,h:S.h};clearTimeout(undoT);$('undo').hidden=false;undoT=setTimeout(()=>$('undo').hidden=true,20000)}
+  S=clean({n:Math.max(now(),S.n+1),r,p,h});store.set(code,S);name();prev=null;plan();draw();await publish()}
+async function publish(){
+  const d=JSON.stringify(S),m=JSON.stringify({d,k:pub,s:b64(await crypto.subtle.sign(SIG,key,enc(d)))});
+  if(JSON.parse(d).n!==S.n)return;raw=queue=m;store.set(code+':post',raw);say('Wird gesendet …',0);for(const h of hubs)h.put(raw)}
+setInterval(()=>{if(queue){if(!online())say('Noch nicht gesendet, kein Netz. Neuer Versuch läuft …',0);for(const h of hubs)h.put(raw)}},4000);
 function status(){
-  $('net').className=online?'':'w';$('net').textContent=online?'Mit der Regatta verbunden':S.t!==null?'Kein Netz, der Countdown läuft weiter':'Kein Netz, neuer Versuch läuft …';
+  const net=online();$('net').className=net?'':'w';$('net').textContent=net?'Mit der Regatta verbunden':look().a?.t?'Kein Netz, der Countdown läuft weiter':'Kein Netz, neuer Versuch läuft …';
   $('clk').className=synced?'':'w';$('clk').textContent=synced?`Uhr abgeglichen, auf ${(Math.max(acc,10)/1000).toFixed(2).replace('.',',')} s genau`:syncing?'Uhr wird abgeglichen …':'Uhr nicht abgeglichen, es gilt die Handy-Uhr';
-  const ready=synced||!syncing;for(const b of document.querySelectorAll('[data-n],#atgo'))b.disabled=!ready}
+  const ready=synced||!syncing;for(const b of document.querySelectorAll('[data-n],[data-m],#recall'))b.disabled=!ready}
 
 /* ---------- Ton ---------- */
 let snd=false,ac;
@@ -1081,68 +1145,161 @@ function tone(f,at,len,vol){const o=ac.createOscillator(),g=ac.createGain(),t=ac
 const horn=l=>{tone(440,0,l,.28);tone(554,0,l,.22)},blip=(n=1)=>{for(let i=0;i<n;i++)tone(980,i*.2,.1,.3)};
 function wake(){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}try{ac??=new(window.AudioContext||window.webkitAudioContext)();return ac.state==='running'?Promise.resolve():ac.resume()}catch{return Promise.reject()}}
 function setSnd(on){snd=on;$('snd').setAttribute('aria-pressed',on);$('sndt').textContent=on?'Ton an':'Ton aus';$('son').hidden=view!=='boat'||on;if(on)wake().then(()=>blip()).catch(()=>{})}
+const TOOT=[300,240,60,0];   // hier tutet die Regattaleitung: 5, 4, 1 Minute und Start
 function signal(s){if(!snd||ac?.state!=='running')return;
-  if(s===0)horn(1.6);else if(s<=240&&s%60===0)horn(s===60?1.2:.6);else if(s===30)blip(2);else if(s<=10)blip();else if(view==='lead'&&s<=243&&s%60<=3)blip()}
+  if(TOOT.includes(s))horn(s===0?1.6:s===60?1.2:.6);else if(s<=10||view==='lead'&&TOOT.some(x=>s>x&&s<=x+3))blip()}
+
+/* ---------- Name und Zieleinlauf ----------
+   Die Zielzeiten verlassen dieses Gerät nicht. Gespeichert wird der Zeitpunkt auf der gemeinsamen Uhr,
+   die gesegelte Zeit ergibt sich daraus minus Startzeit. */
+const name=()=>{$('h').textContent=S.r||'Regatta-Start';document.title=S.r||'Regatta-Start';if(document.activeElement!==$('nm'))$('nm').value=S.r};
+let runs=[],undoFT,before=null,cur=null;
+const saveRuns=()=>store.set(code+':laeufe',runs),run=()=>runs.find(x=>x.start===cur);
+const dur=ms=>fmt(Math.floor(ms/1000))+','+Math.floor(ms%1000/100);
+const day=t=>{const d=new Date(t);return two(d.getDate())+'.'+two(d.getMonth()+1)+'.'+d.getFullYear()};
+function finishes(){
+  const x=run(),f=x?.f||[];
+  $('cnt').textContent=f.length?f.length+(f.length===1?' Boot im Ziel':' Boote im Ziel'):'Noch kein Boot im Ziel';
+  $('list').replaceChildren(...f.map((e,i)=>{const li=document.createElement('li');
+    li.innerHTML=`<b>${i+1}.</b><input type="text" maxlength="60" autocomplete="off" autocapitalize="characters" enterkeyhint="done" placeholder="Segelnr. oder Name" aria-label="Segelnummer oder Name, Platz ${i+1}"><time>${dur(e.at-x.start)}</time><button type="button" aria-label="Platz ${i+1} löschen"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="m3 3 12 12M15 3 3 15"/></svg></button>`;
+    const n=li.children[1];n.value=e.name;n.oninput=()=>{e.name=n.value;saveRuns()};n.onkeydown=k=>{if(k.key==='Enter')n.blur()};
+    li.lastChild.onclick=()=>change(()=>x.f.splice(i,1));return li}).reverse());
+  $('exp').hidden=!f.length;
+  const past=runs.filter(x=>x.f.length&&x.start!==cur);$('old').hidden=view!=='lead'||!past.length;
+  $('old').lastElementChild.replaceChildren(...past.map(x=>{const d=document.createElement('div');
+    d.innerHTML='<p></p><div class="two"><button class="q" type="button">Teilen</button><button class="q" type="button">Tabelle sichern</button></div><button class="lnk" type="button">Diesen Lauf löschen</button>';
+    d.firstChild.textContent=`${x.title||'Regatta'}${x.no?', Lauf '+x.no:''}, ${day(x.start)}, ${clockSync(x.start)}, ${x.f.length} im Ziel`;
+    const[a,b,c]=d.querySelectorAll('button');a.onclick=()=>shareRun(x);b.onclick=()=>csv(x);
+    c.onclick=()=>{if(confirm('Diesen Lauf mit allen Zeiten endgültig löschen?')){runs=runs.filter(y=>y!==x);saveRuns();finishes()}};return d}))}
+function change(f){before=JSON.stringify(runs);f();saveRuns();finishes();clearTimeout(undoFT);$('undoF').hidden=false;undoFT=setTimeout(()=>$('undoF').hidden=true,10000)}
+const shareRun=async x=>{const s=[`${x.title||'Regatta'}${x.no?', Lauf '+x.no:''}, Start ${day(x.start)} ${clockSync(x.start)}`,...x.f.map((e,i)=>`${i+1}. ${e.name||'ohne Namen'}  ${dur(e.at-x.start)}`)].join('\n');
+  if(!navigator.share)return copy(s,'Ergebnis kopiert.');try{await navigator.share({text:s})}catch{}};
+const csv=x=>{const q=v=>'"'+String(v).replace(/^([=+\-@])/,"'$1").replace(/"/g,'""')+'"',a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob(['\ufeff'+[['Regatta','Lauf','Datum','Start','Platz','Segelnummer oder Name','Gesegelte Zeit','Zieleinlauf'],...x.f.map((e,i)=>[x.title,x.no||'',day(x.start),clockSync(x.start).slice(0,8),i+1,e.name,dur(e.at-x.start),clockSync(e.at).slice(0,8)])].map(l=>l.map(q).join(';')).join('\r\n')],{type:'text/csv'}));
+  a.download=`${(x.title||'Regatta').replace(/[^\p{L}\p{N} _-]/gu,'')}${x.no?' Lauf '+x.no:''} ${day(x.start)}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e4)};
 
 /* ---------- Anzeige ---------- */
-let prev=null,tickT,old=null,undoT,lock;
+let prev=null,prevT=null,tickT,old=null,undoT,lock;
 const two=n=>String(n).padStart(2,'0'),fmt=s=>{const h=Math.floor(s/3600),m=Math.floor(s/60)%60;return(h?h+':'+two(m):m)+':'+two(s%60)};
 const clockSync=t=>{const d=new Date(t);return two(d.getHours())+':'+two(d.getMinutes())+':'+two(d.getSeconds())+' Uhr'};
+function digits(x){   // Einheiten stehen klein unter den Ziffern
+  const t=$('t');if(t.dataset.x===x)return;t.dataset.x=x;const g=x.split(':'),u=['Std.','Min.','Sek.'].slice(-g.length);
+  if(g.length===1){t.textContent=x;t.setAttribute('aria-label',x);return}
+  t.innerHTML=g.map((v,i)=>`<span data-u="${u[i]}">${v}</span>`).join('<span>:</span>');t.setAttribute('aria-label',g.map((v,i)=>+v+' '+['Stunden','Minuten','Sekunden'].slice(-g.length)[i]).join(' '))}
+const at=t=>{const d=new Date(t),s=d.getSeconds();return two(d.getHours())+':'+two(d.getMinutes())+(s?':'+two(s):'')+' Uhr'},date=t=>['So','Mo','Di','Mi','Do','Fr','Sa'][new Date(t).getDay()]+' '+day(t);
+const when=t=>date(t)+', '+at(t);
+const long=s=>s>=172800?Math.floor(s/86400)+' Tage':fmt(s);
 function draw(){
   clearTimeout(tickT);if(view==='home')return;
-  const run=S.t!==null&&now()-S.t<RACE,ms=run?S.t-now():0,r=Math.ceil(ms/1000),past=run&&ms<=0;
-  const txt=!run?'5:00':past?fmt(Math.floor(-ms/1000)):fmt(r);
-  $('t').textContent=txt;$('t').hidden=!run&&view==='boat';$('t').className=txt.length>5?'long':'';
-  const p=!run?(view==='lead'?'Bereit':'Warte auf die Startzeit'):past?'Gestartet':r<=60?'Letzte Minute':'Bis zum Start';
+  if(look().last!==cur){cur=look().last;prep=false;finishes()}
+  const L=look(),a=L.a,lead=view==='lead',on=!!a?.t,ms=on?a.t-now():0,r=Math.ceil(ms/1000),past=on&&ms<=0,n=a?lauf(a.no):'';
+  const txt=!on?'5:00':past?fmt(Math.floor(-ms/1000)):long(r);
+  digits(txt);$('t').hidden=!on&&!(lead&&!a);$('t').className=txt.length>5?'long':txt.length>4?'mid':'';
+  const p=!a?(lead?'Bereit':'Warte auf die Startzeit'):a.hold?(n||'Start')+' verschoben':past?(n?n+' gestartet':'Gestartet'):(n?n+': ':'')+'Start um '+at(a.t);
   if($('p1').textContent!==p)$('p1').textContent=p;
-  const next=r%60,at=r-next;
-  $('p2').textContent=!run?(view==='lead'?'Tippe genau dann, wenn du tutest.':'Sie erscheint hier von selbst.'):past?'Start war um '+clockSync(S.t)
-    :view==='lead'&&r<=300?(next===0||next===59?'Jetzt tuten':`Tuten bei ${fmt(at)} in ${fmt(next)}`):'Start um '+clockSync(S.t);
-  $('app').className=run&&!past&&r<=60?'last':'';
-  $('run').hidden=view!=='lead'||!run;
-  $('m1').hidden=$('p1s').hidden=past;
-  $('sail').style.transform=`translateX(${!run?8:past?190:Math.round(8+158*(1-Math.min(Math.max(ms,0),3e5)/3e5))}px)`;
-  if(run){const c=past?0:r;if(prev!==null&&c<prev&&prev-c<=2)signal(c);prev=c;tickT=setTimeout(draw,((ms%1000)+1000)%1000+3)}else prev=null}
+  const z=TOOT.find(x=>x<=r);
+  $('p2').textContent=!a?(lead?'Tippe genau dann, wenn du tutest, oder plane unten feste Zeiten.':'Sie erscheint hier von selbst.')
+    :a.hold?(lead?'Verschieben oder eine neue Zeit setzen, dann geht es weiter.':'Die neue Startzeit folgt und erscheint hier von selbst.')
+    :past?(L.next===null?'':S.h?`Lauf ${L.no} ist verschoben`:`Nächster Start: Lauf ${L.no}, ${when(L.next)}, noch ${long(Math.ceil((L.next-now())/1000))}`)
+    :lead&&r<=900?(TOOT.some(x=>r===x||r===x-1)?'Jetzt tuten':`Tuten ${z?`bei ${z/60} ${z===60?'Minute':'Minuten'} Restlaufzeit`:'zum Start'}, in ${r-z<60?r-z+' s':fmt(r-z)+' min'}`):r<=60?'Letzte Minute':'';
+  $('p3').textContent=on?(past?'Start war '+when(a.t):date(a.t)):'';
+  $('app').className=on&&!past&&r<=60?'last':'';
+  const fin=lead&&L.last!==null&&!prep,beg=lead&&(L.last===null||prep||L.soon);
+  $('fin').hidden=!fin;$('back').hidden=!(prep&&L.last!==null);$('begin').hidden=!beg;$('run').hidden=!lead||L.next===null||!beg&&!S.h;$('stop').hidden=!!S.h;$('sec').hidden=!L.soon;
+  const k=(S.p.length?`Lauf ${L.no}: `:'')+'Start in 5 Minuten';if($('k5').textContent!==k)$('k5').textContent=k;
+  $('shl').textContent=S.p.length>L.no?`Lauf ${L.no} und alle folgenden verschieben`:'Start verschieben';
+  $('sail').style.transform=(k=>`translate(${205-44*k}px,${112-112*k}px) scale(${k})`)(on&&!past?+(1-.45*Math.min(ms,3e5)/3e5).toFixed(3):1);   // das Boot kommt aus der Ferne auf die Linie zwischen Tonne und Steg zu
+  list(L);
+  if(on){const c=past?0:r;if(a.t!==prevT){prevT=a.t;prev=null}if(prev!==null&&c<prev&&prev-c<=2)signal(c);prev=c;tickT=setTimeout(draw,((ms%1000)+1000)%1000+3)}else prev=null}
+let listKey='';
+function list(L){   // Übersicht für die Boote
+  const key=view+S.p+'|'+S.h+'|'+L.i;if(key===listKey)return;listKey=key;if(view==='lead')plan();
+  $('plist').hidden=view!=='boat'||S.p.length<2;
+  $('plist').lastElementChild.replaceChildren(...S.p.map((t,i)=>{const li=document.createElement('li'),b=document.createElement('span'),c=document.createElement('span');
+    b.textContent='Lauf '+(i+1);const done=L.i<0||i<L.i;c.textContent=!done&&S.h?'verschoben':when(t)+(done?', gestartet':'');if(i===L.i)li.className='next';li.append(b,c);return li}))}
+
+/* ---------- Laufplan der Regattaleitung ---------- */
+let draft=[],dirty=false;
+const local=t=>{const d=new Date(t);return d.getFullYear()+'-'+two(d.getMonth()+1)+'-'+two(d.getDate())+'T'+two(d.getHours())+':'+two(d.getMinutes())};
+function plan(force){
+  if(view!=='lead'||dirty&&!force)return;
+  const done=S.p.filter(started);if(!dirty)draft=S.p.filter(t=>!started(t)).map(t=>({t,v:local(t)}));
+  $('plan').querySelector('ol').replaceChildren(...done.map((t,i)=>{const li=document.createElement('li'),b=document.createElement('span'),c=document.createElement('span');li.className='done';b.textContent='Lauf '+(i+1);c.textContent=when(t)+', gestartet';li.append(b,c);return li}),
+    ...draft.map((d,i)=>{const no=done.length+i+1,li=document.createElement('li');
+      li.innerHTML=`<span>Lauf ${no}</span><input type="datetime-local" aria-label="Datum und Uhrzeit von Lauf ${no}"><button type="button" aria-label="Lauf ${no} entfernen"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="m3 3 12 12M15 3 3 15"/></svg></button>`;
+      const n=li.children[1];n.value=d.v;n.oninput=()=>{d.v=n.value;touch()};li.lastChild.onclick=()=>{draft.splice(i,1);touch();plan(true)};return li}));
+  $('pe').hidden=!!(done.length+draft.length);$('pclr').hidden=!S.p.length;$('psend').disabled=!dirty;$('psend').textContent=dirty?'Plan senden':S.p.length?'Plan gesendet':'Plan senden'}
+function touch(){dirty=true;$('pm').textContent='';$('psend').disabled=false;$('psend').textContent='Plan senden'}
+$('padd').onclick=()=>{const l=draft.at(-1),t=l&&Date.parse(l.v)?Date.parse(l.v)+60*MIN:Math.ceil((Math.max(now(),S.p.at(-1)||0)+30*MIN)/(30*MIN))*30*MIN;
+  if(S.p.length+draft.length>=30)return;draft.push({t:null,v:local(t)});touch();plan(true)};
+$('psend').onclick=()=>{
+  const done=S.p.filter(started),ts=[];
+  for(const[i,d]of draft.entries()){const t=d.t!==null&&d.v===local(d.t)?d.t:new Date(d.v).getTime(),no='Lauf '+(done.length+i+1);
+    if(!Number.isFinite(t)){$('pm').textContent=`Bei ${no} fehlt Datum oder Uhrzeit.`;return}
+    if(t<=now()){$('pm').textContent=`${no} liegt in der Vergangenheit. Bitte Datum und Uhrzeit prüfen.`;return}
+    ts.push(t)}
+  if(new Set(ts).size<ts.length){$('pm').textContent='Zwei Läufe haben dieselbe Startzeit.';return}
+  dirty=false;send([...done,...ts])};
+$('pclr').onclick=()=>{if(confirm('Alle Läufe aus dem Plan entfernen? Gestoppte Zielzeiten bleiben erhalten.')){dirty=false;send([])}};
+
 async function awake(){if(view==='home'||document.hidden||lock&&!lock.released)return;try{lock=await navigator.wakeLock.request('screen')}catch{}}
-function offerUndo(){clearTimeout(undoT);$('undo').hidden=false;undoT=setTimeout(()=>$('undo').hidden=true,10000)}
 
 /* ---------- Bedienung ---------- */
 $('keys').innerHTML=[4,3,2,1].map(n=>`<button type="button" id="k${n}" data-n="${n}" aria-label="Start in ${n} Minuten" disabled><b>${n}</b>min</button>`).join('');
-for(const b of document.querySelectorAll('[data-n]'))b.onclick=()=>{const had=S.t!==null&&S.t>now();send(now()+b.dataset.n*MIN);had?offerUndo():$('undo').hidden=true};
-$('undo').onclick=()=>{if(old)send(old.t);$('undo').hidden=true};
-$('m1').onclick=()=>send(S.t-1000);$('p1s').onclick=()=>send(S.t+1000);
-$('atgo').onclick=()=>{const v=$('at').value;if(!v)return say('Bitte erst eine Uhrzeit wählen.');
-  const d=new Date(now()),[h,m]=v.split(':');d.setHours(+h,+m,0,0);if(d<=now())return say('Diese Uhrzeit ist heute schon vorbei.');send(+d)};
-let holdT;const hold=on=>{clearTimeout(holdT);$('stop').classList.toggle('h',on);if(on)holdT=setTimeout(()=>{hold(false);send(null);offerUndo()},1000)};
-$('stop').onpointerdown=e=>{if(e.button===0)hold(true)};for(const n of['pointerup','pointerleave','pointercancel'])$('stop').addEventListener(n,()=>hold(false));
-$('stop').onkeydown=e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat)hold(true)};$('stop').onkeyup=()=>hold(false);$('stop').oncontextmenu=e=>e.preventDefault();
+// Einen Lauf neu setzen. Verspätet er sich deutlich, rutschen die folgenden Läufe in 5-Minuten-Schritten mit.
+function setRun(i,t){
+  const p=[...S.p],was=p[i],k=was===undefined?0:Math.max(0,Math.round((t-was)/(5*MIN))*5*MIN);p[i]=t;
+  for(let j=i+1;j<p.length;j++)p[j]=Math.max(p[j]+k,p[j-1]+5*MIN);
+  note=k&&i<p.length-1?` Folgende Läufe rutschen um ${k/MIN} min mit.`:'';dirty=false;send(p)}
+for(const b of document.querySelectorAll('[data-n]'))b.onclick=()=>setRun(look().no-1,now()+b.dataset.n*MIN);
+for(const b of document.querySelectorAll('[data-m]'))b.onclick=()=>{const L=look(),m=b.dataset.m*MIN;if(L.next===null)return;
+  if(L.next+m<=now())return say('Auch diese Zeit ist schon vorbei. Bitte weiter verschieben oder im Laufplan neu setzen.');
+  dirty=false;send(S.p.map((t,j)=>j<L.i?t:t+m))};
+$('plus').onclick=()=>{const at=now();if(!run())runs.unshift({start:cur,title:S.r,no:look().lastNo,f:[]});change(()=>run().f.push({at,name:''}));navigator.vibrate?.(40);if(snd)blip()};
+$('undoF').onclick=()=>{runs=JSON.parse(before);saveRuns();finishes();$('undoF').hidden=true};
+$('back').onclick=()=>{prep=false;draw()};
+$('again').onclick=()=>{prep=true;draw();scrollTo({top:0})};
+for(const b of document.querySelectorAll('[data-x]'))b.onclick=()=>(b.dataset.x==='csv'?csv:shareRun)(run());
+$('nm').onkeydown=$('nm0').onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
+$('nm').onchange=()=>{const v=$('nm').value.trim();if(v===S.r)return;const x=run();if(x){x.title=v;saveRuns()}send(S.p,S.h,v)};
+$('undo').onclick=()=>{if(old){dirty=false;send(old.p,old.h).catch(()=>{})}$('undo').hidden=true};
+const nudge=d=>{const L=look();if(L.soon&&L.next+d>now()+1000)send(S.p.map((t,j)=>j===L.i?t+d:t))};$('m1').onclick=()=>nudge(-1000);$('p1s').onclick=()=>nudge(1000);
+// Was einen Start umwirft, braucht 1 Sekunde Halten
+function holdable(b,f){let t;const hold=on=>{clearTimeout(t);b.classList.toggle('on',on&&!b.disabled);if(on&&!b.disabled)t=setTimeout(()=>{hold(false);f()},1000)};
+  b.onpointerdown=e=>{if(e.button===0)hold(true)};for(const n of['pointerup','pointerleave','pointercancel'])b.addEventListener(n,()=>hold(false));
+  b.onkeydown=e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat)hold(true)};b.onkeyup=()=>hold(false);b.oncontextmenu=e=>e.preventDefault()}
+holdable($('stop'),()=>send(S.p,now()));holdable($('recall'),()=>setRun(look().lastNo-1,now()+5*MIN));
 $('snd').onclick=()=>setSnd(!snd);$('son').onclick=()=>setSnd(true);
 document.addEventListener('pointerdown',()=>{if(snd)wake().catch(()=>{});awake()});
 const base=()=>location.href.split('#')[0],link=()=>base()+'#'+code;
 const copy=async(s,ok)=>{try{await navigator.clipboard.writeText(s);say(ok)}catch{say('Kopieren ging nicht. Link bitte lange antippen und kopieren.')}};
 $('copy').onclick=()=>copy(link(),'Link für die Boote kopiert.');$('copyl').onclick=()=>copy(location.href,'Leitungs-Link kopiert.');
 $('share').onclick=async()=>{if(!navigator.share)return copy(link(),'Link für die Boote kopiert.');try{await navigator.share({title:'Regatta-Start',text:'Countdown zum Regattastart',url:link()})}catch{}};
-$('new').onclick=async()=>{const k=await crypto.subtle.generateKey(ALG,true,['sign']),j=await crypto.subtle.exportKey('jwk',k.privateKey);location.hash='L.'+[j.d,j.x,j.y].join('.')};
+$('new').onclick=async()=>{const k=await crypto.subtle.generateKey(ALG,true,['sign']),j=await crypto.subtle.exportKey('jwk',k.privateKey);fresh=$('nm0').value.trim();navigator.storage?.persist?.().catch(()=>{});location.hash='L.'+[j.d,j.x,j.y].join('.')};
 
 /* ---------- Start ---------- */
+let fresh='';
 async function boot(){
-  const h=location.hash.slice(1);es?.close();es=null;online=false;S={t:null,n:0};view='home';
+  const h=location.hash.slice(1);disconnect();S={n:0,r:'',p:[],h:0};raw='';cur=null;dirty=false;listKey='';queue=null;prep=false;runs=[];view='home';name();
   if(h.startsWith('L.'))try{const[,d,x,y]=h.split('.'),jwk={kty:'EC',crv:'P-256',d,x,y,ext:true};
     key=await crypto.subtle.importKey('jwk',jwk,ALG,false,['sign']);const raw=new Uint8Array([4,...un64(x),...un64(y)]);
     pub=b64(raw);code=b64(await crypto.subtle.digest('SHA-256',raw)).slice(0,16);view='lead'}catch{say('Dieser Leitungs-Link ist unvollständig.',0)}
   else if(/^[\w-]{16}$/.test(h)){code=h;view='boat'}
   else if(h)say('Dieser Link ist unvollständig. Bitte noch einmal vollständig kopieren.',0);
   for(const e of document.querySelectorAll('[data-v]'))e.hidden=!e.dataset.v.split(' ').includes(view);
-  $('snd').hidden=view==='home';$('son').hidden=view!=='boat'||snd;$('run').hidden=true;
+  $('snd').hidden=view==='home';$('son').hidden=view!=='boat'||snd;for(const i of['run','fin','old','plist','undo'])$(i).hidden=true;
   if(view==='home')return;
-  topic='regatta-'+code;S=store.get(code)||S;
+  topic='regatta-start/'+code;raw=store.get(code+':post')||'';S=clean({...S,...store.get(code)});runs=store.get(code+':laeufe')||[];name();finishes();plan();
   if(view==='lead'){$('url').textContent=link();try{const q=new QRCode(-1,1);q.addData(link());q.make();const n=q.getModuleCount();let p='';for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.isDark(y,x))p+=`M${x+2} ${y+2}h1v1h-1z`;
     $('qr').innerHTML=`<svg viewBox="0 0 ${n+4} ${n+4}" shape-rendering="crispEdges"><path d="${p}" fill="#000"/></svg>`}catch{$('qr').hidden=true}}
-  draw();connect();awake();syncClock();status()}
+  draw();connect();awake();syncClock();status();if(view==='lead'&&fresh){send([],0,fresh);fresh=''}}
 addEventListener('hashchange',boot);
-addEventListener('online',()=>view!=='home'&&connect());addEventListener('offline',()=>{online=false;status()});
-document.addEventListener('visibilitychange',()=>{if(document.hidden||view==='home')return;prev=null;draw();connect();awake();syncClock()});
-setInterval(()=>{if(view==='home'||document.hidden)return;if(Date.now()-beat>12e4)connect();if(Date.now()-synced>3e5)syncClock()},15000);
+// Nur die sichtbare Seite hält die Verbindung. Im Hintergrund ruht sie und holt beim Öffnen alles nach.
+addEventListener('online',()=>{if(view!=='home'&&!document.hidden){disconnect();connect()}});addEventListener('offline',()=>{disconnect();status()});
+document.addEventListener('visibilitychange',()=>{if(view==='home')return;if(document.hidden){disconnect();return}prev=null;draw();connect();status();awake();syncClock()});
+setInterval(()=>{if(view==='home'||document.hidden)return;for(const h of hubs)h.ping();
+  if(view==='boat'&&Date.now()-Math.max(heard,asked)>25000){asked=Date.now();for(const h of hubs)h.ask()}
+  if(Date.now()-synced>3e5)syncClock()},15000);
 boot();
 }</script>
 </body>
