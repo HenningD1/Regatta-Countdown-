@@ -7,13 +7,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#071a2c" media="(prefers-color-scheme:dark)">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-phb1rF7hsV480u0xi0HAp81mWHudUAR4pxt+sNgHpag=' 'sha256-aVlkpzlDUq4dOyFcLlTQI4OCxURxiop4/Cfa4+PlvA0=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/; worker-src 'self' blob:; style-src 'unsafe-inline'; img-src 'self' blob: data:; media-src blob:; font-src data:; manifest-src 'self'; connect-src 'self' blob: data: wss://public.cloud.shiftr.io wss://broker.hivemq.com:8884 wss://broker.emqx.io:8084 https://www.cloudflare.com https://ntfy.sh https://cdn.jsdelivr.net/npm/; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-phb1rF7hsV480u0xi0HAp81mWHudUAR4pxt+sNgHpag=' 'sha256-MAwZpXP9RP+Q4XrvMqgg8UlWHthsQUy1bSLQB/C8Ss8=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/; worker-src 'self' blob:; style-src 'unsafe-inline'; img-src 'self' blob: data:; media-src blob:; font-src data:; manifest-src 'self'; connect-src 'self' blob: data: wss://public.cloud.shiftr.io wss://broker.hivemq.com:8884 wss://broker.emqx.io:8084 https://www.cloudflare.com https://ntfy.sh https://cdn.jsdelivr.net/npm/; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Regatta">
 <link rel="apple-touch-icon" href="icon.png"><link rel="icon" type="image/png" href="icon.png">
 <style>
-:root{color-scheme:light dark;--sky1:#fff;--sky2:#c4e8f9;--ink:#0a1e33;--soft:#3d5166;--sea:#0a4c86;--deep:#083d6d;--card:#1b5a93;--line:#ffffffb3;--on:#fff;--key:#fff;--keyink:#0a1e33;--go1:#d23c1f;--go2:#bd2c12;--last1:#ffd21f;--last2:#ffe784;--lastink:#0a1e33;--hull:#0a1e33;--sail:#fff;--wood:#8a5a34;--pink:#ff4fa3;--pinkd:#d42a7f;--pinkl:#ff8ac4;--ease:cubic-bezier(.22,1,.36,1)}
-@media (prefers-color-scheme:dark){:root{--sky1:#071a2c;--sky2:#0d3350;--ink:#f2f8fc;--soft:#b4c8d8;--sea:#05263f;--deep:#041d31;--card:#0d3856;--key:#1b5078;--keyink:#fff;--last1:#071a2c;--last2:#0d3350;--lastink:#ffd21f;--hull:#dcebf5;--sail:#dcebf5}}
+:root{color-scheme:light dark;--pau1:#e3f6e9;--pau2:#a5dcbd;--sky1:#fff;--sky2:#c4e8f9;--ink:#0a1e33;--soft:#3d5166;--sea:#0a4c86;--deep:#083d6d;--card:#1b5a93;--line:#ffffffb3;--on:#fff;--key:#fff;--keyink:#0a1e33;--go1:#d23c1f;--go2:#bd2c12;--last1:#ffd21f;--last2:#ffe784;--lastink:#0a1e33;--hull:#0a1e33;--sail:#fff;--wood:#8a5a34;--pink:#ff4fa3;--pinkd:#d42a7f;--pinkl:#ff8ac4;--ease:cubic-bezier(.22,1,.36,1)}
+@media (prefers-color-scheme:dark){:root{--pau1:#0a241a;--pau2:#15503a;--sky1:#071a2c;--sky2:#0d3350;--ink:#f2f8fc;--soft:#b4c8d8;--sea:#05263f;--deep:#041d31;--card:#0d3856;--key:#1b5078;--keyink:#fff;--last1:#071a2c;--last2:#0d3350;--lastink:#ffd21f;--hull:#dcebf5;--sail:#dcebf5}}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--sea);color:var(--ink);font:500 17px/1.4 -apple-system,system-ui,"Segoe UI",Roboto,sans-serif;overflow-x:clip;touch-action:manipulation;-webkit-text-size-adjust:100%}
@@ -25,6 +25,7 @@ button:active{transform:scale(.96)}button:disabled{opacity:.5;cursor:default;tra
 :focus-visible{outline:3px solid currentColor;outline-offset:2px}
 .sky{background:linear-gradient(var(--sky1),var(--sky2));padding:calc(8px + var(--st)) var(--sr) 0 var(--sl);display:grid;grid-template-rows:auto auto auto auto auto 1fr;overflow:hidden}
 :root.red{--sky1:#d4122f;--sky2:#d4122f;--last1:#d4122f;--last2:#d4122f;--sea:#b00e26;--deep:#b00e26;--card:#8c0b1e;--lastink:#fff;--ink:#fff;--soft:#fff;--go1:#7d0a1a;--go2:#6b0816;--hull:#0a1e33;--sail:#fff}
+.pause .sky{background:linear-gradient(var(--pau1),var(--pau2))}
 .last .sky{background:linear-gradient(var(--last1),var(--last2))}
 header{display:flex;justify-content:space-between;align-items:center;gap:16px}
 h1{font-size:20px;line-height:1.2;font-weight:600;margin:0;overflow-wrap:anywhere}
@@ -50,7 +51,7 @@ h1{font-size:20px;line-height:1.2;font-weight:600;margin:0;overflow-wrap:anywher
 .keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .keys button{background:var(--key);color:var(--keyink);min-height:64px;font-size:15px;line-height:1.1;font-weight:500}
 .keys b{display:block;font-size:26px;font-weight:700}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.keys.three{grid-template-columns:repeat(3,minmax(0,1fr))}.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .q{background:none;box-shadow:inset 0 0 0 1.500px var(--line);padding:8px 12px}
 .lab{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:24px}
 .h{position:relative;overflow:hidden}.h i{position:absolute;inset:0;background:var(--go2);transform:scaleX(0);transform-origin:left;transition:transform 200ms var(--ease)}
@@ -182,6 +183,8 @@ dialog>header button{background:none;width:48px;padding:0;flex:none}dialog>heade
 <p>Du bekommst einen Link für alle Boote. Wer mitsegelt, öffnet den Link der Regattaleitung oder gibt unten den Code ein.</p></div>
 
 <details class="card" id="ueb" data-t="start" open hidden><summary>Probelauf, zählt nirgends</summary><div><ol class="how"><li>Öffne im Bereich „Regatta“ den Link für die Boote auf einem zweiten Handy und den Leitungs-Link auf einem dritten.</li><li>Schaltet überall den Ton ein und tippt auf die 1.</li><li>Meldet nach dem Start ein Boot als Fehlstart.</li><li>Stoppt die Zeiten und tippt die Boote an, allein oder zu zweit. Tragt ein Boot als aufgegeben ein.</li><li>Schickt eine Nachricht an alle Boote.</li><li>Beendet den Lauf und seht euch unter „Läufe“ die Wertung an.</li></ol></div></details>
+<section class="card" id="pau" data-t="start" aria-labelledby="pauh" hidden><h2 id="pauh"></h2><p id="paut"></p><div class="keys" id="paun" role="group" aria-label="Länge der Pause"><button type="button" data-p="5"><b>5</b>min</button><button type="button" data-p="10"><b>10</b>min</button><button type="button" data-p="15"><b>15</b>min</button><button type="button" data-p="20"><b>20</b>min</button><button type="button" data-p="30"><b>30</b>min</button><button type="button" data-p="45"><b>45</b>min</button><button type="button" data-p="60"><b>60</b>min</button><button type="button" data-p="90"><b>90</b>min</button></div>
+<div class="keys three" id="paux" role="group" aria-label="Pause verlängern"><button type="button" data-v5="5"><b>+5</b>min</button><button type="button" data-v5="10"><b>+10</b>min</button><button type="button" data-v5="15"><b>+15</b>min</button></div><button class="q" id="paue" type="button">Pause beenden</button></section>
 <div class="grp" id="fin" data-t="start" hidden>
 <fieldset class="seg" id="role" hidden><legend class="vh">Aufgabe dieses Handys</legend><label><input type="radio" name="role" value="a"><span>Beides</span></label><label><input type="radio" name="role" value="n"><span>Nur Nummern</span></label></fieldset>
 <button class="go" id="plus" type="button">Zieldurchlauf</button>
@@ -1220,7 +1223,7 @@ module.exports = QRCode;
 M["index"]=module.exports})({});
 return M.index})();</script>
 <script>{
-const VERSION='V19',STAND='18.12.2026';   // bei jeder Änderung erhöhen, ebenso version.json und CHANGELOG.md
+const VERSION='V20',STAND='18.12.2026';   // bei jeder Änderung erhöhen, ebenso version.json und CHANGELOG.md
 const $=i=>document.getElementById(i),MIN=6e4,RACE=6*36e5;
 const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=/g,'');
 const un64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
@@ -1242,19 +1245,22 @@ $('say').onclick=()=>{$('toast').dataset.on='';undoFn=null;$('undo').hidden=true
    n: wann gesendet (der neueste Stand gewinnt), r: Name, p: alle Startzeiten in Reihenfolge, h: ausgesetzt seit,
    e: davon beendet, l: Protokoll der Startzeiten als [geändert um, Lauf, alt, neu] mit neu 0 = gestrichen, -1 = ausgesetzt,
    f: Fehlstarts {t gemeldet um, s betroffene Startzeit, no Lauf, b Segelnummern, leer = alle Boote}.
-   m: Nachricht {t gesendet um, x Text}, u: 1 = Probelauf.
+   m: Nachricht {t gesendet um, x Text}, u: 1 = Probelauf, w: Pause {t begonnen um, u bis}.
    Welcher Lauf gerade dran ist, rechnet jedes Gerät daraus selbst aus. */
 const clean=d=>{const p=(Array.isArray(d.p)?d.p:[d.t]).filter(Number.isFinite).slice(0,30).sort((a,b)=>a-b);
   return{n:d.n,r:String(d.r??'').slice(0,60),p,h:Number(d.h)||0,e:(Array.isArray(d.e)?d.e:[]).filter(t=>p.includes(t)),
     l:(Array.isArray(d.l)?d.l:[]).filter(x=>Array.isArray(x)&&x.length===4&&x.every(Number.isFinite)).slice(-40),
     f:(Array.isArray(d.f)?d.f:[]).filter(x=>x&&Number.isFinite(x.t)&&Number.isFinite(x.s)&&Array.isArray(x.b)).slice(-12).map(x=>({t:x.t,s:x.s,no:+x.no||1,b:x.b.slice(0,40).map(v=>String(v).slice(0,24))})),
-    m:d.m&&Number.isFinite(d.m.t)&&d.m.x?{t:d.m.t,x:String(d.m.x).slice(0,160)}:null,u:d.u?1:0}};
+    m:d.m&&Number.isFinite(d.m.t)&&d.m.x?{t:d.m.t,x:String(d.m.x).slice(0,160)}:null,u:d.u?1:0,w:d.w&&Number.isFinite(d.w.t)&&Number.isFinite(d.w.u)?{t:d.w.t,u:d.w.u}:null}};
 const started=t=>t<=now()&&!(S.h&&t>S.h);
+// Pause: läuft bis u. Danach gilt „Pause beendet“, bis ein Start feststeht, höchstens drei Stunden
+function brk(){const w=S.w,t=now();if(!w||S.p.some(p=>p>w.t&&started(p)))return null;if(t<w.u)return{...w,on:1};return t-w.u<3*36e5&&(S.h||!S.p.some(p=>!started(p)))?{...w,on:0}:null}
 function look(){
+  const w=brk();
   const i=S.p.findIndex(t=>!started(t)),next=i<0?null:S.p[i];let li=(i<0?S.p.length:i)-1;while(li>=0&&S.e.includes(S.p[li]))li--;   // beendete Läufe überspringen
   const last=li>=0&&now()-S.p[li]<RACE?S.p[li]:null;
-  const soon=next!==null&&!S.h&&(last===null||prep||next-now()<=10*MIN);   // ab 10 Minuten vorher zeigt die Uhr den nächsten Lauf
-  return{i,next,no:i<0?S.p.length+1:i+1,last,lastNo:li+1,soon,a:last!==null&&!soon?{t:last,no:li+1}:next===null?null:S.h?{hold:1,no:i+1}:{t:next,no:i+1}}}
+  const soon=!w?.on&&next!==null&&!S.h&&(last===null||prep||next-now()<=10*MIN);   // ab 10 Minuten vorher zeigt die Uhr den nächsten Lauf
+  return{i,next,no:i<0?S.p.length+1:i+1,last,lastNo:li+1,soon,a:w?.on?{pau:w,no:i+1}:last!==null&&!soon?{t:last,no:li+1}:next===null?(w?{pau:w,no:i+1}:null):S.h?{hold:1,no:i+1,pau:w}:{t:next,no:i+1}}}
 const lauf=n=>S.p.length>1?'Lauf '+n:'';
 // Der gerade gültige Fehlstart: bei allen Booten, solange keine neue Startzeit da ist, bei einzelnen, solange der Lauf läuft
 const foul=(L=look())=>{const f=S.f.at(-1);return f&&(f.b.length?L.last===f.s:S.h&&f.s>S.h&&S.p.includes(f.s))?f:null};
@@ -1364,6 +1370,8 @@ async function newer(x,h){   // nur annehmen, was mit dem Schlüssel dieser Rega
     const f=foul(),g=was.f.at(-1);
     if(view==='boat'&&S.m&&S.m.t!==was.m?.t&&now()-S.m.t<10*MIN){alarm(0);notify('Nachricht der Regattaleitung',S.m.x);speak('Nachricht der Regattaleitung. '+S.m.x,700)}
     if(view==='boat'&&f&&f.t!==g?.t){const s=foulText(f);alarm(f.b.length?1:2);speak(spell(s)+(f.b.length?'. Bitte zurück zur Startlinie.':'.'),f.b.length?1300:2500);notify(s,f.b.length?'Bitte zurück zur Startlinie. Für alle anderen läuft das Rennen weiter.':'Die neue Startzeit folgt.')}
+    else if(view==='boat'&&brk()?.on){if(S.w.t!==was.w?.t||S.w.u!==was.w.u){const x=`Pause bis ${hm(S.w.u)} Uhr.`,y='Der nächste Start wird danach bekannt gegeben.';say(x);alarm(0);speak(`Pause bis ${hour(S.w.u)}. ${y}`,700);notify(x,y)}}   // Startzeiten, die während der Pause kommen, erscheinen erst danach
+    else if(view==='boat'&&S.w&&S.w.t===was.w?.t&&S.w.u!==was.w.u){}   // Pause vorzeitig beendet, meldet draw()
     else if(view==='boat'){if(was.p+'|'+was.h!==S.p+'|'+S.h){const s=S.h?'Der Start ist verschoben.':S.p.length?'Neue Startzeit von der Regattaleitung.':'';if(s){say(s);alarm(0);const L=look();speak(L.next!==null&&!S.h?`Neue Startzeit: ${day(L.next)===day(now())?'':date(L.next)+', '}${hour(L.next)}`:s,700);notify(s,L.next!==null&&!S.h?`${lauf(L.no)?lauf(L.no)+': ':''}Start ${when(L.next)}`:'')}}
       else{const t=S.e.filter(t=>!was.e.includes(t)).at(-1);if(t)say(`${lauf(S.p.indexOf(t)+1)||'Der Lauf'} ist beendet.`)}}
     plan();prev=null;draw()}catch{}}
@@ -1371,10 +1379,10 @@ function connect(){if(hubs.length)return;hubs=HUBS.map(h=>new Hub(h))}
 function disconnect(){for(const h of hubs)h.close();hubs=[]}
 let note='',sent='';
 async function send(p,h=0,r=S.r,x={}){   // x: e = beendete Läufe, l = Protokoll, pairs = Zuordnung [Lauf, alt, neu], say = Meldung
-  const e=x.e??S.e,l=x.l??logged(p,h,x.pairs),f=x.f??S.f,m=x.m===undefined?S.m:x.m,u=x.u??S.u,was={p:S.p,h:S.h,e:S.e,l:S.l,f:S.f,m:S.m};
-  if(p+'|'+h+'|'+e+JSON.stringify([f,m])!==S.p+'|'+S.h+'|'+S.e+JSON.stringify([S.f,S.m])){sent=x.say||'An alle Boote gesendet.';say('Wird gesendet …',0,()=>{dirty=false;send(was.p,was.h,S.r,{e:was.e,l:was.l,f:was.f,m:was.m,say:'Zurückgenommen und an alle Boote gesendet.'}).catch(()=>{})})}
+  const e=x.e??S.e,l=x.l??logged(p,h,x.pairs),f=x.f??S.f,m=x.m===undefined?S.m:x.m,u=x.u??S.u,w=x.w!==undefined?x.w:S.w&&(p+'|'+h===S.p+'|'+S.h||h||p.every(t=>t<=now()||t>=S.w.u))?S.w:null,was={p:S.p,h:S.h,e:S.e,l:S.l,f:S.f,m:S.m,w:S.w};
+  if(p+'|'+h+'|'+e+JSON.stringify([f,m,w||0])!==S.p+'|'+S.h+'|'+S.e+JSON.stringify([S.f,S.m,S.w||0])){sent=x.say||'An alle Boote gesendet.';say('Wird gesendet …',0,()=>{dirty=false;send(was.p,was.h,S.r,{e:was.e,l:was.l,f:was.f,m:was.m,w:was.w||null,say:'Zurückgenommen und an alle Boote gesendet.'}).catch(()=>{})})}
   if(x.say)sent=x.say;
-  S=clean({n:Math.max(now(),S.n+1),r,p,h,e,l,f,m,u});store.set(code,S);name();prev=null;plan();draw();await publish()}
+  S=clean({n:Math.max(now(),S.n+1),r,p,h,e,l,f,m,u,w});store.set(code,S);name();prev=null;plan();draw();await publish()}
 // Wer hat wann welche Startzeit geändert? Kleine Korrekturen unter 30 Sekunden zählen nicht, mehrere Schritte hintereinander werden einer.
 function logged(p,h,pairs){
   const l=[...S.l],t=now(),add=(no,a,b)=>{
@@ -1493,14 +1501,14 @@ function track(sec,marks){   // WAV, 8 Bit, einkanalig: Stille mit Tönen [Sekun
 function lockTrack(){
   if(!lkOn||!lk||view!=='boat')return;
   const L=look(),a=L.a,t=now(),on=!!a?.t,rem=on?(a.t-t)/1000:0,f=foul(L),n=on||a?lauf(a.no):'',pm=S.m&&t-S.m.t<10*MIN?S.m:null;
-  const count=on&&(rem>0||lockKey.startsWith('c'+a.t)&&rem>-3),near=count&&rem<=1800,k=(count?(near?'c':'w')+a.t:on?'r'+a.t:'x'+S.h)+'|'+S.r+(f?f.t+f.b:'')+(pm?pm.t:'');
+  const count=on&&(rem>0||lockKey.startsWith('c'+a.t)&&rem>-3),near=count&&rem<=1800,k=(count?(near?'c':'w')+a.t:on?'r'+a.t:'x'+S.h+(a?.pau?a.pau.on+':'+a.pau.u:''))+'|'+S.r+(f?f.t+f.b:'')+(pm?pm.t:'');
   if(k===lockKey){if(near&&!lk.paused&&!lk.seeking){const d=(t-lkBase)/1000-lk.currentTime;if(Math.abs(d)>.15&&![...TOOT,10].some(s=>Math.abs(rem-s)<3)&&rem>12&&lkTry>0){lkTry=1;tune()}}return}
   const marks=[...cue],len=near?rem+4:cue.length?30:120;cue=[];lockKey=k;lkBase=t;lkNear=near;lkTry=lkLag=0;
   if(near&&snd){for(const s of TOOT)if(rem-s>.05)marks.push([rem-s,s===0?1.6:s===60?1.2:.6]);for(let s=1;s<=10;s++)if(rem-s>.05)marks.push([rem-s,.1,980])}
-  lkPos=count?{duration:Math.max(1,rem),from:t}:on?{duration:RACE/1000,from:a.t}:null;
+  lkPos=a?.pau?.on?{duration:Math.max(1,(a.pau.u-a.pau.t)/1000),from:a.pau.t}:count?{duration:Math.max(1,rem),from:t}:on?{duration:RACE/1000,from:a.t}:null;
   const u=lk.src;lk.loop=!near&&!marks.length;lk.src=URL.createObjectURL(track(len,marks));if(u.startsWith('blob:'))URL.revokeObjectURL(u);
   lk.play().catch(()=>lockShow());
-  const title=f?foulText(f):pm?pm.x:!a?'Warte auf die Startzeit':a.hold?`${n||'Start'} verschoben`:count?`${n?n+': ':''}Start ${day(a.t)===day(t)?'':day(a.t)+' '}${at(a.t)}`:`${n||'Rennen'} läuft seit ${at(a.t)}`;
+  const title=f?foulText(f):pm?pm.x:a?.pau?(a.pau.on?`Pause bis ${hm(a.pau.u)} Uhr`:'Pause beendet, Start folgt'):!a?'Warte auf die Startzeit':a.hold?`${n||'Start'} verschoben`:count?`${n?n+': ':''}Start ${day(a.t)===day(t)?'':day(a.t)+' '}${at(a.t)}`:`${n||'Rennen'} läuft seit ${at(a.t)}`;
   if('mediaSession'in navigator)try{navigator.mediaSession.metadata=new MediaMetadata({title,artist:S.r||'Regatta-Start',album:'Regatta-Start',artwork:[{src:new URL('icon.png',location.href.split('#')[0]).href,sizes:'180x180',type:'image/png'}]})}catch{}
   position()}
 function tune(){   // Spur auf die gemeinsame Uhr schieben. Das Springen selbst kostet Zeit, darum wird sie gemessen und vorgehalten
@@ -1574,11 +1582,11 @@ const here=()=>{if(!run())runs.unshift({start:cur,title:S.r,no:look().lastNo,f:[
 const ST={dns:['DNS','Nicht gestartet'],dnf:['DNF','Aufgegeben'],dsq:['DSQ','Disqualifiziert']};
 const SAIL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 2v15" stroke="currentColor" stroke-width="1.500"/><path d="M12.500 3q7 7 7.500 13h-7.500z" fill="#fff"/><path d="M9.500 6Q4 12 3.500 16h6z" fill="#ff7a5c"/><path d="M2 18h20q-2 4-5 4H7q-3 0-5-4z" fill="currentColor"/></svg>';
 const real=b=>!!(b.f||b.y||b.m||b.w||b.c),openTimes=()=>(run()?.f||[]).filter(e=>!norm(e.name));
-let task='a',dns=[];
+let task='a',dns=[],allIn=false;
 function water(){
   const x=run(),all=boats.filter(real).sort(byNo),o=x?.o||{},done=new Set((x?.f||[]).map(e=>boat(e.name))),left=all.filter(b=>!done.has(b)&&!o[tight(b.n)]),two=others2()>0||task==='n';
   $('role').hidden=!two;for(const i of $('role').querySelectorAll('input'))i.checked=i.value===task;$('plus').hidden=two&&task==='n';
-  $('water').hidden=!all.length;if(!all.length)return;
+  allIn=all.length>0&&!left.length;pauCard();$('water').hidden=!all.length;if(!all.length)return;
   $('wath').textContent=left.length?'Noch auf dem Wasser':'Kein Boot mehr offen';$('watn').textContent=`${left.length} von ${all.length}`;
   const k=1-left.length/all.length;$('lane').children[0].style.transform=`scaleX(${k})`;$('lane').children[1].style.transform=`translateX(${k*100}%)`;
   const l=openTimes(),e=l.find(e=>e.i===aim)||l[0],h=$('wath2');h.className=e?'':'sub';$('watc').className=e&&left.length?'aim':'';
@@ -1603,14 +1611,30 @@ function reasons(x){const now0=!x||x.start===cur;$('sdh').textContent=`${x?runNa
 $('sdb').onclick=()=>reasons(run());
 
 /* ---------- Lauf beenden und fortsetzen ---------- */
-$('end').onclick=()=>{const L=look(),t=L.last;if(t===null)return;const n=lauf(L.lastNo)||'Lauf';
-  let x=runs.find(x=>x.start===t);if(!x)runs.unshift(x={start:t,title:S.r,no:L.lastNo,f:[]});x.end=Math.round(now());saveRuns();$('undoF').hidden=true;scrollTo({top:0,behavior:'smooth'});
-  send(S.p,S.h,S.r,{e:S.p.filter(p=>p<=t),say:`${n} beendet. Alle Zeiten stehen unter „Läufe“.`}).catch(()=>{})};
+function finishRun(L){const t=L.last;if(t===null)return S.e;
+  let x=runs.find(x=>x.start===t);if(!x)runs.unshift(x={start:t,title:S.r,no:L.lastNo,f:[]});x.end=Math.round(now());saveRuns();$('undoF').hidden=true;return S.p.filter(p=>p<=t)}
+$('end').onclick=()=>{const L=look();if(L.last===null)return;const n=lauf(L.lastNo)||'Lauf',e=finishRun(L);scrollTo({top:0,behavior:'smooth'});
+  send(S.p,S.h,S.r,{e,say:`${n} beendet. Alle Zeiten stehen unter „Läufe“.`}).catch(()=>{})};
+/* ---------- Pause ---------- */
+// Ein geplanter Start, der in die Pause oder weniger als fünf Minuten danach fällt, wird ausgesetzt. Spätere bleiben und erscheinen nach der Pause von selbst
+function pause(t,u,say){const L=look(),e=finishRun(L),h=S.h||(L.next!==null&&L.next<u+5*MIN?now():0);prep=false;send(S.p,h,S.r,{e,w:{t,u},say}).catch(()=>{})}
+for(const b of $('paun').children)b.onclick=()=>{const t=Math.round(now()),u=t+b.dataset.p*MIN;pause(t,u,`Pause bis ${hm(u)} Uhr an alle Boote gesendet.`);scrollTo({top:0,behavior:'smooth'})};
+for(const b of $('paux').children)b.onclick=()=>{const w=brk();if(!w?.on)return;const u=w.u+b.dataset.v5*MIN;pause(w.t,u,`Pause verlängert bis ${hm(u)} Uhr.`)};
+$('paue').onclick=()=>{const w=brk();if(w?.on)send(S.p,S.h,S.r,{w:{t:w.t,u:Math.round(now())},say:'Pause beendet.'}).catch(()=>{})};
+function pauCard(){const c=$('pau'),L=look(),w=brk(),on=!!w?.on,all=L.last!==null&&!prep&&allIn,after=L.last===null&&!w&&!L.soon&&S.e.length>0&&now()-S.e.at(-1)<RACE;
+  c.hidden=view!=='lead'||!(on||all||after);if(c.hidden)return;
+  const x=on?'Pause läuft':all?(Object.keys(run()?.o||{}).length?'Kein Boot mehr offen':'Alle Boote sind im Ziel'):'Pause einlegen',y=on?(L.next!==null&&!S.h?`Danach sehen alle Boote den nächsten Start: ${when(L.next)}.`:'Danach gibst du den nächsten Start bekannt. Du kannst ihn auch jetzt schon im Laufplan eintragen, die Boote sehen ihn erst nach der Pause.'):'Wie lange soll die Pause sein? '+(all?'Der Lauf wird damit beendet. ':'')+'Alle Boote sehen die Restzeit. Den nächsten Start gibst du danach bekannt.';
+  if($('pauh').textContent!==x)$('pauh').textContent=x;if($('paut').textContent!==y)$('paut').textContent=y;
+  $('paun').hidden=on;$('paux').hidden=$('paue').hidden=!on;const p=after&&!on?$('run'):null;   // ohne laufende Pause steht „Start in 5 Minuten“ oben
+  if(p?p.nextElementSibling!==c:$('fin').previousElementSibling!==c)p?p.after(c):$('fin').before(c)}
+let pauT=0;
+function pauDone(){const L=look(),n=L.next!==null&&!S.h,x=n?`${lauf(L.no)?lauf(L.no)+': ':''}Start ${when(L.next)}`:'';alarm(0);say('Die Pause ist beendet.');
+  speak('Die Pause ist beendet. '+(n?`Neue Startzeit: ${day(L.next)===day(now())?'':date(L.next)+', '}${hour(L.next)}`:view==='lead'?'Bitte den nächsten Start bekannt geben.':''),700);notify('Die Pause ist beendet.',x)}
 function goOn(x){const L=look(),i=S.p.indexOf(x.start);
   if(i<0)return say('Dieser Lauf steht nicht mehr im Laufplan und kann nicht fortgesetzt werden.');
   if(now()-x.start>=RACE)return say('Fortsetzen geht nur bis 6 Stunden nach dem Start. Die Zeiten kannst du hier weiter bearbeiten.');
   if(L.last!==null&&L.last>x.start)return say(`Gerade läuft Lauf ${L.lastNo}. Beende ihn zuerst.`);
-  delete x.end;saveRuns();prep=false;send(S.p,S.h,S.r,{e:S.e.filter(t=>t!==x.start),say:`${lauf(i+1)||'Lauf'} läuft weiter, die Zeit zählt seit dem Start.`}).catch(()=>{});finishes();go('start')}
+  delete x.end;saveRuns();prep=false;send(S.p,S.h,S.r,{e:S.e.filter(t=>t!==x.start),w:null,say:`${lauf(i+1)||'Lauf'} läuft weiter, die Zeit zählt seit dem Start.`}).catch(()=>{});finishes();go('start')}
 
 /* ---------- Fehlstart ---------- */
 let foulAt=null,foulSet=new Set;
@@ -1887,38 +1911,39 @@ const long=s=>s>=172800?Math.floor(s/86400)+' Tage':fmt(s);
 function draw(){
   clearTimeout(tickT);if(view==='home')return red(0);
   if(look().last!==cur){cur=look().last;prep=false;finishes()}
-  const L=look(),a=L.a,lead=view==='lead',on=!!a?.t,ms=on?a.t-now():0,r=Math.ceil(ms/1000),past=on&&ms<=0,n=a?lauf(a.no):'';
-  const txt=!on?'5:00':past?fmt(Math.floor(-ms/1000)):long(r);
-  digits(txt);$('t').hidden=!on&&!(lead&&!a);$('t').className=txt.length>5?'long':txt.length>4?'mid':'';
+  const L=look(),a=L.a,lead=view==='lead',on=!!a?.t,ms=on?a.t-now():0,r=Math.ceil(ms/1000),past=on&&ms<=0,n=a?lauf(a.no):'',pz=a?.pau,pms=pz?.on?pz.u-now():0;
+  if(pz?.on)pauT=pz.t;else if(pauT){const w=S.w;if(w?.t===pauT&&now()-w.u<8000)setTimeout(pauDone);pauT=0}
+  const txt=pz?.on?long(Math.ceil(pms/1000)):!on?'5:00':past?fmt(Math.floor(-ms/1000)):long(r);
+  digits(txt);$('t').hidden=!on&&!pz?.on&&!(lead&&(!a||pz&&!a.hold));$('t').className=txt.length>5?'long':txt.length>4?'mid':'';
   const ended=!a&&S.p.length&&S.e.includes(S.p.at(-1))&&now()-S.p.at(-1)<RACE;
   const ff=foul(L);$('fs').hidden=!ff;if(ff){const[b,c]=$('fs').children,x=foulText(ff),y=ff.b.length?'Zurück zur Startlinie. Für alle anderen läuft das Rennen weiter.':'';if(b.textContent!==x)b.textContent=x;if(c.textContent!==y)c.textContent=y}
   const pm=post(),sm=pm&&(lead||store.get(code+':gelesen')!==pm.t);$('msg').hidden=!sm;if(sm){const[b,c]=$('msg').firstChild.children,x=`${lead?'An alle Boote':'Nachricht der Regattaleitung'}, ${hm(pm.t)} Uhr`;if(b.textContent!==pm.x)b.textContent=pm.x;if(c.textContent!==x)c.textContent=x;$('msg').lastChild.textContent=lead?'Zurücknehmen':'Gelesen'}
   $('ueb').hidden=!(S.u&&lead);if(!lead){const old=L.next===null&&S.p.length>0&&now()-S.p.at(-1)>12*36e5;if($('join').classList.contains('first')!==old){$('join').classList.toggle('first',old);joinCard()}}
-  const p=ff&&!ff.b.length?'Neue Startzeit folgt':!a?(ended?(lauf(S.p.length)||'Lauf')+' beendet':lead?'Bereit':'Warte auf die Startzeit'):a.hold?(n||'Start')+' verschoben':past?(n?n+' gestartet':'Gestartet'):(n?n+': ':'')+'Start um '+at(a.t);
+  const p=pz?(pz.on?`Pause bis ${hm(pz.u)} Uhr`:'Pause beendet'):ff&&!ff.b.length?'Neue Startzeit folgt':!a?(ended?(lauf(S.p.length)||'Lauf')+' beendet':lead?'Bereit':'Warte auf die Startzeit'):a.hold?(n||'Start')+' verschoben':past?(n?n+' gestartet':'Gestartet'):(n?n+': ':'')+'Start um '+at(a.t);
   if($('p1').textContent!==p)$('p1').textContent=p;
   const z=TOOT.find(x=>x<=r);
-  $('p2').textContent=!a?(lead?'Tippe genau dann, wenn du tutest, oder plane feste Zeiten im Laufplan.':ended?'Die nächste Startzeit erscheint hier von selbst.':'Sie erscheint hier von selbst.')
+  $('p2').textContent=pz?(pz.on?(lead?'':'Der nächste Start wird danach hier bekannt gegeben.'):lead?'Gib jetzt den nächsten Start bekannt.':'Der nächste Start wird gleich hier bekannt gegeben.'):!a?(lead?'Tippe genau dann, wenn du tutest, oder plane feste Zeiten im Laufplan.':ended?'Die nächste Startzeit erscheint hier von selbst.':'Sie erscheint hier von selbst.')
     :ff&&!ff.b.length?(lead?'Leg jetzt die neue Startzeit fest.':'Sie erscheint hier von selbst.')
     :a.hold?(lead?'Verschieben oder eine neue Zeit setzen, dann geht es weiter.':'Die neue Startzeit folgt und erscheint hier von selbst.')
     :past?(L.next===null?'':S.h?`Lauf ${L.no} ist verschoben`:`Nächster Start: Lauf ${L.no}, ${when(L.next)}, noch ${long(Math.ceil((L.next-now())/1000))}`)
     :lead&&r<=900?(TOOT.some(x=>r===x||r===x-1)?'Jetzt tuten':`Tuten ${z?`bei ${z/60} ${z===60?'Minute':'Minuten'} Restlaufzeit`:'zum Start'}, in ${r-z<60?r-z+' s':fmt(r-z)+' min'}`):r<=60?'Letzte Minute':'';
   $('p3').textContent=on?(past?'Start war '+when(a.t):date(a.t)):'';
-  $('app').className=on&&!past&&r<=60?'last':'';red(on?ms:0);
+  $('app').className=pz?.on?'pause':on&&!past&&r<=60?'last':'';red(on?ms:0);
   const fin=lead&&L.last!==null&&!prep,beg=lead&&(L.last===null||prep||L.soon);
-  $('fin').hidden=!fin;document.body.classList.toggle('race',fin&&!L.soon);$('back').hidden=!(prep&&L.last!==null);$('begin').hidden=!beg;$('run').hidden=!lead||L.next===null||!beg&&!S.h;$('stop').hidden=!!S.h;$('fsx').hidden=!(ff&&!ff.b.length);$('fsb').textContent=ff&&ff.b.length?'Fehlstart ändern':'Fehlstart melden';$('sec').hidden=!L.soon;$('recall').hidden=L.last===null||L.lastNo<S.p.filter(started).length;
+  $('fin').hidden=!fin;document.body.classList.toggle('race',fin&&!L.soon);$('back').hidden=!(prep&&L.last!==null);pauCard();$('begin').hidden=!beg||!!pz?.on;$('run').hidden=!lead||!!pz?.on||L.next===null||!beg&&!S.h;$('stop').hidden=!!S.h;$('fsx').hidden=!(ff&&!ff.b.length);$('fsb').textContent=ff&&ff.b.length?'Fehlstart ändern':'Fehlstart melden';$('sec').hidden=!L.soon;$('recall').hidden=L.last===null||L.lastNo<S.p.filter(started).length;
   const k=(S.p.length?`Lauf ${L.no}: `:'')+'Start in 5 Minuten';if($('k5').textContent!==k)$('k5').textContent=k;
   choose(L);const c0=chosen(L);$('shl').textContent=c0.length>1?`${c0.length} gewählte Läufe verschieben`:S.p.length>1&&c0.length?`Lauf ${c0[0]+1} verschieben`:'Start verschieben';
   if(c0.length&&$('nt').dataset.k!==S.p[c0[0]]+''){$('nt').dataset.k=S.p[c0[0]];$('nt').value=local(S.p[c0[0]])}
   $('ntl').textContent=S.p.length>1&&c0.length?`Oder Lauf ${c0[0]+1} neu ansetzen auf${c0.length>1?' (die anderen gewählten rutschen gleich weit mit)':''}`:'Oder direkt eine neue Startzeit';
   $('sail').style.transform=(k=>`translate(${205-44*k}px,${112-112*k}px) scale(${k})`)(on&&!past?+(1-.45*Math.min(ms,3e5)/3e5).toFixed(3):1);   // das Boot kommt aus der Ferne auf die Linie zwischen Tonne und Steg zu
   list(L);lockTrack();timerShow();
-  if(on){const c=past?0:r;if(a.t!==prevT){prevT=a.t;prev=null}if(prev!==null&&c<prev&&prev-c<=2)signal(c);prev=c;tickT=setTimeout(draw,((ms%1000)+1000)%1000+3)}else prev=null}
+  if(on){const c=past?0:r;if(a.t!==prevT){prevT=a.t;prev=null}if(prev!==null&&c<prev&&prev-c<=2)signal(c);prev=c;tickT=setTimeout(draw,((ms%1000)+1000)%1000+3)}else{prev=null;if(pz?.on)tickT=setTimeout(draw,pms%1000+3)}}
 let listKey='';
 function list(L){   // Übersicht für die Boote
-  const key=view+S.p+'|'+S.h+'|'+L.i+'|'+S.e+'|'+S.l+JSON.stringify(S.f);if(key===listKey)return;listKey=key;if(view==='lead')plan();protocol();
+  const key=view+S.p+'|'+S.h+'|'+L.i+'|'+S.e+'|'+S.l+JSON.stringify(S.f)+!!brk()?.on;if(key===listKey)return;listKey=key;if(view==='lead')plan();protocol();
   $('plist').hidden=view!=='boat'||S.p.length<2;
   $('plist').lastElementChild.replaceChildren(...S.p.map((t,i)=>{const li=document.createElement('li'),b=document.createElement('span'),c=document.createElement('span');
-    b.textContent='Lauf '+(i+1);const done=L.i<0||i<L.i;c.textContent=!done&&S.h&&day(t)===day(L.next)?'verschoben':when(t)+(S.e.includes(t)?', beendet':done?', gestartet':'');if(i===L.i)li.className='next';li.append(b,c);return li}))}
+    b.textContent='Lauf '+(i+1);const done=L.i<0||i<L.i;c.textContent=!done&&brk()?.on&&i===L.i?'nach der Pause':!done&&S.h&&day(t)===day(L.next)?'verschoben':when(t)+(S.e.includes(t)?', beendet':done?', gestartet':'');if(i===L.i)li.className='next';li.append(b,c);return li}))}
 
 // Protokoll der Startzeiten, für alle sichtbar. Änderungen aus einem Schritt stehen zusammen, die neueste zuerst.
 function changes(){const by=new Map;for(const x of[...S.l,...S.f.map(f=>[f.t,f.no,f])])by.set(x[0],[...(by.get(x[0])||[]),x]);

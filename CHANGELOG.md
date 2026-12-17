@@ -1,5 +1,12 @@
 # Änderungen
 
+## V20 (18.12.2026)
+
+- Pause nach einem Lauf: Ist das letzte Boot im Ziel, fragt die App nach der Länge der Pause. Ein Tipp auf 5 bis 90 Minuten beendet den Lauf und startet die Pause auf allen Handys
+- Die Boote sehen die Restzeit auf grünem Himmel. Der nächste Start erscheint erst nach der Pause. Steht er schon im Laufplan, geht das von selbst, sonst gibt ihn die Regattaleitung bekannt
+- Die Pause lässt sich verlängern, vorzeitig beenden und zurücknehmen. Ohne Bootsliste steht sie nach „Lauf beenden“ bereit
+- Ein geplanter Start, der in die Pause oder weniger als fünf Minuten danach fällt, wird ausgesetzt
+
 ## V19 (18.12.2026)
 
 - In den letzten zehn Sekunden blinkt der ganze Bildschirm einmal pro Sekunde rot, bei den Booten und bei der Regattaleitung, auf allen Handys gleichzeitig. Wer am Handy „Bewegung reduzieren“ eingeschaltet hat, sieht stattdessen durchgehend Rot
