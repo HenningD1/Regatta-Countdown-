@@ -1,5 +1,11 @@
 # Änderungen
 
+## V21 (18.12.2026)
+
+- Neue Stimme: Restzeiten, neue Startzeiten, Fehlstart und die vorbereiteten Nachrichten sind jetzt aufgenommen und klingen auf jedem Handy gleich
+- Mit „Wiedergabe“ auf dem Sperrbildschirm sind die Ansagen auch bei gesperrtem Handy zu hören
+- Selbst geschriebene Nachrichten, Segelnummern beim Fehlstart und vorerst die Pause spricht weiter die Stimme des Handys
+
 ## V20 (18.12.2026)
 
 - Pause nach einem Lauf: Ist das letzte Boot im Ziel, fragt die App nach der Länge der Pause. Ein Tipp auf 5 bis 90 Minuten beendet den Lauf und startet die Pause auf allen Handys

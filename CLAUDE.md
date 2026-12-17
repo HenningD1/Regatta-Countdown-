@@ -13,6 +13,7 @@ Gespeicherte Daten (localStorage, Schlüssel `regatta:…`) und alte Sicherungen
 ## Dateien
 - `index.html`: die ganze App
 - `einlesen.js`: liest Bootslisten (Excel, CSV, PDF, Foto), wird erst bei Bedarf geladen
+- `ansagen-1.mp3`: alle gesprochenen Ansagen hintereinander, am Anfang ein Messton. Beginn und Länge jeder Ansage stehen in `index.html` (`CLIP`). Neue Aufnahmen bekommen eine neue Nummer im Dateinamen, auch in `sw.js` und `ANSF`, weil die Handys die Datei dauerhaft behalten. Fehlt eine Aufnahme, spricht die Stimme des Handys
 - `lib/`: pdf.js von Mozilla (Apache 2.0). Die Texterkennung für Fotos (Tesseract.js 5.1.1) kommt bei Bedarf von cdn.jsdelivr.net
 - `sw.js`: hält die Seite für den Start ohne Netz bereit
 

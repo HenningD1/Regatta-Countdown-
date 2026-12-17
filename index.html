@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#071a2c" media="(prefers-color-scheme:dark)">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-phb1rF7hsV480u0xi0HAp81mWHudUAR4pxt+sNgHpag=' 'sha256-MAwZpXP9RP+Q4XrvMqgg8UlWHthsQUy1bSLQB/C8Ss8=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/; worker-src 'self' blob:; style-src 'unsafe-inline'; img-src 'self' blob: data:; media-src blob:; font-src data:; manifest-src 'self'; connect-src 'self' blob: data: wss://public.cloud.shiftr.io wss://broker.hivemq.com:8884 wss://broker.emqx.io:8084 https://www.cloudflare.com https://ntfy.sh https://cdn.jsdelivr.net/npm/; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-phb1rF7hsV480u0xi0HAp81mWHudUAR4pxt+sNgHpag=' 'sha256-bQVn90O/XQwNrcG7nDPp7tqdsfsqc5wIzCmwWtflFjE=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/; worker-src 'self' blob:; style-src 'unsafe-inline'; img-src 'self' blob: data:; media-src blob:; font-src data:; manifest-src 'self'; connect-src 'self' blob: data: wss://public.cloud.shiftr.io wss://broker.hivemq.com:8884 wss://broker.emqx.io:8084 https://www.cloudflare.com https://ntfy.sh https://cdn.jsdelivr.net/npm/; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Regatta">
 <link rel="apple-touch-icon" href="icon.png"><link rel="icon" type="image/png" href="icon.png">
@@ -218,7 +218,7 @@ dialog>header button{background:none;width:48px;padding:0;flex:none}dialog>heade
 
 <button class="q" data-v="lead" data-t="start" id="mdb" type="button" hidden>Nachricht an alle Boote</button>
 <button class="go" data-v="boat" data-t="start" id="son" type="button" hidden>Ton einschalten</button>
-<div id="vo" data-v="lead boat" data-t="start" hidden><label class="ck"><input type="checkbox"><span>Zeiten ansagen</span></label><button class="lnk" type="button">Probe hören</button><p class="sub">Mit der Stimme deines Handys, bei eingeschaltetem Ton und offener App.</p></div>
+<div id="vo" data-v="lead boat" data-t="start" hidden><label class="ck"><input type="checkbox"><span>Zeiten ansagen</span></label><button class="lnk" type="button">Probe hören</button><p class="sub">Bei eingeschaltetem Ton und offener App.<span data-v="boat"> Mit „Wiedergabe“ auch auf dem Sperrbildschirm.</span></p></div>
 <section class="card" id="lockc" data-v="boat" data-t="start" hidden><h2>Auf dem Sperrbildschirm</h2>
 <fieldset class="seg" id="lockw" hidden><legend class="vh">Art der Anzeige</legend><label><input type="radio" name="lockw" value="timer"><span>iPhone-Timer</span></label><label><input type="radio" name="lockw" value="ton"><span>Wiedergabe</span></label></fieldset>
 <div class="grp" id="lockt" hidden><p id="tmn"><b>Vorher einmal einrichten:</b> Der iPhone-Timer braucht einen Kurzbefehl. Das dauert etwa zwei Minuten und gilt dann für alle Regatten.</p><a class="q btn" id="tm" role="button">Timer stellen</a>
@@ -1223,7 +1223,7 @@ module.exports = QRCode;
 M["index"]=module.exports})({});
 return M.index})();</script>
 <script>{
-const VERSION='V20',STAND='18.12.2026';   // bei jeder Änderung erhöhen, ebenso version.json und CHANGELOG.md
+const VERSION='V21',STAND='18.12.2026';   // bei jeder Änderung erhöhen, ebenso version.json und CHANGELOG.md
 const $=i=>document.getElementById(i),MIN=6e4,RACE=6*36e5;
 const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=/g,'');
 const un64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
@@ -1368,11 +1368,11 @@ async function newer(x,h){   // nur annehmen, was mit dem Schlüssel dieser Rega
     if(!(d.n>S.n)||at!==topic)return;sealed={m:x,x:y};   // beim Weitergeben dieselbe verschlüsselte Nachricht benutzen
     const was=S;S=d;raw=x;store.set(code,S);store.set(code+':post',raw);name();
     const f=foul(),g=was.f.at(-1);
-    if(view==='boat'&&S.m&&S.m.t!==was.m?.t&&now()-S.m.t<10*MIN){alarm(0);notify('Nachricht der Regattaleitung',S.m.x);speak('Nachricht der Regattaleitung. '+S.m.x,700)}
-    if(view==='boat'&&f&&f.t!==g?.t){const s=foulText(f);alarm(f.b.length?1:2);speak(spell(s)+(f.b.length?'. Bitte zurück zur Startlinie.':'.'),f.b.length?1300:2500);notify(s,f.b.length?'Bitte zurück zur Startlinie. Für alle anderen läuft das Rennen weiter.':'Die neue Startzeit folgt.')}
-    else if(view==='boat'&&brk()?.on){if(S.w.t!==was.w?.t||S.w.u!==was.w.u){const x=`Pause bis ${hm(S.w.u)} Uhr.`,y='Der nächste Start wird danach bekannt gegeben.';say(x);alarm(0);speak(`Pause bis ${hour(S.w.u)}. ${y}`,700);notify(x,y)}}   // Startzeiten, die während der Pause kommen, erscheinen erst danach
+    if(view==='boat'&&S.m&&S.m.t!==was.m?.t&&now()-S.m.t<10*MIN){alarm(0);notify('Nachricht der Regattaleitung',S.m.x);{const k=MSG[S.m.x],own=k||!locked()&&german().length;speak('Nachricht der Regattaleitung. '+S.m.x,700,{l:k?['nachricht',k]:[own?'nachricht':'nachricht_lesen'],x:!k&&own?S.m.x:''})}}
+    if(view==='boat'&&f&&f.t!==g?.t){const s=foulText(f);alarm(f.b.length?1:2);speak(spell(s)+(f.b.length?'. Bitte zurück zur Startlinie.':'.'),f.b.length?1300:2500,f.b.length?{l:['fehlstart_einzeln'],x:spell(f.b.join(', '))}:{l:['fehlstart_alle']});notify(s,f.b.length?'Bitte zurück zur Startlinie. Für alle anderen läuft das Rennen weiter.':'Die neue Startzeit folgt.')}
+    else if(view==='boat'&&brk()?.on){if(S.w.t!==was.w?.t||S.w.u!==was.w.u){const x=`Pause bis ${hm(S.w.u)} Uhr.`,y='Der nächste Start wird danach bekannt gegeben.';say(x);alarm(0);speak(`Pause bis ${hour(S.w.u)}. ${y}`,700,{l:['pause_bis',...uhrIds(S.w.u),'pause_danach']});notify(x,y)}}   // Startzeiten, die während der Pause kommen, erscheinen erst danach
     else if(view==='boat'&&S.w&&S.w.t===was.w?.t&&S.w.u!==was.w.u){}   // Pause vorzeitig beendet, meldet draw()
-    else if(view==='boat'){if(was.p+'|'+was.h!==S.p+'|'+S.h){const s=S.h?'Der Start ist verschoben.':S.p.length?'Neue Startzeit von der Regattaleitung.':'';if(s){say(s);alarm(0);const L=look();speak(L.next!==null&&!S.h?`Neue Startzeit: ${day(L.next)===day(now())?'':date(L.next)+', '}${hour(L.next)}`:s,700);notify(s,L.next!==null&&!S.h?`${lauf(L.no)?lauf(L.no)+': ':''}Start ${when(L.next)}`:'')}}
+    else if(view==='boat'){if(was.p+'|'+was.h!==S.p+'|'+S.h){const s=S.h?'Der Start ist verschoben.':S.p.length?'Neue Startzeit von der Regattaleitung.':'';if(s){say(s);alarm(0);const L=look();speak(L.next!==null&&!S.h?`Neue Startzeit: ${day(L.next)===day(now())?'':date(L.next)+', '}${hour(L.next)}`:s,700,{l:L.next!==null&&!S.h?startIds(L.next):S.h?['start_verschoben']:null});notify(s,L.next!==null&&!S.h?`${lauf(L.no)?lauf(L.no)+': ':''}Start ${when(L.next)}`:'')}}
       else{const t=S.e.filter(t=>!was.e.includes(t)).at(-1);if(t)say(`${lauf(S.p.indexOf(t)+1)||'Der Lauf'} ist beendet.`)}}
     plan();prev=null;draw()}catch{}}
 function connect(){if(hubs.length)return;hubs=HUBS.map(h=>new Hub(h))}
@@ -1468,19 +1468,39 @@ let snd=false,ac;
 function tone(f,at,len,vol){const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+at;o.type='square';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.01);g.gain.setValueAtTime(vol,t+len-.03);g.gain.linearRampToValueAtTime(0,t+len);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+len)}
 const horn=l=>{tone(440,0,l,.28);tone(554,0,l,.22)},blip=(n=1)=>{for(let i=0;i<n;i++)tone(980,i*.2,.1,.3)};
 function wake(){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}try{ac??=new(window.AudioContext||window.webkitAudioContext)();return ac.state==='running'?Promise.resolve():ac.resume()}catch{return Promise.reject()}}
-function setSnd(on){snd=on;$('snd').setAttribute('aria-pressed',on);$('sndt').textContent=on?'Ton an':'Ton aus';$('son').hidden=view!=='boat'||on;lockKey='';lockTrack();if(on&&!locked()){speak('Ton an');wake().then(()=>blip()).catch(()=>{})}}
+function setSnd(on){snd=on;$('snd').setAttribute('aria-pressed',on);$('sndt').textContent=on?'Ton an':'Ton aus';$('son').hidden=view!=='boat'||on;lockKey='';lockTrack();if(!on)hush();else voice();if(on&&!locked()){const own=vb&&talk;if(!own)speak('Ton an');else if('speechSynthesis'in window){const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}wake().then(()=>{blip();if(own)speak('Ton an',250,{l:['ton_an']})}).catch(()=>{})}}
 const TOOT=[300,240,60,0];   // hier tutet die Regattaleitung: 5, 4, 1 Minute und Start
-/* Ansage: die Stimme, die das Handy selbst mitbringt. Nur Stimmen, die auf dem Gerät laufen, nichts geht ins Netz. */
+/* Ansage: eigene Aufnahmen, alle in einer Datei. Fehlt eine, spricht die Stimme, die das Handy selbst mitbringt.
+   ANS: Kennung, Beginn, Länge in Millisekunden. Der Beginn zählt ab dem Messton am Dateianfang, weil jedes Gerät die Datei etwas anders einliest. */
+const ANSF='ansagen-1.mp3',CLIP=new Map('fehlstart_alle,420,1870 fehlstart_einzeln,2410,6390 leitung_start,8920,1500 leitung_tuten,10540,1380 min_01,12040,620 min_02,12780,640 min_03,13540,530 min_04,14190,590 min_05,14900,580 min_06,15600,580 min_07,16300,640 min_08,17060,490 min_09,17670,560 min_10,18350,570 min_11,19040,520 min_12,19680,640 min_13,20440,880 min_14,21440,750 min_15,22310,880 min_16,23310,830 min_17,24260,850 min_18,25230,820 min_19,26170,930 min_20,27220,750 min_21,28090,990 min_22,29200,1120 min_23,30440,1010 min_24,31570,990 min_25,32680,1070 min_26,33870,1020 min_27,35010,1060 min_28,36190,960 min_29,37270,970 min_30,38360,670 min_31,39150,970 min_32,40240,1080 min_33,41440,1040 min_34,42600,1090 min_35,43810,1070 min_36,45000,1120 min_37,46240,1090 min_38,47450,1050 min_39,48620,940 min_40,49680,680 min_41,50480,990 min_42,51590,1080 min_43,52790,1090 min_44,54000,1000 min_45,55120,1030 min_46,56270,1000 min_47,57390,1100 min_48,58610,1090 min_49,59820,1130 min_50,61070,810 min_51,62000,1010 min_52,63130,1180 min_53,64430,1110 min_54,65660,1220 min_55,67000,1220 min_56,68340,1080 min_57,69540,1270 min_58,70930,1230 min_59,72280,1150 msg_abbruch,73550,1500 msg_bahn,75170,1380 msg_flaute,76670,1900 msg_hafen,78690,1540 msg_pause,80350,1940 msg_wetter,82410,2970 nachricht,85500,1680 nachricht_lesen,87300,3100 neue_startzeit,90520,1130 neue_startzeit_tag,91770,4190 rest_030,96080,1450 rest_060,97650,1270 rest_120,99040,1160 rest_180,100320,1100 rest_240,101540,1180 rest_300,102840,1360 start_verschoben,104320,1610 std_00,106050,700 std_01,106870,690 std_02,107680,690 std_03,108490,950 std_04,109560,690 std_05,110370,700 std_06,111190,720 std_07,112030,810 std_08,112960,750 std_09,113830,660 std_10,114610,740 std_11,115470,730 std_12,116320,770 std_13,117210,1050 std_14,118380,990 std_15,119490,970 std_16,120580,1000 std_17,121700,1000 std_18,122820,920 std_19,123860,1090 std_20,125070,890 std_21,126080,1160 std_22,127360,1270 std_23,128750,1200 ton_an,130070,780 voll_00,130970,790 voll_01,131880,760 voll_02,132760,820 voll_03,133700,770 voll_04,134590,730 voll_05,135440,860 voll_06,136420,840 voll_07,137380,990 voll_08,138490,790 voll_09,139400,720 voll_10,140240,1240 voll_11,141600,820 voll_12,142540,960 voll_13,143620,1000 voll_14,144740,850 voll_15,145710,1040 voll_16,146870,960 voll_17,147950,940 voll_18,149010,920 voll_19,150050,940 voll_20,151110,1160 voll_21,152390,1230 voll_22,153740,1220 voll_23,155080,1260'.split(' ').map(x=>{const[i,a,l]=x.split(',');return[i,[a/1000,l/1000]]}));
+let vb=null,vb0=0,vp=null,vs=[];const PCM=new Map;
+function voice(){return vp??=(async()=>{const r=await fetch(ANSF);if(!r.ok)throw 0;const d=await r.arrayBuffer();let c;try{c=new OfflineAudioContext(1,1,24000)}catch{c=new OfflineAudioContext(1,1,44100)}
+  const b=await c.decodeAudioData(d),x=b.getChannelData(0);let i=0;while(i<x.length&&Math.abs(x[i])<.3)i++;if(i>b.sampleRate*1.5)throw 0;vb0=i/b.sampleRate;vb=b;if(locked()){lockKey='';lockTrack()}})().catch(()=>{vp=null})}
+const has=l=>!!vb&&!!l&&l.every(i=>CLIP.has(i));
+function hush(){for(const s of vs)try{s.stop()}catch{}vs=[];clearTimeout(talkT);window.speechSynthesis?.cancel()}
+function clips(l,wait){if(!has(l)||ac?.state!=='running')return 0;hush();let t=ac.currentTime+Math.max(.02,wait/1000);for(const i of l){const[a,n]=CLIP.get(i),s=ac.createBufferSource();s.buffer=vb;s.connect(ac.destination);s.start(t,vb0+a,n);vs.push(s);t+=n}return(t-ac.currentTime)*1000}
+function pcm(i){   // dieselbe Aufnahme für die Tonspur auf dem Sperrbildschirm
+  let q=PCM.get(i);if(q)return q;const[a,l]=CLIP.get(i),x=vb.getChannelData(0),k=vb.sampleRate/HZ,o=Math.round((vb0+a)*vb.sampleRate);q=new Float32Array(Math.floor(l*HZ));
+  for(let n=0;n<q.length;n++){let y=0,c=0;for(let j=Math.floor(n*k);j<(n+1)*k;j++){y+=x[o+j]||0;c++}q[n]=y/c}PCM.set(i,q);return q}
+const uhrIds=t=>{const d=new Date(t),m=d.getMinutes(),h=two(d.getHours());return m?['std_'+h,'min_'+two(m)]:['voll_'+h]},startIds=t=>day(t)===day(now())?['neue_startzeit',...uhrIds(t)]:['neue_startzeit_tag'];
+const MSG={'Flaute: Wir warten auf Wind.':'msg_flaute','Schlechtes Wetter: Bitte sofort zurück in den Hafen.':'msg_wetter','Bitte zurück in den Hafen.':'msg_hafen','Die Bahn ist verkürzt.':'msg_bahn','Der Lauf ist abgebrochen.':'msg_abbruch','Kurze Pause, der nächste Start folgt.':'msg_pause'},callWait=s=>s===60?1500:TOOT.includes(s)?900:0;
 const CALL={300:'Noch fünf Minuten',240:'Noch vier Minuten',180:'Noch drei Minuten',120:'Noch zwei Minuten',60:'Noch eine Minute',30:'Noch dreißig Sekunden'};
 const spell=s=>s.replace(/\d+/g,d=>[...d].join(' ')),hour=t=>{const d=new Date(t),m=d.getMinutes();return d.getHours()+' Uhr'+(m?' '+m:'')};   // Segelnummern Ziffer für Ziffer
 let talk=store.get('ansage')!==0,talkT;
-function speak(t,wait=0,force){if(!force&&(!talk||!snd||locked()||document.hidden)||!('speechSynthesis'in window))return false;
-  const y=speechSynthesis,all=y.getVoices(),l=all.filter(v=>/^de/i.test(v.lang)&&v.localService);if(all.length&&!l.length)return false;
+const german=()=>'speechSynthesis'in window?speechSynthesis.getVoices().filter(v=>/^de/i.test(v.lang)&&v.localService):[];
+// t: Text für die Stimme des Handys, l: dieselbe Ansage als Aufnahmen, x: freier Text, den nur das Handy sprechen kann, danach
+function speak(t,wait=0,{l,x,force}={}){if(!force&&(!talk||!snd))return false;
+  if(!force&&locked()){if(has(l)){let a=wait/1000;for(const i of l){cue.push([a,0,0,i]);a+=CLIP.get(i)[1]}lockKey=''}return false}
+  if(!force&&document.hidden)return false;
+  const d=clips(l,wait);if(d){if(x)device(x,d+150);return true}return device(t,wait)}
+function device(t,wait){if(!('speechSynthesis'in window))return false;
+  const y=speechSynthesis,all=y.getVoices(),l=german();if(all.length&&!l.length)return false;
   const run=()=>{const u=new SpeechSynthesisUtterance(t),v=l.find(v=>/premium|enhanced|erweitert/i.test(v.name+v.voiceURI))||l.find(v=>v.default)||l.find(v=>/de.DE/i.test(v.lang))||l[0];u.lang='de-DE';if(v)u.voice=v;y.cancel();y.speak(u)};
   clearTimeout(talkT);if(wait)talkT=setTimeout(run,wait);else run();return true}
-{const[c,b]=$('vo').querySelectorAll('input,button');c.checked=talk;c.onchange=()=>{talk=c.checked;store.set('ansage',talk?1:0)};
-  b.onclick=()=>{if(!speak('Noch eine Minute',0,true))say('Auf diesem Gerät gibt es keine deutsche Stimme.')}}
-function signal(s){if(CALL[s])speak(CALL[s],s===60?1500:TOOT.includes(s)?900:0);else if(view==='lead'&&TOOT.some(x=>s===x+10))speak(s===10?'Start in zehn Sekunden':'In zehn Sekunden tuten');
+{const[c,b]=$('vo').querySelectorAll('input,button');c.checked=talk;c.onchange=()=>{talk=c.checked;store.set('ansage',talk?1:0);if(talk)voice();else hush();if(locked()){lockKey='';lockTrack()}};
+  b.onclick=async()=>{const o={l:['rest_060'],force:true};if(vb)await wake().catch(()=>{});else voice();if(!speak('Noch eine Minute',0,o))say('Die Ansagen werden noch geladen. Bitte gleich noch einmal tippen.')}}
+function signal(s){if(locked()){}else if(CALL[s])speak(CALL[s],callWait(s),{l:['rest_'+String(s).padStart(3,0)]});else if(view==='lead'&&TOOT.some(x=>s===x+10))speak(s===10?'Start in zehn Sekunden':'In zehn Sekunden tuten',0,{l:[s===10?'leitung_start':'leitung_tuten']});   // gesperrt steckt alles schon in der Tonspur
+ 
   if(!snd||locked()||ac?.state!=='running')return;
   if(TOOT.includes(s))horn(s===0?1.6:s===60?1.2:.6);else if(s<=10||view==='lead'&&TOOT.some(x=>s>x&&s<=x+3))blip()}
 
@@ -1496,15 +1516,16 @@ const locked=()=>lkOn&&!!lk&&!lk.paused,HZ=8000;
 function track(sec,marks){   // WAV, 8 Bit, einkanalig: Stille mit Tönen [Sekunde, Länge, Frequenz (ohne = Tute)]
   const n=Math.round(sec*HZ),b=new Uint8Array(44+n).fill(128),v=new DataView(b.buffer),w=(p,s)=>{for(let i=0;i<4;i++)b[p+i]=s.charCodeAt(i)};
   w(0,'RIFF');v.setUint32(4,36+n,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,HZ,true);v.setUint32(28,HZ,true);v.setUint16(32,1,true);v.setUint16(34,8,true);w(36,'data');v.setUint32(40,n,true);
-  for(const[t,l,f]of marks){const a=Math.round(t*HZ),m=Math.round(l*HZ);if(a<0)continue;for(let i=0;i<m&&a+i<n;i++){const s=i/HZ,q=f=>Math.sin(2*Math.PI*f*s)>0?1:-1,g=Math.min(1,i/80,(m-i)/240);b[44+a+i]=128+Math.round(g*(f?q(f)*60:q(440)*50+q(554)*40))}}
+  for(const[t,l,f,v]of marks){const a=Math.round(t*HZ),m=Math.round(l*HZ);if(a<0)continue;if(v){const q=pcm(v);for(let i=0;i<q.length&&a+i<n;i++)b[44+a+i]=128+Math.round(Math.max(-1,Math.min(1,q[i]))*120);continue}for(let i=0;i<m&&a+i<n;i++){const s=i/HZ,q=f=>Math.sin(2*Math.PI*f*s)>0?1:-1,g=Math.min(1,i/80,(m-i)/240);b[44+a+i]=128+Math.round(g*(f?q(f)*60:q(440)*50+q(554)*40))}}
   return new Blob([b],{type:'audio/wav'})}
 function lockTrack(){
   if(!lkOn||!lk||view!=='boat')return;
   const L=look(),a=L.a,t=now(),on=!!a?.t,rem=on?(a.t-t)/1000:0,f=foul(L),n=on||a?lauf(a.no):'',pm=S.m&&t-S.m.t<10*MIN?S.m:null;
   const count=on&&(rem>0||lockKey.startsWith('c'+a.t)&&rem>-3),near=count&&rem<=1800,k=(count?(near?'c':'w')+a.t:on?'r'+a.t:'x'+S.h+(a?.pau?a.pau.on+':'+a.pau.u:''))+'|'+S.r+(f?f.t+f.b:'')+(pm?pm.t:'');
-  if(k===lockKey){if(near&&!lk.paused&&!lk.seeking){const d=(t-lkBase)/1000-lk.currentTime;if(Math.abs(d)>.15&&![...TOOT,10].some(s=>Math.abs(rem-s)<3)&&rem>12&&lkTry>0){lkTry=1;tune()}}return}
+  if(k===lockKey){if(near&&!lk.paused&&!lk.seeking){const d=(t-lkBase)/1000-lk.currentTime;if(Math.abs(d)>.15&&![...TOOT,180,120,30,10].some(s=>Math.abs(rem-s)<3)&&rem>12&&lkTry>0){lkTry=1;tune()}}return}
   const marks=[...cue],len=near?rem+4:cue.length?30:120;cue=[];lockKey=k;lkBase=t;lkNear=near;lkTry=lkLag=0;
-  if(near&&snd){for(const s of TOOT)if(rem-s>.05)marks.push([rem-s,s===0?1.6:s===60?1.2:.6]);for(let s=1;s<=10;s++)if(rem-s>.05)marks.push([rem-s,.1,980])}
+  if(near&&snd){for(const s of TOOT)if(rem-s>.05)marks.push([rem-s,s===0?1.6:s===60?1.2:.6]);for(let s=1;s<=10;s++)if(rem-s>.05)marks.push([rem-s,.1,980]);
+    if(talk&&vb)for(const s in CALL){const a=rem-s+callWait(+s)/1000;if(rem-s>.05)marks.push([a,0,0,'rest_'+s.padStart(3,0)])}}
   lkPos=a?.pau?.on?{duration:Math.max(1,(a.pau.u-a.pau.t)/1000),from:a.pau.t}:count?{duration:Math.max(1,rem),from:t}:on?{duration:RACE/1000,from:a.t}:null;
   const u=lk.src;lk.loop=!near&&!marks.length;lk.src=URL.createObjectURL(track(len,marks));if(u.startsWith('blob:'))URL.revokeObjectURL(u);
   lk.play().catch(()=>lockShow());
@@ -1629,7 +1650,7 @@ function pauCard(){const c=$('pau'),L=look(),w=brk(),on=!!w?.on,all=L.last!==nul
   if(p?p.nextElementSibling!==c:$('fin').previousElementSibling!==c)p?p.after(c):$('fin').before(c)}
 let pauT=0;
 function pauDone(){const L=look(),n=L.next!==null&&!S.h,x=n?`${lauf(L.no)?lauf(L.no)+': ':''}Start ${when(L.next)}`:'';alarm(0);say('Die Pause ist beendet.');
-  speak('Die Pause ist beendet. '+(n?`Neue Startzeit: ${day(L.next)===day(now())?'':date(L.next)+', '}${hour(L.next)}`:view==='lead'?'Bitte den nächsten Start bekannt geben.':''),700);notify('Die Pause ist beendet.',x)}
+  speak('Die Pause ist beendet. '+(n?`Neue Startzeit: ${day(L.next)===day(now())?'':date(L.next)+', '}${hour(L.next)}`:view==='lead'?'Bitte den nächsten Start bekannt geben.':''),700,{l:n?['pause_ende',...startIds(L.next)]:[view==='lead'?'pause_leitung':'pause_ende']});notify('Die Pause ist beendet.',x);lockTrack()}
 function goOn(x){const L=look(),i=S.p.indexOf(x.start);
   if(i<0)return say('Dieser Lauf steht nicht mehr im Laufplan und kann nicht fortgesetzt werden.');
   if(now()-x.start>=RACE)return say('Fortsetzen geht nur bis 6 Stunden nach dem Start. Die Zeiten kannst du hier weiter bearbeiten.');
@@ -2114,7 +2135,7 @@ async function boot(){
   else if(/^[\w-]{16}$/.test(h)){code=h;view='boat'}
   else if(h)say('Dieser Link ist unvollständig. Bitte noch einmal vollständig kopieren.',0);
   for(const e of document.querySelectorAll('[data-v]'))e.hidden=!e.dataset.v.split(' ').includes(view);
-  $('snd').hidden=view==='home';$('son').hidden=view!=='boat'||snd;for(const i of['ueb','msg','run','fin','plist','score','log','kl'])$(i).hidden=true;go('start');tmFor=0;lockWay();
+  $('snd').hidden=view==='home';$('son').hidden=view!=='boat'||snd;for(const i of['ueb','msg','run','fin','plist','score','log','kl'])$(i).hidden=true;go('start');tmFor=0;lockWay();if(view!=='home'&&talk)voice();
   if(view==='home'){resume();joinCard();news();return}
   const mine=code,[w,kz]=await Promise.all([keys(),short(code)]);if(mine!==code)return;kt=kz.t;kx=kz.x;ks=kz.s;$('kz').hidden=false;$('kz').children[1].textContent=nice(ks);box=w.k;topic=w.t;sealed={m:'',x:''};job={m:''};
   // Regatten aus der Zeit vor V09: die alte, lesbare Nachricht auf den Servern löschen
