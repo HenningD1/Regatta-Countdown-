@@ -1,0 +1,4 @@
+<!DOCTYPE html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Probe</title><pre id="o">läuft</pre><script type="module">
+import {readFile,guess,boatsFrom} from '../einlesen.js';
+for(const n of ['l.pdf','l.png'])try{const b=await(await fetch(n)).blob(),t=Date.now(),r=await readFile(new File([b],n,{type:b.type}),s=>document.title=s),g=guess(r);o.textContent+='\n'+n+' '+(Date.now()-t)+' ms\n'+boatsFrom(r,g.roles,g.head).map(x=>Object.values(x).join(' | ')).join('\n')}catch(e){o.textContent+='\n'+n+' Fehler '+e.message}
+o.textContent+='\nfertig';</script>
