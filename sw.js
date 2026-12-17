@@ -5,7 +5,7 @@ self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch',e=>{
   const u=new URL(e.request.url);
   if(e.request.method!=='GET'||u.origin!==location.origin)return;
-  const page=e.request.mode==='navigate',key=page?'./':['icon.png','einlesen.js','lib/pdf.min.mjs','lib/pdf.worker.min.mjs'].find(f=>u.pathname.endsWith('/'+f));
+  const page=e.request.mode==='navigate'&&['','index.html'].includes(u.pathname.replace(new URL('./',self.location).pathname,'')),key=page?'./':['icon.png','einlesen.js','lib/pdf.min.mjs','lib/pdf.worker.min.mjs'].find(f=>u.pathname.endsWith('/'+f));
   if(!key)return;
   e.respondWith((async()=>{
     const c=await caches.open(CACHE),stop=new AbortController(),t=setTimeout(()=>stop.abort(),key.startsWith('lib/')?60000:5000);
