@@ -1,5 +1,9 @@
 # Änderungen
 
+## V16 (17.12.2026)
+
+- Behoben: Kam während eines Tipps auf ein Boot etwas von einem anderen Handy, konnte der Tipp verloren gehen
+
 ## V15 (17.12.2026)
 
 - Mehrere Handys können gemeinsam leiten. Zielzeiten, Segelnummern und Wertung sind sofort auf allen gleich, auch nach einem Funkloch. Ist ein Akku leer, macht ein anderes Handy weiter

@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#071a2c" media="(prefers-color-scheme:dark)">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-phb1rF7hsV480u0xi0HAp81mWHudUAR4pxt+sNgHpag=' 'sha256-MUOOZ45ViSAYOh3nmTo0Tluiuwevr+zWQRFfeiriAAY=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/; worker-src 'self' blob:; style-src 'unsafe-inline'; img-src 'self' blob: data:; media-src blob:; font-src data:; manifest-src 'self'; connect-src 'self' blob: data: wss://public.cloud.shiftr.io wss://broker.hivemq.com:8884 wss://broker.emqx.io:8084 https://www.cloudflare.com https://ntfy.sh https://cdn.jsdelivr.net/npm/; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-phb1rF7hsV480u0xi0HAp81mWHudUAR4pxt+sNgHpag=' 'sha256-h8KI7pDqhNvmno9ZovVSP+a6yHEQfRDkoCuR54g7uus=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/; worker-src 'self' blob:; style-src 'unsafe-inline'; img-src 'self' blob: data:; media-src blob:; font-src data:; manifest-src 'self'; connect-src 'self' blob: data: wss://public.cloud.shiftr.io wss://broker.hivemq.com:8884 wss://broker.emqx.io:8084 https://www.cloudflare.com https://ntfy.sh https://cdn.jsdelivr.net/npm/; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Regatta">
 <link rel="apple-touch-icon" href="icon.png"><link rel="icon" type="image/png" href="icon.png">
@@ -1212,7 +1212,7 @@ module.exports = QRCode;
 M["index"]=module.exports})({});
 return M.index})();</script>
 <script>{
-const VERSION='V15',STAND='17.12.2026';   // bei jeder Änderung erhöhen, ebenso version.json und CHANGELOG.md
+const VERSION='V16',STAND='17.12.2026';   // bei jeder Änderung erhöhen, ebenso version.json und CHANGELOG.md
 const $=i=>document.getElementById(i),MIN=6e4,RACE=6*36e5;
 const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=/g,'');
 const un64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
@@ -1552,7 +1552,10 @@ function water(){
   const k=1-left.length/all.length;$('lane').children[0].style.transform=`scaleX(${k})`;$('lane').children[1].style.transform=`translateX(${k*100}%)`;
   const l=openTimes(),e=l.find(e=>e.i===aim)||l[0],h=$('wath2');h.className=e?'':'sub';$('watc').className=e&&left.length?'aim':'';
   h.textContent=!left.length?'Alle sind im Ziel oder haben einen Grund.':e?`${dur(e.at-x.start)} ist offen. Welches Boot war das?${l.length>1?` (${l.length} offene Zeiten)`:''}`:task==='n'?'Warte auf die nächste gestoppte Zeit.':'Boot antippen, dann ist es mit Zeit im Ziel.';
-  $('watc').replaceChildren(...left.map(b=>{const c=el('button');c.type='button';c.innerHTML=SAIL;c.append(el('b','',b.n),...(b.m||b.c?[el('small','',b.m||b.c)]:[]));c.setAttribute('aria-label',`${lab(b)} im Ziel`);c.onclick=()=>home(b);return c}));
+  // Vorhandene Tasten bleiben stehen: Kommt während eines Tipps etwas von einem anderen Handy, geht der Tipp nicht verloren
+  const w=$('watc'),old=new Map([...w.children].map(c=>[c.dataset.k,c])),now2=left.map(b=>{const k=JSON.stringify([tight(b.n),b.n,b.m||b.c||'']);let c=old.get(k);
+    if(!c){c=el('button');c.type='button';c.dataset.k=k;c.innerHTML=SAIL;c.append(el('b','',b.n),...(b.m||b.c?[el('small','',b.m||b.c)]:[]));c.setAttribute('aria-label',`${lab(b)} im Ziel`);c.onclick=()=>{const z=boats.find(z=>tight(z.n)===tight(b.n));if(z)home(z)}}return c});
+  for(const c of[...w.children])if(!now2.includes(c))c.remove();now2.forEach((c,i)=>{if(w.children[i]!==c)w.insertBefore(c,w.children[i]||null)});
   const p=x&&Object.keys(o).length?null:runs.filter(z=>z.start<cur&&day(z.start)===day(cur)&&Object.values(z.o||{}).includes('dns')).sort((a,b)=>b.start-a.start)[0];
   dns=p?left.filter(b=>p.o[tight(b.n)]==='dns'):[];$('watp').hidden=!dns.length;$('watp').textContent=dns.length?`Wie in ${runName(p)}: ${dns.map(b=>b.n).join(', ')} nicht gestartet`:''}
 function home(b){const at=Math.round(now()),l=openTimes(),e=l.find(e=>e.i===aim)||l[0];
