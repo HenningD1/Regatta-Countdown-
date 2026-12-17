@@ -1,3 +1,0 @@
-import {readFile,guess,boatsFrom} from '../einlesen.js';const o=document.getElementById('o');addEventListener('securitypolicyviolation',e=>o.textContent+='\nCSP '+e.violatedDirective+' '+e.blockedURI);
-for(const n of ['l.pdf','l.png'])try{const b=await(await fetch(n)).blob(),r=await readFile(new File([b],n,{type:b.type})),g=guess(r);o.textContent+='\n'+n+'\n'+boatsFrom(r,g.roles,g.head).map(x=>Object.values(x).join(' | ')).join('\n')}catch(e){o.textContent+='\n'+n+' Fehler '+e.message}
-o.textContent+='\nfertig';
