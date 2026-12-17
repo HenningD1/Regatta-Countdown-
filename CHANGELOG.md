@@ -1,5 +1,9 @@
 # Änderungen
 
+## V18 (18.12.2026)
+
+- Neuer Knopf „Nach neuer Version suchen“ ganz unten auf der Startseite, auf der Seite der Boote und im Bereich „Regatta“. Gibt es eine neue Version, lädt der nächste Tipp sie. Der automatische Hinweis bleibt zusätzlich bestehen
+
 ## V17 (17.12.2026)
 
 - Eine Segler-App für alle Regatten: Sie kommt nur einmal auf den Home-Bildschirm. Für eine neue Regatta gibt man dort den neuen Code ein, zum Beispiel K7MX-4QRT. Die Regattaleitung findet ihn im Bereich „Regatta“ unter dem Link

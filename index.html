@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#071a2c" media="(prefers-color-scheme:dark)">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-phb1rF7hsV480u0xi0HAp81mWHudUAR4pxt+sNgHpag=' 'sha256-Ciphu031inhGWp80N91tTTrvRQloqXrQbywj5I3buWc=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/; worker-src 'self' blob:; style-src 'unsafe-inline'; img-src 'self' blob: data:; media-src blob:; font-src data:; manifest-src 'self'; connect-src 'self' blob: data: wss://public.cloud.shiftr.io wss://broker.hivemq.com:8884 wss://broker.emqx.io:8084 https://www.cloudflare.com https://ntfy.sh https://cdn.jsdelivr.net/npm/; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-phb1rF7hsV480u0xi0HAp81mWHudUAR4pxt+sNgHpag=' 'sha256-R4hKfNUC9db/YTEzQUI/vFPg4qNtPDoRcDk00IxBxg4=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/; worker-src 'self' blob:; style-src 'unsafe-inline'; img-src 'self' blob: data:; media-src blob:; font-src data:; manifest-src 'self'; connect-src 'self' blob: data: wss://public.cloud.shiftr.io wss://broker.hivemq.com:8884 wss://broker.emqx.io:8084 https://www.cloudflare.com https://ntfy.sh https://cdn.jsdelivr.net/npm/; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Regatta">
 <link rel="apple-touch-icon" href="icon.png"><link rel="icon" type="image/png" href="icon.png">
@@ -280,7 +280,7 @@ dialog>header button{background:none;width:48px;padding:0;flex:none}dialog>heade
 <details class="card" data-v="lead" data-t="club" hidden><summary>Regatta löschen</summary><div>
 <p>Entfernt diese Regatta mit allen Zeiten von diesem Handy und von den Servern. Andere Handys der Leitung behalten ihre Kopie. Sichere vorher, was du noch brauchst.</p><button class="q h" id="rdel" type="button"><i></i><span>Regatta löschen (gedrückt halten)</span></button></div></details>
 
-<p id="ver" data-t="club"></p>
+<div class="grp" data-t="club" id="verb"><p id="ver"></p><button class="lnk" id="vchk" type="button" aria-live="polite">Nach neuer Version suchen</button></div>
 </div></section>
 </main>
 <div id="cap" aria-hidden="true"></div>
@@ -1219,7 +1219,7 @@ module.exports = QRCode;
 M["index"]=module.exports})({});
 return M.index})();</script>
 <script>{
-const VERSION='V17',STAND='17.12.2026';   // bei jeder Änderung erhöhen, ebenso version.json und CHANGELOG.md
+const VERSION='V18',STAND='18.12.2026';   // bei jeder Änderung erhöhen, ebenso version.json und CHANGELOG.md
 const $=i=>document.getElementById(i),MIN=6e4,RACE=6*36e5;
 const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=/g,'');
 const un64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
@@ -1853,6 +1853,13 @@ let looked=0;
 async function news(){if(document.hidden||Date.now()-looked<6e5)return;looked=Date.now();
   try{const v=(await limit(5000,signal=>fetch('version.json?'+Date.now(),{cache:'no-store',signal}).then(r=>r.json()))).version;
     if(/^V\d+$/.test(v)&&+v.slice(1)>+VERSION.slice(1)){$('updt').textContent=`Neue Version ${v} ist da.`;$('upd').hidden=false}}catch{}}
+// Der Knopf zeigt sein Ergebnis selbst. Gibt es etwas Neues, lädt der nächste Tipp die neue Version
+let newer3=false,vT;
+$('vchk').onclick=async()=>{const b=$('vchk');if(newer3)return location.reload();clearTimeout(vT);b.disabled=true;b.textContent='Suche …';let t;
+  try{const v=(await limit(8000,signal=>fetch('version.json?'+Date.now(),{cache:'no-store',signal}).then(r=>r.json()))).version;if(!/^V\d+$/.test(v))throw 0;
+    newer3=+v.slice(1)>+VERSION.slice(1);t=newer3?`${v} ist da. Jetzt laden`:`${VERSION} ist die neueste Version`;if(newer3)navigator.serviceWorker?.getRegistration().then(r=>r?.update()).catch(()=>{})}
+  catch{t='Kein Netz. Noch einmal versuchen'}
+  b.disabled=false;b.textContent=t;if(!newer3)vT=setTimeout(()=>b.textContent='Nach neuer Version suchen',6000)};
 $('updgo').onclick=()=>location.reload();
 if('serviceWorker'in navigator&&isSecureContext)navigator.serviceWorker.register('sw.js').catch(()=>{});   // damit die Seite auch ohne Netz startet
 const runRows=(x,no)=>ranked(x).map(e=>[x.title,no,day(x.start),clockSync(x.start).slice(0,8),e.i,e.n,e.m,e.w,e.c2,clockSync(x.start+e.ms).slice(0,8),dur(e.ms),e.y||'',dur(e.c*100),e.place,pt(e.pts)]).concat(outs(x).map(z=>[x.title,no,day(x.start),clockSync(x.start).slice(0,8),'',z.n,z.m,z.w,z.c2,'',z.ms?dur(z.ms):'',z.y||'','',ST[z.st][0],'']));
