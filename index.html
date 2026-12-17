@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#071a2c" media="(prefers-color-scheme:dark)">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-phb1rF7hsV480u0xi0HAp81mWHudUAR4pxt+sNgHpag=' 'sha256-h8KI7pDqhNvmno9ZovVSP+a6yHEQfRDkoCuR54g7uus=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/; worker-src 'self' blob:; style-src 'unsafe-inline'; img-src 'self' blob: data:; media-src blob:; font-src data:; manifest-src 'self'; connect-src 'self' blob: data: wss://public.cloud.shiftr.io wss://broker.hivemq.com:8884 wss://broker.emqx.io:8084 https://www.cloudflare.com https://ntfy.sh https://cdn.jsdelivr.net/npm/; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-phb1rF7hsV480u0xi0HAp81mWHudUAR4pxt+sNgHpag=' 'sha256-Ciphu031inhGWp80N91tTTrvRQloqXrQbywj5I3buWc=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/; worker-src 'self' blob:; style-src 'unsafe-inline'; img-src 'self' blob: data:; media-src blob:; font-src data:; manifest-src 'self'; connect-src 'self' blob: data: wss://public.cloud.shiftr.io wss://broker.hivemq.com:8884 wss://broker.emqx.io:8084 https://www.cloudflare.com https://ntfy.sh https://cdn.jsdelivr.net/npm/; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Regatta">
 <link rel="apple-touch-icon" href="icon.png"><link rel="icon" type="image/png" href="icon.png">
@@ -118,6 +118,8 @@ input[type=number],select{background:var(--key);color:var(--keyink);border:0;bor
 #tot h3:first-child,#each h3:first-child{margin-top:0}
 /* Beim Zieleinlauf zählt der Platz: Bild weg, Uhr kleiner, Boote und Taste sofort zu sehen */
 .race #scene,.race #p3{display:none}.race #ueb{order:1}.race #t,.race #t.mid,.race #t.long{font-size:64px;margin-bottom:20px}.race #t [data-u]::after{font-size:13px;line-height:16px}.race .sky{padding-bottom:8px}.race #app{grid-template-rows:auto 1fr}.race #ph b{font-size:17px}
+#join.first{order:-1}#jcr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}#jcr .go{width:auto;padding:0 16px}#jm:empty,#jl:empty{display:none}#jm{font-weight:600}#jl{display:grid;gap:8px}#jl button{text-align:left;display:flex;justify-content:space-between;gap:16px;align-items:center}#jl small{font-size:15px;font-weight:400;opacity:.85;flex:none}
+.kz{display:grid;gap:4px;text-align:center}.kz b{font-size:34px;line-height:1.1;font-weight:700;letter-spacing:.06em;font-variant-numeric:tabular-nums;user-select:all;-webkit-user-select:all}.kz[hidden]{display:none}
 #mdc{display:grid;gap:8px}#mdc button{background:none;box-shadow:inset 0 0 0 1.500px var(--line);text-align:left;padding:8px 16px}#md textarea{min-height:96px}#vo{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 16px;align-items:center}#vo .sub{grid-column:1/-1;margin:0}#vo .lnk{white-space:nowrap}
 #qr2{background:#fff;border-radius:12px;padding:8px;width:min(100%,264px);margin:auto}#qr2 svg{display:block;width:100%}
 #chips{display:flex;flex-wrap:wrap;gap:8px}#chips button{background:none;box-shadow:inset 0 0 0 1.500px var(--line);padding:8px 16px}#chips [aria-pressed=true]{background:#ffd21f;color:#0a1e33;box-shadow:none;font-weight:700}#chips [aria-pressed=true]::before{content:"✓ "}#chips:empty{display:none}
@@ -176,7 +178,7 @@ dialog>header button{background:none;width:48px;padding:0;flex:none}dialog>heade
 <button class="go" id="new" type="button">Regatta anlegen</button>
 <div id="resume"></div>
 <div class="two"><button class="lnk" type="button" data-load>Sicherung laden</button><button class="lnk" type="button" data-ex>Probelauf zum Üben</button></div>
-<p>Du bekommst einen Link für alle Boote. Wer mitsegelt, braucht hier nichts zu tun und öffnet einfach den Link der Regattaleitung.</p></div>
+<p>Du bekommst einen Link für alle Boote. Wer mitsegelt, öffnet den Link der Regattaleitung oder gibt unten den Code ein.</p></div>
 
 <details class="card" id="ueb" data-t="start" open hidden><summary>Probelauf, zählt nirgends</summary><div><ol class="how"><li>Öffne im Bereich „Regatta“ den Link für die Boote auf einem zweiten Handy und den Leitungs-Link auf einem dritten.</li><li>Schaltet überall den Ton ein und tippt auf die 1.</li><li>Meldet nach dem Start ein Boot als Fehlstart.</li><li>Stoppt die Zeiten und tippt die Boote an, allein oder zu zweit. Tragt ein Boot als aufgegeben ein.</li><li>Schickt eine Nachricht an alle Boote.</li><li>Beendet den Lauf und seht euch unter „Läufe“ die Wertung an.</li></ol></div></details>
 <div class="grp" id="fin" data-t="start" hidden>
@@ -215,15 +217,19 @@ dialog>header button{background:none;width:48px;padding:0;flex:none}dialog>heade
 <div id="vo" data-v="lead boat" data-t="start" hidden><label class="ck"><input type="checkbox"><span>Zeiten ansagen</span></label><button class="lnk" type="button">Probe hören</button><p class="sub">Mit der Stimme deines Handys, bei eingeschaltetem Ton und offener App.</p></div>
 <section class="card" id="lockc" data-v="boat" data-t="start" hidden><h2>Auf dem Sperrbildschirm</h2>
 <fieldset class="seg" id="lockw" hidden><legend class="vh">Art der Anzeige</legend><label><input type="radio" name="lockw" value="timer"><span>iPhone-Timer</span></label><label><input type="radio" name="lockw" value="ton"><span>Wiedergabe</span></label></fieldset>
-<div class="grp" id="lockt" hidden><a class="q btn" id="tm" role="button">Timer stellen</a>
+<div class="grp" id="lockt" hidden><p id="tmn"><b>Vorher einmal einrichten:</b> Der iPhone-Timer braucht einen Kurzbefehl. Das dauert etwa zwei Minuten und gilt dann für alle Regatten.</p><a class="q btn" id="tm" role="button">Timer stellen</a>
 <p class="sub" id="tmp"></p>
-<details id="tmh"><summary>Einmal einrichten</summary><div><ol class="how"><li>App „Kurzbefehle“ öffnen und auf „+“ tippen.</li><li>Nach „Timer“ suchen und die Aktion „Timer starten“ hinzufügen.</li><li>Die Zahl antippen, „Kurzbefehleingabe“ wählen und als Einheit „Sekunden“ einstellen.</li><li>Oben den Namen in „Regatta-Timer“ ändern, genau so geschrieben. Fertig.</li></ol><a class="q btn" href="shortcuts://create-shortcut">Kurzbefehle öffnen</a></div></details></div>
+<details id="tmh"><summary id="tms">Kurzbefehl einrichten</summary><div><ol class="how"><li>App „Kurzbefehle“ öffnen und auf „+“ tippen.</li><li>Nach „Timer“ suchen und die Aktion „Timer starten“ hinzufügen.</li><li>Die Zahl antippen, „Kurzbefehleingabe“ wählen und als Einheit „Sekunden“ einstellen.</li><li>Oben den Namen in „Regatta-Timer“ ändern, genau so geschrieben. Fertig.</li></ol><a class="q btn" href="shortcuts://create-shortcut">Kurzbefehle öffnen</a><button class="q" id="tmok" type="button">Fertig eingerichtet</button></div></details></div>
 <div class="grp" id="lockp"><button class="q" id="lock" type="button" aria-pressed="false">Auf dem Sperrbildschirm anzeigen</button>
 <p class="sub">Countdown, Signale und Meldungen laufen dann auch bei gesperrtem Handy weiter. Andere Musik hält dabei an.</p></div></section>
 <div id="st" data-v="lead boat" data-t="start" hidden><span id="net" class="w">Verbinde …</span><span id="clk" class="w">Uhr wird abgeglichen …</span><span id="zst" hidden></span></div>
 <div id="upd" hidden><span id="updt"></span><button type="button" id="updgo">Jetzt laden</button></div>
 
 <section class="card" id="plist" hidden><h2>Geplante Läufe</h2><ol></ol></section>
+
+<section class="card" id="join" data-v="home boat" data-t="start" hidden><h2 id="joinh"></h2><div class="grp"><label for="jc" id="jcl">Code der Regattaleitung, zum Beispiel K7MX-4QRT</label>
+<div id="jcr"><input id="jc" type="text" maxlength="400" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-describedby="jm"><button class="go big" id="jgo" type="button">Verbinden</button></div><p id="jm" role="alert"></p></div>
+<div id="jl"></div><p class="sub" id="js"></p></section>
 
 <section class="card" id="plan" data-v="lead" data-t="plan" hidden><h2>Laufplan</h2><p id="pe">Noch kein Lauf geplant. Trag Datum und Uhrzeit ein, dann sehen alle Boote den Countdown schon jetzt.</p><ol></ol><p id="pm" role="alert"></p>
 <div class="two"><button class="q" id="padd" type="button">Lauf hinzufügen</button><button class="go" id="psend" type="button" disabled>Plan senden</button></div>
@@ -255,7 +261,8 @@ dialog>header button{background:none;width:48px;padding:0;flex:none}dialog>heade
 
 <section class="card" data-v="lead" data-t="club" hidden><h2>Link für die Boote</h2><div id="qr" role="img" aria-label="QR-Code mit dem Link für die Boote"></div>
 <div class="two"><button class="q" id="share" type="button">Link teilen</button><button class="q" id="copy" type="button">Link kopieren</button></div>
-<p id="url"></p><p>Der Link bleibt gleich und gilt auch für die nächsten Starts.</p></section>
+<p id="url"></p><p>Der Link bleibt gleich und gilt auch für die nächsten Starts.</p>
+<div class="kz" id="kz" hidden><span>Code für die Segler-App</span><b></b><span class="sub">Wer die App schon auf dem Home-Bildschirm hat, gibt dort nur diesen Code ein.</span></div></section>
 
 <section class="card" data-v="lead" data-t="club" hidden><h2>Regatten</h2><button class="go big" id="nrb" type="button">Neue Regatta anlegen</button><button class="q" type="button" data-ex>Probelauf zum Üben</button><div id="others"></div></section>
 
@@ -1212,7 +1219,7 @@ module.exports = QRCode;
 M["index"]=module.exports})({});
 return M.index})();</script>
 <script>{
-const VERSION='V16',STAND='17.12.2026';   // bei jeder Änderung erhöhen, ebenso version.json und CHANGELOG.md
+const VERSION='V17',STAND='17.12.2026';   // bei jeder Änderung erhöhen, ebenso version.json und CHANGELOG.md
 const $=i=>document.getElementById(i),MIN=6e4,RACE=6*36e5;
 const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=/g,'');
 const un64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
@@ -1299,12 +1306,14 @@ class Hub{
     let n=0,i=1,m=1;for(;;i++,m*=128){if(i>=this.buf.length)return;n+=(this.buf[i]&127)*m;if(!(this.buf[i]&128))break}
     if(i>4)return this.ws.close();
     if(n>BIG){const here=this.buf.length-i-1;this.skip=Math.max(0,n-here);this.buf=this.buf.slice(Math.min(this.buf.length,i+1+n));if(this.skip)return;continue}   // auf den offenen Servern darf jeder senden: Übergroßes ungelesen verwerfen
-    if(this.buf.length<i+1+n)return;const h=this.buf[0],b=this.buf.slice(i+1,i+1+n);this.buf=this.buf.slice(i+1+n);const k=h>>4;
-    if(k===2){if(b[1]===0)this.ws.send(packet(0x82,[0,1,...str(topic),0,...str(topic+'/frage'),0,...(zt?[...str(zt+'/+'),0]:[])]))}
-    else if(k===9){this.ready=true;zjoin(this);if(clear)this.ws.send(packet(0x31,str(clear)));this.wait=1500;status();if(queue||view==='lead'&&raw)this.put(raw);else this.ask()}
+    if(this.buf.length<i+1+n)return;const h=this.buf[0],b=this.buf.slice(i+1,i+1+n);this.buf=this.buf.slice(i+1+n);this.frame(h>>4,h,b)}}
+  frame(k,h,b){
+    if(k===2){if(b[1]===0)this.ws.send(packet(0x82,[0,1,...str(topic),0,...str(topic+'/frage'),0,...(zt?[...str(zt+'/+'),0]:[]),...(kt?[...str(kt+'/frage'),0]:[])]))}
+    else if(k===9){this.ready=true;zjoin(this);if(clear)this.ws.send(packet(0x31,str(clear)));this.wait=1500;status();if(queue||view==='lead'&&raw)this.put(raw);else this.ask();if(view==='lead')this.tell()}
     else if(k===4&&b[1]===7&&queue===raw){queue=null;say((sent||'An alle Boote gesendet.')+note);note=sent=''}
     else if(k===3){const l=b[0]<<8|b[1],t=new TextDecoder().decode(new Uint8Array(b.slice(2,2+l))),x=new TextDecoder().decode(new Uint8Array(b.slice(2+l+(h&6?2:0))));
-      t===topic?newer(x,this):zt&&t.startsWith(zt+'/')?zin(x,this):t===topic+'/frage'&&answer(this)}}}
+      t===topic?newer(x,this):zt&&t.startsWith(zt+'/')?zin(x,this):t===topic+'/frage'?answer(this):kt&&t===kt+'/frage'&&this.tell(view==='lead'?50:1200+Math.random()*2500)}}
+  tell(ms=0){if(!kt||this.td)return;const t=kt,m=kx;this.td=setTimeout(()=>{this.td=0;if(this.ready&&kt===t)this.ws.send(packet(view==='lead'?0x31:0x30,[...str(t),...enc(m)]))},ms)}   // kurzer Code → Regatta
   async put(m){if(!m||!this.ready)return;const t=topic,x=await seal(m);if(this.ready&&t===topic)this.ws.send(packet(0x33,[...str(t),0,7,...enc(x)]))}     // bleibt auf dem Server liegen, wenn er das kann
   ask(){if(this.ready)this.ws.send(packet(0x30,[...str(topic+'/frage'),...enc('?')]))}
   ping(){if(Date.now()-this.seen>45000){const w=this.ws;this.ws=null;w?.close();this.open()}else if(this.ready)this.ws.send(new Uint8Array([0xC0,0]))}
@@ -1320,6 +1329,25 @@ async function seal(m){   // einmal verschlüsseln, an alle Server dieselbe Nach
   if(job.m!==m)job={m,p:(async()=>{const i=crypto.getRandomValues(new Uint8Array(12)),c=await crypto.subtle.encrypt({name:'AES-GCM',iv:i},box,enc(m));return JSON.stringify({v:2,i:b64(i),c:b64(c)})})()};
   const x=await job.p;if(job.m===m)sealed={m,x};return x}
 async function unseal(x){const m=JSON.parse(x);if(m.v!==2)throw 0;return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:un64(m.i)},box,un64(m.c)))}
+/* ---------- Kurzer Code ----------
+   Acht Zeichen, aus dem Regatta-Code berechnet. Wer ihn eintippt, fragt auf einem Kanal nach, der nur aus diesen acht Zeichen folgt, und bekommt
+   den vollen Code verschlüsselt zurück. Die Antwort zählt nur, wenn sich aus ihr wieder dieselben acht Zeichen ergeben, niemand kann also auf eine
+   fremde Regatta umleiten. Die Ableitung ist absichtlich langsam, damit sich Codes nicht massenhaft durchprobieren lassen. */
+const ABC='23456789ABCDEFGHJKLMNPQRSTUVWXYZ';let kt='',kx='',ks='';
+const slow=async(x,salt,bits)=>new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:enc(salt),iterations:200000},await crypto.subtle.importKey('raw',enc(x),'PBKDF2',false,['deriveBits']),bits));
+const shortOf=async c=>{let n=0n;for(const b of await slow(c,'regatta-kurz',40))n=n<<8n|BigInt(b);let o='';for(let i=0;i<8;i++){o=ABC[Number(n&31n)]+o;n>>=5n}return o};
+const shortKey=async s=>{const b=await slow(s,'regatta-kurz-kanal',512);return{k:await crypto.subtle.importKey('raw',b.slice(0,32),'AES-GCM',false,['encrypt','decrypt']),t:'regatta-start/'+b64(b.slice(32)).slice(0,24)}};
+async function short(c){const o=store.get(c+':kurz');if(o?.x)return o;
+  const s=await shortOf(c),{k,t}=await shortKey(s),i=crypto.getRandomValues(new Uint8Array(12)),n={s,t,x:JSON.stringify({v:4,i:b64(i),c:b64(await crypto.subtle.encrypt({name:'AES-GCM',iv:i},k,enc(c)))})};store.set(c+':kurz',n);return n}
+class Seek extends Hub{   // eigene kurze Verbindung, nur um zu einem Code die Regatta zu finden
+  frame(k,h,b){if(!this.t)return;if(k===2){if(b[1]===0)this.ws.send(packet(0x82,[0,1,...str(this.t),0]))}
+    else if(k===9){this.ready=true;this.wants()}
+    else if(k===3){const l=b[0]<<8|b[1];this.found(new TextDecoder().decode(new Uint8Array(b.slice(2+l+(h&6?2:0)))))}}
+  wants(){if(this.ready&&!this.off){this.ws.send(packet(0x30,[...str(this.t+'/frage'),...enc('?')]));setTimeout(()=>this.wants(),3000)}}}
+async function seek(s){
+  const{k,t}=await shortKey(s);let l=[];
+  try{return await new Promise((ok,no)=>{setTimeout(()=>no(Error(l.some(h=>h.ready)?'leer':'netz')),10000);
+    l=HUBS.map(d=>{const h=new Seek(d);h.t=t;h.found=async x=>{try{const m=JSON.parse(x);if(m.v!==4)return;const c=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:un64(m.i)},k,un64(m.c)));if(/^[\w-]{16}$/.test(c)&&await shortOf(c)===s)ok(c)}catch{}};return h})})}finally{for(const h of l)h.close()}}
 const online=()=>hubs.some(h=>h.ready);
 function answer(h){asked=Date.now();if(!raw||h.due)return;const at=Date.now();h.due=setTimeout(()=>{h.due=0;if(h.fresh<at){h.put(raw);h.told=Date.now()}},Math.max(view==='lead'?50:300+Math.random()*1500,(h.told||0)+2000-at))}   // nur antworten, wenn es noch niemand getan hat
 async function newer(x,h){   // nur annehmen, was mit dem Schlüssel dieser Regatta unterschrieben ist
@@ -1492,7 +1520,9 @@ $('lock').onclick=()=>{
 const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1;
 let tmFor=0;
 function lockWay(v){if(v)store.set('sperre',v);const w=IOS?store.get('sperre')||'timer':'ton';$('lockw').hidden=!IOS;$('lockt').hidden=w!=='timer';$('lockp').hidden=w==='timer';
-  for(const i of $('lockw').querySelectorAll('input'))i.checked=i.value===w;if(w==='timer'&&lkOn)lockOff();timerShow()}
+  for(const i of $('lockw').querySelectorAll('input'))i.checked=i.value===w;if(w==='timer'&&lkOn)lockOff();setup();timerShow()}
+const setup=()=>{const ok=!!store.get('kurzbefehl');$('tmn').hidden=ok;$('tmh').open=!ok;$('tms').textContent=ok?'Kurzbefehl: Anleitung':'Kurzbefehl einrichten';$('tmok').hidden=ok};
+$('tmok').onclick=()=>{store.set('kurzbefehl',1);setup();say('Gut. Ab jetzt reicht ein Tipp auf „Timer stellen“.')};
 for(const i of $('lockw').querySelectorAll('input'))i.onchange=()=>lockWay(i.value);
 const timerAim=()=>{const a=look().a,s=a?.t?(a.t-now())/1000:0;return s>5&&s<86400?{t:a.t,s}:null};
 function timerShow(){if($('lockt').hidden)return;const g=timerAim(),set=g&&tmFor===g.t,late=tmFor&&!set&&(g||look().a?.hold);
@@ -1504,7 +1534,7 @@ async function notify(title,body){if(!document.hidden||!('Notification'in window
 /* ---------- Name und Zieleinlauf ----------
    Gespeichert wird der Zeitpunkt auf der gemeinsamen Uhr, die gesegelte Zeit ergibt sich daraus minus Startzeit.
    Ein Lauf: start, title, no, end beendet um, fs Fehlstarts, f Zieleinläufe {i Kennung, at, name}, o Gründe ohne Platz {Segelnummer: dns, dnf, dsq}. */
-const name=()=>{$('h').textContent=S.r||'Regatta-Start';document.title=S.r||'Regatta-Start';if(document.activeElement!==$('nm'))$('nm').value=S.r;if(view==='lead'&&S.r&&leads()[0]?.r!==S.r)remember()};
+const name=()=>{$('h').textContent=S.r||'Regatta-Start';document.title=S.r||'Regatta-Start';if(document.activeElement!==$('nm'))$('nm').value=S.r;if(view==='lead'&&S.r&&leads()[0]?.r!==S.r)remember();if(view==='boat'&&S.r&&sailed()[0]?.r!==S.r)sail()};
 let runs=[],undoFT,before=null,cur=null,aim='',stale=false;const open=new Set;
 const saveRuns=()=>{store.set(code+':laeufe',runs);commit()},run=()=>runs.find(x=>x.start===cur);
 const dur=ms=>fmt(Math.floor(ms/1000))+','+Math.floor(ms%1000/100);
@@ -1784,6 +1814,22 @@ async function safety(){
     :keep?'Dieser Browser hat dauerhaften Speicher zugesagt. Auf dem iPhone ist die App auf dem Home-Bildschirm trotzdem der sicherere Weg:':'Im Browser können Daten nach längerer Pause gelöscht werden. Als App auf dem Home-Bildschirm sind sie besser geschützt:'}
 const leads=()=>store.get('leitung')||[];
 const remember=()=>{const h=location.hash.slice(1);store.set('leitung',[{h,r:S.r},...leads().filter(x=>x.h!==h)].slice(0,30))};
+const sailed=()=>store.get('segler')||[],sail=()=>store.set('segler',[{h:code,r:S.r},...sailed().filter(x=>x.h!==code)].slice(0,12));   // Regatten, bei denen dieses Handy mitsegelt, die letzte zuerst
+const nice=s=>s.slice(0,4)+'-'+s.slice(4);
+function joinCard(){const l=sailed().filter(x=>view!=='boat'||x.h!==code).slice(0,5),a=app();
+  $('joinh').textContent=view==='home'?'Mitsegeln':$('join').classList.contains('first')?'Neue Regatta?':'Andere Regatta';$('jm').textContent='';
+  $('jl').replaceChildren(...l.map(x=>{const b=el('button','q'),t=store.get(x.h)?.p?.at(-1);b.type='button';b.append(el('span','',x.r||'Regatta ohne Namen'),el('small','',t?day(t):'ohne Termin'));b.onclick=()=>location.hash=x.h;return b}));
+  $('js').textContent=view==='home'||a?'Du brauchst für neue Regatten keinen neuen Link. Gib hier nur den neuen Code ein.':`Code dieser Regatta: ${ks?nice(ks):'…'}. Hast du die App schon auf dem Home-Bildschirm, gib ihn dort ein. ${IOS?'Sonst einmalig: „Teilen“ antippen, dann „Zum Home-Bildschirm“.':''}`}
+async function joinGo(){const v=$('jc').value.trim(),m=t=>$('jm').textContent=t;if(!v)return m('Bitte den Code eintragen.');
+  const h=/#(L\.[\w-]+\.[\w-]+\.[\w-]+|[\w-]{16})$/.exec(v)?.[1]||(/^[\w-]{16}$/.test(v)?v:'');
+  if(h){$('jc').value='';if(h===code)return m('Mit dieser Regatta bist du schon verbunden.');location.hash=h;return}
+  const s=v.toUpperCase().replace(/[^A-Z0-9]/g,'');if(s.length!==8)return m('Der Code hat acht Zeichen, zum Beispiel K7MX-4QRT.');if(/[01IO]/.test(s))return m('Im Code gibt es kein O, I, 0 oder 1. Schau bitte noch einmal genau hin.');
+  if(s===ks&&view==='boat')return m('Mit dieser Regatta bist du schon verbunden.');
+  $('jgo').disabled=true;$('jgo').textContent='Suche …';m('');const at=location.hash;
+  try{const c=await seek(s);if(location.hash===at){$('jc').value='';location.hash=c}}
+  catch(e){m(e.message==='leer'?'Zu diesem Code gibt es keine Regatta. Prüf ihn noch einmal oder frag die Regattaleitung.':'Kein Netz. Versuch es bitte gleich noch einmal.')}
+  $('jgo').disabled=false;$('jgo').textContent='Verbinden'}
+$('jgo').onclick=joinGo;$('jc').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();joinGo()}};
 $('bsave').onclick=async()=>{const ok=await give(`Sicherung ${S.r||'Regatta'} ${day(now())}.json`,JSON.stringify({app:'regatta-start',version:VERSION,leitung:location.hash.slice(1),stand:S,post:raw,laeufe:runs,boote:boats,klassen,streicher:$('dis').value,wert}),'application/json');if(ok)say('Sicherung erstellt.')};
 for(const b of document.querySelectorAll('[data-load]'))b.onclick=()=>$('bfile').click();
 $('bfile').onchange=async()=>{const f=$('bfile').files[0];$('bfile').value='';if(!f)return;
@@ -1835,7 +1881,7 @@ function draw(){
   const ended=!a&&S.p.length&&S.e.includes(S.p.at(-1))&&now()-S.p.at(-1)<RACE;
   const ff=foul(L);$('fs').hidden=!ff;if(ff){const[b,c]=$('fs').children,x=foulText(ff),y=ff.b.length?'Zurück zur Startlinie. Für alle anderen läuft das Rennen weiter.':'';if(b.textContent!==x)b.textContent=x;if(c.textContent!==y)c.textContent=y}
   const pm=post(),sm=pm&&(lead||store.get(code+':gelesen')!==pm.t);$('msg').hidden=!sm;if(sm){const[b,c]=$('msg').firstChild.children,x=`${lead?'An alle Boote':'Nachricht der Regattaleitung'}, ${hm(pm.t)} Uhr`;if(b.textContent!==pm.x)b.textContent=pm.x;if(c.textContent!==x)c.textContent=x;$('msg').lastChild.textContent=lead?'Zurücknehmen':'Gelesen'}
-  $('ueb').hidden=!(S.u&&lead);
+  $('ueb').hidden=!(S.u&&lead);if(!lead){const old=L.next===null&&S.p.length>0&&now()-S.p.at(-1)>12*36e5;if($('join').classList.contains('first')!==old){$('join').classList.toggle('first',old);joinCard()}}
   const p=ff&&!ff.b.length?'Neue Startzeit folgt':!a?(ended?(lauf(S.p.length)||'Lauf')+' beendet':lead?'Bereit':'Warte auf die Startzeit'):a.hold?(n||'Start')+' verschoben':past?(n?n+' gestartet':'Gestartet'):(n?n+': ':'')+'Start um '+at(a.t);
   if($('p1').textContent!==p)$('p1').textContent=p;
   const z=TOOT.find(x=>x<=r);
@@ -1945,7 +1991,7 @@ document.addEventListener('pointerdown',()=>{if(snd)wake().catch(()=>{});awake()
 const base=()=>location.origin+location.pathname,link=()=>base()+'#'+code;
 const copy=async(s,ok)=>{try{await navigator.clipboard.writeText(s);say(ok)}catch{say('Kopieren ging nicht. Link bitte lange antippen und kopieren.')}};
 $('copy').onclick=()=>copy(link(),'Link für die Boote kopiert.');$('copyl').onclick=()=>copy(location.href,'Leitungs-Link kopiert.');
-$('share').onclick=async()=>{if(!navigator.share)return copy(link(),'Link für die Boote kopiert.');try{await navigator.share({title:'Regatta-Start',text:'Countdown zum Regattastart',url:link()})}catch{}};
+$('share').onclick=async()=>{if(!navigator.share)return copy(link(),'Link für die Boote kopiert.');try{await navigator.share({title:'Regatta-Start',text:`Countdown zum Regattastart${ks?`. Code für die Segler-App: ${nice(ks)}`:''}`,url:link()})}catch{}};
 /* ---------- Neue Regatta und frühere Boote ----------
    Jede Regatta hat ihren eigenen Schlüssel, Link und eine eigene Kopie der Bootsliste. Wer hier eine Crew ändert,
    ändert also nichts an früheren Regatten. */
@@ -1996,7 +2042,7 @@ $('mdb').onclick=()=>{$('mdt').value='';$('mdgo').disabled=true;$('md').showModa
 $('mdgo').onclick=()=>{const x=$('mdt').value.trim().replace(/\s+/g,' ');if(!x)return;$('md').close();send(S.p,S.h,S.r,{l:S.l,m:{t:Math.round(now()),x},say:'Nachricht an alle Boote gesendet.'}).catch(()=>{});scrollTo({top:0,behavior:'smooth'})};
 $('msg').lastChild.onclick=()=>{if(view==='lead')send(S.p,S.h,S.r,{l:S.l,m:null,say:'Nachricht zurückgenommen.'}).catch(()=>{});else{store.set(code+':gelesen',S.m?.t);draw()}};
 holdable($('rdel'),async()=>{if(!online())return say('Zum Löschen auf den Servern braucht es Netz.');if(!confirm(`„${S.r||'Regatta ohne Namen'}“ mit allen Zeiten endgültig löschen? Das lässt sich nicht rückgängig machen.`))return;
-  const c=code,h0=location.hash.slice(1),t=[topic,...await Promise.all(parts().map(([c])=>zname(c)))];clearTimeout(zT);zk=null;queue=null;raw='';   // leere Nachricht = auf dem Server gelöscht
+  const c=code,h0=location.hash.slice(1),t=[topic,...(kt?[kt]:[]),...await Promise.all(parts().map(([c])=>zname(c)))];clearTimeout(zT);zk=null;queue=null;raw='';   // leere Nachricht = auf dem Server gelöscht
   for(const h of hubs)if(h.ready)for(const x of t)h.ws.send(packet(0x31,str(x)));await sleep(600);disconnect();
   try{for(const k of Object.keys(localStorage))if(k==='regatta:'+c||k.startsWith('regatta:'+c+':'))localStorage.removeItem(k)}catch{}
   store.set('leitung',leads().filter(x=>x.h!==h0));location.hash=''});
@@ -2022,8 +2068,9 @@ if(app()&&IOS){const e=document.documentElement,full=()=>{const a=Math.max(scree
   e.classList.add('app');full();matchMedia('(orientation:landscape)').addEventListener('change',full);if(Math.max(screen.width,screen.height)>=812)e.classList.add('rund')}   // Display mit runden Ecken: unten immer Abstand lassen
 async function boot(){
   badge(location.hash.slice(1));
-  const h=location.hash.slice(1),top=leads()[0]?.h;if(first){first=false;if(app()&&top&&top!==h&&leads().some(x=>x.h===h))return location.replace('#'+top)}
-  disconnect();clearTimeout(zT);zk=null;zt='';zm={};zc.clear();zn.clear();peers.clear();task='a';aim='';S={n:0,r:'',p:[],h:0,e:[],l:[],f:[],m:null,u:0};raw='';if(lk)lockOff();noUndo();selKey='';cur=null;dirty=false;listKey='';queue=null;prep=false;runs=[];view='home';name();
+  const h=location.hash.slice(1),top=leads()[0]?.h;if(first){first=false;if(app()&&top&&top!==h&&leads().some(x=>x.h===h))return location.replace('#'+top);
+    const b=sailed();if(app()&&b[0]&&b[0].h!==h&&b.some(x=>x.h===h))return location.replace('#'+b[0].h)}   // Segler-App: immer dieselbe App, immer die letzte Regatta
+  disconnect();clearTimeout(zT);kt=kx=ks='';$('join').classList.remove('first');zk=null;zt='';zm={};zc.clear();zn.clear();peers.clear();task='a';aim='';S={n:0,r:'',p:[],h:0,e:[],l:[],f:[],m:null,u:0};raw='';if(lk)lockOff();noUndo();selKey='';cur=null;dirty=false;listKey='';queue=null;prep=false;runs=[];view='home';name();
   if(h.startsWith('L.'))try{const[,d,x,y]=h.split('.'),jwk={kty:'EC',crv:'P-256',d,x,y,ext:true};
     key=await crypto.subtle.importKey('jwk',jwk,ALG,false,['sign']);const raw=new Uint8Array([4,...un64(x),...un64(y)]);
     pub=b64(raw);const z=await zkeys(d);zk=z.k;zt=z.t;zsalt=z.s;code=b64(await crypto.subtle.digest('SHA-256',raw)).slice(0,16);view='lead'}catch{say('Dieser Leitungs-Link ist unvollständig.',0)}
@@ -2031,11 +2078,11 @@ async function boot(){
   else if(h)say('Dieser Link ist unvollständig. Bitte noch einmal vollständig kopieren.',0);
   for(const e of document.querySelectorAll('[data-v]'))e.hidden=!e.dataset.v.split(' ').includes(view);
   $('snd').hidden=view==='home';$('son').hidden=view!=='boat'||snd;for(const i of['ueb','msg','run','fin','plist','score','log','kl'])$(i).hidden=true;go('start');tmFor=0;lockWay();
-  if(view==='home'){resume();news();return}
-  const mine=code,w=await keys();if(mine!==code)return;box=w.k;topic=w.t;sealed={m:'',x:''};job={m:''};
+  if(view==='home'){resume();joinCard();news();return}
+  const mine=code,[w,kz]=await Promise.all([keys(),short(code)]);if(mine!==code)return;kt=kz.t;kx=kz.x;ks=kz.s;$('kz').hidden=false;$('kz').children[1].textContent=nice(ks);box=w.k;topic=w.t;sealed={m:'',x:''};job={m:''};
   // Regatten aus der Zeit vor V09: die alte, lesbare Nachricht auf den Servern löschen
   clear=view==='lead'&&!!store.get(code)?.n&&!store.get(code+':v2')?'regatta-start/'+code:'';store.set(code+':v2',1);
-  raw=store.get(code+':post')||'';S=clean({...S,...store.get(code)});runs=store.get(code+':laeufe')||[];boats=store.get(code+':boote')||[];klassen=store.get(code+':klassen')||[];$('find').value='';$('dis').value=store.get(code+':streicher')||'0';wert=goodWert(store.get(code+':wert'));if(view==='lead'){const z=store.get(code+':z');zm=z||{};commit(z?0:1)}$('ysl').dataset.k='';name();finishes();plan();if(view==='lead'){remember();safety()}news();
+  raw=store.get(code+':post')||'';S=clean({...S,...store.get(code)});runs=store.get(code+':laeufe')||[];boats=store.get(code+':boote')||[];klassen=store.get(code+':klassen')||[];$('find').value='';$('dis').value=store.get(code+':streicher')||'0';wert=goodWert(store.get(code+':wert'));if(view==='lead'){const z=store.get(code+':z');zm=z||{};commit(z?0:1)}$('ysl').dataset.k='';name();finishes();plan();if(view==='lead'){remember();safety()}else{sail();joinCard()}news();
   if(view==='lead'){$('url').textContent=link();for(const[i,t]of[['qr',link()],['qr2',base()+'#'+h]])try{const q=new QRCode(-1,1);q.addData(t);q.make();const n=q.getModuleCount();let p='';for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.isDark(y,x))p+=`M${x+2} ${y+2}h1v1h-1z`;
     $(i).innerHTML=`<svg viewBox="0 0 ${n+4} ${n+4}" shape-rendering="crispEdges"><path d="${p}" fill="#000"/></svg>`}catch{$(i).hidden=true}}
   draw();connect();awake();syncClock();status();if(view==='lead'){others();if(hello||fresh)send([],0,fresh,{u:practice,say:practice?'Probelauf angelegt. Nichts davon zählt.':'Neue Regatta angelegt. Teil jetzt den neuen Link mit den Booten.'}).catch(()=>{});if(hello&&!practice)go('club');fresh='';hello=false;practice=0}}

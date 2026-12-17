@@ -25,6 +25,8 @@ Gespeicherte Daten (localStorage, Schlüssel `regatta:…`) und alte Sicherungen
 - Steuermann und Crew werden nie übertragen (`n|`-Einträge nur lokal), Ergebnisse nie an die Boote
 - Änderungen an Läufen und Booten immer über `saveRuns()` oder `saveBoats()` speichern, sonst kommen sie auf den anderen Handys nicht an. „Rückgängig“ immer über `undoable()`
 
+- Kurzer Code (acht Zeichen): folgt rechnerisch aus dem Regatta-Code (`shortOf`). Eine Antwort zählt nur, wenn sich daraus wieder derselbe kurze Code ergibt. Salz und Rundenzahl nie ändern, sonst gelten alte Codes nicht mehr
+
 ## Gestaltung
 - Abstände zum Displayrand nur über die Variablen `--st`, `--sb`, `--sl`, `--sr` (Uhrzeit-Leiste, Home-Balken, Kamera quer)
 - `icon.png` ist das Symbol der Segler, `icon-leitung.png` das der Regattaleitung

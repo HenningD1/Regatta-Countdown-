@@ -1,5 +1,11 @@
 # Änderungen
 
+## V17 (17.12.2026)
+
+- Eine Segler-App für alle Regatten: Sie kommt nur einmal auf den Home-Bildschirm. Für eine neue Regatta gibt man dort den neuen Code ein, zum Beispiel K7MX-4QRT. Die Regattaleitung findet ihn im Bereich „Regatta“ unter dem Link
+- Die Segler-App öffnet immer die zuletzt benutzte Regatta. Frühere Regatten stehen zum Antippen bereit
+- Der iPhone-Timer erklärt jetzt deutlich, dass vorher einmal ein Kurzbefehl nötig ist. Die Anleitung bleibt offen, bis man „Fertig eingerichtet“ antippt
+
 ## V16 (17.12.2026)
 
 - Behoben: Kam während eines Tipps auf ein Boot etwas von einem anderen Handy, konnte der Tipp verloren gehen
