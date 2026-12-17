@@ -1,5 +1,11 @@
 # Änderungen
 
+## V07 (17.12.2026)
+
+- „Fehlstart melden“: entweder alle Boote zurück oder nur einzelne Segelnummern. Alle Boote sehen und hören die Meldung, sie steht auch im Protokoll und im Ergebnis
+- Anzeige auf dem Sperrbildschirm für die Segler, mit Restzeit, Signalen und Meldungen bei gesperrtem Handy
+- Sicherheit: strengere Regeln, welche Programme und Server die Seite nutzen darf, Prüfsummen für die Texterkennung, Schutz gegen übergroße oder massenhafte Nachrichten, keine Einbettung in fremde Seiten
+
 ## V06 (17.12.2026)
 
 - Leiste unten für die Regattaleitung: Start, Laufplan, Läufe, Boote, Regatta

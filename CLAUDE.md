@@ -15,3 +15,8 @@ Gespeicherte Daten (localStorage, Schlüssel `regatta:…`) und alte Sicherungen
 - `einlesen.js`: liest Bootslisten (Excel, CSV, PDF, Foto), wird erst bei Bedarf geladen
 - `lib/`: pdf.js von Mozilla (Apache 2.0). Die Texterkennung für Fotos (Tesseract.js 5.1.1) kommt bei Bedarf von cdn.jsdelivr.net
 - `sw.js`: hält die Seite für den Start ohne Netz bereit
+
+## Sicherheit
+- Die Content-Security-Policy in `index.html` enthält die Prüfsummen der beiden eingebetteten Skripte. Nach jeder Änderung an einem Skript neu berechnen (sha256 des Inhalts zwischen den script-Tags), sonst startet die Seite nicht
+- Neue Server oder Programme von außen müssen dort eingetragen werden
+- Text von außen nur mit `textContent` oder `esc()` anzeigen

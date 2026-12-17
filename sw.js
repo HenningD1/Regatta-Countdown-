@@ -11,3 +11,4 @@ self.addEventListener('fetch',e=>{
     const c=await caches.open(CACHE),stop=new AbortController(),t=setTimeout(()=>stop.abort(),key.startsWith('lib/')?60000:5000);
     try{const r=await fetch(page?u.pathname:e.request.url,{cache:'no-cache',signal:stop.signal});if(r.ok){await c.put(key,r.clone());return r}return await c.match(key)||r}
     catch(x){const r=await c.match(key);if(r)return r;throw x}finally{clearTimeout(t)}})())});
+self.addEventListener('notificationclick',e=>{e.notification.close();e.waitUntil(self.clients.matchAll({type:'window'}).then(l=>l[0]?.focus()))});

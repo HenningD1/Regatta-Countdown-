@@ -39,8 +39,9 @@ async function unzip(buf){
   for(let i=v.getUint16(e+10,true);i>0;i--){
     const how=v.getUint16(p+10,true),size=v.getUint32(p+20,true),n=v.getUint16(p+28,true),at=v.getUint32(p+42,true);
     const name=new TextDecoder().decode(u.subarray(p+46,p+46+n)),from=at+30+v.getUint16(at+26,true)+v.getUint16(at+28,true);
-    files.set(name,async()=>{const d=u.slice(from,from+size);
-      return how===0?new TextDecoder().decode(d):new Response(new Blob([d]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text()});
+    files.set(name,async()=>{const d=u.slice(from,from+size);if(how===0)return new TextDecoder().decode(d);
+      const r=new Blob([d]).stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader(),td=new TextDecoder;let s='',n=0;   // höchstens 40 MB entpacken
+      for(;;){const{done,value}=await r.read();if(done)return s+td.decode();if((n+=value.length)>4e7){r.cancel();throw Error('Diese Excel-Datei ist zu groß.')}s+=td.decode(value,{stream:true})}});
     p+=46+n+v.getUint16(p+30,true)+v.getUint16(p+32,true)}
   return files}
 async function readExcel(buf){
@@ -98,8 +99,8 @@ async function readImage(file,tell){
 const OCR='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/';let reader=null,progress=()=>{};
 async function words(c,tell){
   progress=tell;tell('Texterkennung wird geladen …');
-  if(!self.Tesseract)await new Promise((ok,no)=>{const s=document.createElement('script');s.src=OCR+'tesseract.min.js';s.crossOrigin='anonymous';s.onload=ok;s.onerror=()=>{s.remove();no(Error('Die Texterkennung ließ sich nicht laden. Dafür braucht das Handy Internet.'))};document.head.append(s)});
-  if(!reader){reader=Tesseract.createWorker('deu',1,{workerPath:OCR+'worker.min.js',logger:m=>progress(m.status==='recognizing text'?`Text wird erkannt … ${Math.round(m.progress*100)} %`:'Texterkennung wird geladen …')});
+  if(!self.Tesseract)await new Promise((ok,no)=>{const s=document.createElement('script');s.src=OCR+'tesseract.min.js';s.crossOrigin='anonymous';s.integrity='sha256-qOKZGNCYsrBuEBK9rv+0rsBEXF1WVHCQI+C9H0QqgOg=';s.onload=ok;s.onerror=()=>{s.remove();no(Error('Die Texterkennung ließ sich nicht laden. Dafür braucht das Handy Internet.'))};document.head.append(s)});
+  if(!reader){reader=fetch(OCR+'worker.min.js',{integrity:'sha256-rKEiljn8mQfYb5boJZVaK3xXFtF/O8Os1x+cerZhgfw='}).then(r=>r.blob()).then(b=>Tesseract.createWorker('deu',1,{workerBlobURL:false,workerPath:URL.createObjectURL(new Blob([b],{type:'text/javascript'})),logger:m=>progress(m.status==='recognizing text'?`Text wird erkannt … ${Math.round(m.progress*100)} %`:'Texterkennung wird geladen …')}));   // beide Programmteile nur mit bekannter Prüfsumme
     reader.catch(()=>reader=null)}
   const w=await reader.catch(()=>{throw Error('Die Texterkennung ließ sich nicht laden. Dafür braucht das Handy Internet.')});
   await w.setParameters({tessedit_pageseg_mode:'6',preserve_interword_spaces:'1'});
@@ -134,6 +135,7 @@ export function boatsFrom(rows,roles,head){
     if(!n&&m){n=m;m=''}return{n:n.slice(0,60),m:m.slice(0,60),c:c.slice(0,40),y}}).filter(b=>b.n||b.c&&b.y)}
 
 export async function readFile(file,tell=()=>{}){
+  if(file.size>25e6)throw Error('Diese Datei ist zu groß. Bitte höchstens 25 MB.');
   const name=file.name.toLowerCase(),buf=await file.arrayBuffer(),b=new Uint8Array(buf,0,Math.min(8,buf.byteLength)),sig=String.fromCharCode(...b);
   let rows;
   if(sig.startsWith('%PDF'))rows=await readPdf(buf,tell);
@@ -142,4 +144,4 @@ export async function readFile(file,tell=()=>{}){
   else if(file.type.startsWith('image/')||/\.(jpe?g|png|heic|heif|webp|gif|bmp|tiff?)$/.test(name))rows=await readImage(file,tell);
   else rows=readText(decode(buf));
   if(!rows.length)throw Error('In dieser Datei wurde kein Text gefunden.');
-  return rows}
+  return rows.slice(0,1000)}
