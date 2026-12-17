@@ -21,6 +21,9 @@ Gespeicherte Daten (localStorage, Schlüssel `regatta:…`) und alte Sicherungen
 - Neue Server oder Programme von außen müssen dort eingetragen werden
 - Text von außen nur mit `textContent` oder `esc()` anzeigen
 - Nachrichten sind mit AES-GCM verschlüsselt. Kanalname und Schlüssel entstehen aus dem Teil des Links hinter dem #. Dieser Teil darf nie an einen Server gehen
+- Abgleich zwischen Handys der Leitung: eigener Kanal und Schlüssel, abgeleitet aus dem geheimen Teil des Leitungs-Links. Boote dürfen davon nichts lesen können
+- Steuermann und Crew werden nie übertragen (`n|`-Einträge nur lokal), Ergebnisse nie an die Boote
+- Änderungen an Läufen und Booten immer über `saveRuns()` oder `saveBoats()` speichern, sonst kommen sie auf den anderen Handys nicht an. „Rückgängig“ immer über `undoable()`
 
 ## Gestaltung
 - Abstände zum Displayrand nur über die Variablen `--st`, `--sb`, `--sl`, `--sr` (Uhrzeit-Leiste, Home-Balken, Kamera quer)

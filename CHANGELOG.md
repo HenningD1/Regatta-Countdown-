@@ -1,5 +1,17 @@
 # Änderungen
 
+## V15 (17.12.2026)
+
+- Mehrere Handys können gemeinsam leiten. Zielzeiten, Segelnummern und Wertung sind sofort auf allen gleich, auch nach einem Funkloch. Ist ein Akku leer, macht ein anderes Handy weiter
+- „Noch auf dem Wasser“ zeigt alle Boote, die noch fehlen. Boot antippen statt Segelnummer schreiben
+- Nicht gestartet, aufgegeben oder disqualifiziert lässt sich je Boot eintragen, die Punkte dafür sind einstellbar
+- Nachricht an alle Boote, mit Vorlagen für Flaute und schlechtes Wetter
+- Ansage der Restzeit und der Meldungen mit der Stimme des Handys
+- Probelauf zum Üben mit erfundenen Booten
+- Regatta löschen, vom Handy und von den Servern
+- Datenschutz: Zielzeiten und Segelnummern gehen verschlüsselt nur an Handys mit Leitungs-Link. Namen und Crews bleiben auf dem Handy, auf dem sie eingetragen wurden
+- Alle Handys der Leitung brauchen V15
+
 ## V14 (17.12.2026)
 
 - Das Menü unten sitzt jetzt in allen Bereichen an derselben Stelle. In der App auf dem Home-Bildschirm stand es bei kurzen Seiten (Laufplan, Läufe, Boote) zu hoch
