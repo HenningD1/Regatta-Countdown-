@@ -1,5 +1,9 @@
 # Änderungen
 
+## V13 (17.12.2026)
+
+- Das Menü unten ist jetzt eine schmale, schwebende Leiste aus Milchglas. Sie sitzt weiter unten, der leere Streifen darunter ist weg
+
 ## V12 (17.12.2026)
 
 - Die Tute zeigt jetzt in die richtige Richtung, in der App und im Symbol der Regattaleitung

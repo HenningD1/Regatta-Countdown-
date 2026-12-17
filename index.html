@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#071a2c" media="(prefers-color-scheme:dark)">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-phb1rF7hsV480u0xi0HAp81mWHudUAR4pxt+sNgHpag=' 'sha256-2ecMEdApi4TUVWV0CUGp+vqZxeex9e6+ThfELrSWD8c=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/; worker-src 'self' blob:; style-src 'unsafe-inline'; img-src 'self' blob: data:; media-src blob:; font-src data:; manifest-src 'self'; connect-src 'self' blob: data: wss://public.cloud.shiftr.io wss://broker.hivemq.com:8884 wss://broker.emqx.io:8084 https://www.cloudflare.com https://ntfy.sh https://cdn.jsdelivr.net/npm/; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-phb1rF7hsV480u0xi0HAp81mWHudUAR4pxt+sNgHpag=' 'sha256-qT+5LjNBuHUocRVRKEVmQz1coyAGWVfmwmMB3RoZXOI=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/; worker-src 'self' blob:; style-src 'unsafe-inline'; img-src 'self' blob: data:; media-src blob:; font-src data:; manifest-src 'self'; connect-src 'self' blob: data: wss://public.cloud.shiftr.io wss://broker.hivemq.com:8884 wss://broker.emqx.io:8084 https://www.cloudflare.com https://ntfy.sh https://cdn.jsdelivr.net/npm/; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Regatta">
 <link rel="apple-touch-icon" href="icon.png"><link rel="icon" type="image/png" href="icon.png">
@@ -89,13 +89,18 @@ input[type=number],select{background:var(--key);color:var(--keyink);border:0;bor
 :root{--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:max(16px,env(safe-area-inset-left,0px));--sr:max(16px,env(safe-area-inset-right,0px));--bar:var(--sb)}
 :root.rund{--sb:max(20px,env(safe-area-inset-bottom,0px))}
 #cap{position:fixed;z-index:2;top:0;left:0;right:0;height:var(--st);background:var(--deep)}
-.tabs{--bar:calc(64px + var(--sb))}.tabs .sea{padding-bottom:calc(var(--bar) + 24px)}
-#tabs{position:fixed;z-index:2;left:0;right:0;bottom:0;height:var(--bar);padding:0 calc(var(--sr) - 12px) var(--sb) calc(var(--sl) - 12px);background:var(--deep);border-top:1px solid #ffffff2e}
-#tabs div{max-width:560px;height:64px;margin:auto;display:grid;grid-template-columns:repeat(5,1fr);position:relative;padding:0 4px}
-#tabs{color:var(--on)}#tabs button{background:none;position:relative;display:grid;place-content:center;justify-items:center;gap:4px;font-size:13px;line-height:1;padding:0;border-radius:10px}
-#tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-#tabs i{position:absolute;left:4px;top:6px;bottom:6px;width:calc((100% - 8px)/5);border-radius:10px;background:#ffffff26;transition:transform 220ms var(--ease)}
-#tabs [aria-current]{font-weight:700}#tabs :focus-visible{outline-offset:-3px}
+.tabs{--low:max(8px,calc(var(--sb) - 20px));--bar:calc(52px + var(--low))}.tabs .sea{padding-bottom:calc(var(--bar) + 24px)}
+/* Schwebende Kapsel aus Milchglas, dicht über dem Home-Balken. Innenradius = Außenradius minus 4 px Rand */
+#tabs{position:fixed;z-index:2;left:var(--sl);right:var(--sr);bottom:var(--low);height:52px;max-width:420px;margin:auto;border-radius:26px;color:var(--glassink);background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);box-shadow:inset 0 0 0 1px var(--glassrim),0 8px 24px -6px #0008}
+#tabs div{height:100%;display:grid;grid-template-columns:repeat(5,1fr);position:relative;padding:0 4px}
+#tabs button{background:none;position:relative;display:grid;place-content:center;justify-items:center;gap:3px;font-size:11px;line-height:1;padding:0;min-height:0;height:52px;border-radius:22px}
+#tabs svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#tabs i{position:absolute;left:4px;top:4px;bottom:4px;width:calc((100% - 8px)/5);border-radius:22px;background:var(--glasson);transition:transform 220ms var(--ease)}
+:root{--glass:#f4f8fbd1;--glassink:#0a1e33;--glassrim:#ffffffb3;--glasson:#0a1e3324}
+@media (prefers-color-scheme:dark){:root{--glass:#0b2a42d9;--glassink:#fff;--glassrim:#ffffff33;--glasson:#ffffff2e}}
+@media (prefers-reduced-transparency:reduce),(prefers-contrast:more){:root{--glass:#fff}}
+@media (prefers-color-scheme:dark) and (prefers-reduced-transparency:reduce),(prefers-color-scheme:dark) and (prefers-contrast:more){:root{--glass:#0b2a42}}
+#tabs [aria-current]{font-weight:700}#tabs :focus-visible{outline:3px solid currentColor;outline-offset:-5px}
 #fs{background:#ffd21f;color:#0a1e33;border-radius:14px;padding:8px 16px;margin:8px 0;text-align:center;box-shadow:inset 0 0 0 3px #0a1e33}#fs b{display:block;font-size:26px;line-height:1.2;font-weight:700;overflow-wrap:anywhere}#fs span{display:block;font-size:17px}
 #chips{display:flex;flex-wrap:wrap;gap:8px}#chips button{background:none;box-shadow:inset 0 0 0 1.500px var(--line);padding:8px 16px}#chips [aria-pressed=true]{background:#ffd21f;color:#0a1e33;box-shadow:none;font-weight:700}#chips [aria-pressed=true]::before{content:"✓ "}#chips:empty{display:none}
 #lock[aria-pressed=true]::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:#5fe08a;margin-right:8px}
@@ -124,7 +129,7 @@ dialog>header button{background:none;width:48px;padding:0;flex:none}dialog>heade
 #others{display:grid;gap:8px}#others:empty{display:none}#others button{text-align:left;display:flex;justify-content:space-between;gap:16px;align-items:center}#others small{font-size:15px;font-weight:400;opacity:.85;flex:none}
 #imlist{list-style:none;margin:0;padding:0;display:grid}#imlist li{display:grid;grid-template-columns:28px minmax(0,1fr) 80px;gap:8px;align-items:center;padding:8px 0;border-top:1px solid #ffffff2e}#imlist .sub{grid-column:2/4}
 @media (prefers-reduced-motion:reduce){dialog[open]{animation:none}}
-@media (orientation:landscape) and (max-height:560px){#app{grid-template:auto/1.200fr 1fr;align-items:stretch}.sky{position:sticky;top:0;height:calc(100vh - var(--bar));padding-right:16px}#t{font-size:min(22vw,44vh)}#t.mid{font-size:min(17vw,40vh)}#t.long{font-size:min(12.500vw,36vh)}.sea{overflow:auto;padding-left:16px}}
+@media (orientation:landscape) and (max-height:560px){#app{grid-template:auto/1.200fr 1fr;align-items:stretch}.sky{position:sticky;top:0;height:100vh;padding-right:16px}#tabs{left:calc(100%*1.2/2.2 + 16px)}#t{font-size:min(22vw,44vh)}#t.mid{font-size:min(17vw,40vh)}#t.long{font-size:min(12.500vw,36vh)}.sea{overflow:auto;padding-left:16px}}
 @media (prefers-contrast:more){:root{--line:#fff;--soft:var(--ink)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
 </style>
@@ -1167,7 +1172,7 @@ module.exports = QRCode;
 M["index"]=module.exports})({});
 return M.index})();</script>
 <script>{
-const VERSION='V12',STAND='17.12.2026';   // bei jeder Änderung erhöhen, ebenso version.json und CHANGELOG.md
+const VERSION='V13',STAND='17.12.2026';   // bei jeder Änderung erhöhen, ebenso version.json und CHANGELOG.md
 const $=i=>document.getElementById(i),MIN=6e4,RACE=6*36e5;
 const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=/g,'');
 const un64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
