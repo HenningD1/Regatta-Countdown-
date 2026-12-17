@@ -1,5 +1,9 @@
 # Änderungen
 
+## V10 (17.12.2026)
+
+- Eigene Symbole und Namen auf dem Home-Bildschirm: „Regattaleitung“ (gelb, mit Tute) und „Regatta-Segler“ (Boot)
+
 ## V09 (17.12.2026)
 
 - Verschlüsselung: Startzeiten, Regattaname und Fehlstarts kann nur noch lesen, wer den Link der Regatta hat. Die Server sehen nur unlesbare Daten

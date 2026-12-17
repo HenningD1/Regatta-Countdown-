@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#071a2c" media="(prefers-color-scheme:dark)">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-phb1rF7hsV480u0xi0HAp81mWHudUAR4pxt+sNgHpag=' 'sha256-kVuoufqmT7Gpl/ra2ioILd+hc5WO4BU3g4M6EfXmyig=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/; worker-src 'self' blob:; style-src 'unsafe-inline'; img-src 'self' blob: data:; media-src blob:; font-src data:; manifest-src 'self'; connect-src 'self' blob: data: wss://public.cloud.shiftr.io wss://broker.hivemq.com:8884 wss://broker.emqx.io:8084 https://www.cloudflare.com https://ntfy.sh https://cdn.jsdelivr.net/npm/; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-phb1rF7hsV480u0xi0HAp81mWHudUAR4pxt+sNgHpag=' 'sha256-poD9Rz3pxaTnNZP0hodJJQcsamxl98f1YGDYV5cdzLw=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/; worker-src 'self' blob:; style-src 'unsafe-inline'; img-src 'self' blob: data:; media-src blob:; font-src data:; manifest-src 'self'; connect-src 'self' blob: data: wss://public.cloud.shiftr.io wss://broker.hivemq.com:8884 wss://broker.emqx.io:8084 https://www.cloudflare.com https://ntfy.sh https://cdn.jsdelivr.net/npm/; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Regatta">
 <link rel="apple-touch-icon" href="icon.png"><link rel="icon" type="image/png" href="icon.png">
@@ -1163,7 +1163,7 @@ module.exports = QRCode;
 M["index"]=module.exports})({});
 return M.index})();</script>
 <script>{
-const VERSION='V09',STAND='17.12.2026';   // bei jeder Änderung erhöhen, ebenso version.json und CHANGELOG.md
+const VERSION='V10',STAND='17.12.2026';   // bei jeder Änderung erhöhen, ebenso version.json und CHANGELOG.md
 const $=i=>document.getElementById(i),MIN=6e4,RACE=6*36e5;
 const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=/g,'');
 const un64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
@@ -1823,7 +1823,12 @@ for(const b of $('tabs').querySelectorAll('button'))b.onclick=()=>{go(b.dataset.
 /* ---------- Start ---------- */
 if(self!==top){document.body.textContent='Aus Sicherheitsgründen lässt sich diese Seite nicht in eine andere einbetten.';throw Error('eingebettet')}
 let fresh='',first=true;
+// Symbol und Name für den Home-Bildschirm: Leitung und Segler sollen dort auf einen Blick zu unterscheiden sein
+function badge(h){const lead=h.startsWith('L.'),f=lead?'icon-leitung.png':'icon.png';
+  document.querySelector('meta[name=apple-mobile-web-app-title]').content=lead?'Regattaleitung':h?'Regatta-Segler':'Regatta';
+  for(const l of document.querySelectorAll('link[rel~=icon],link[rel=apple-touch-icon]')){const n=l.cloneNode();n.href=f;l.replaceWith(n)}}   // neu einsetzen, damit Safari es sicher übernimmt
 async function boot(){
+  badge(location.hash.slice(1));
   const h=location.hash.slice(1),top=leads()[0]?.h;if(first){first=false;if(app()&&top&&top!==h&&leads().some(x=>x.h===h))return location.replace('#'+top)}
   disconnect();S={n:0,r:'',p:[],h:0,e:[],l:[],f:[]};raw='';if(lk)lockOff();noUndo();selKey='';cur=null;dirty=false;listKey='';queue=null;prep=false;runs=[];view='home';name();
   if(h.startsWith('L.'))try{const[,d,x,y]=h.split('.'),jwk={kty:'EC',crv:'P-256',d,x,y,ext:true};
