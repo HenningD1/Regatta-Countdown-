@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#071a2c" media="(prefers-color-scheme:dark)">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-phb1rF7hsV480u0xi0HAp81mWHudUAR4pxt+sNgHpag=' 'sha256-R4hKfNUC9db/YTEzQUI/vFPg4qNtPDoRcDk00IxBxg4=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/; worker-src 'self' blob:; style-src 'unsafe-inline'; img-src 'self' blob: data:; media-src blob:; font-src data:; manifest-src 'self'; connect-src 'self' blob: data: wss://public.cloud.shiftr.io wss://broker.hivemq.com:8884 wss://broker.emqx.io:8084 https://www.cloudflare.com https://ntfy.sh https://cdn.jsdelivr.net/npm/; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-phb1rF7hsV480u0xi0HAp81mWHudUAR4pxt+sNgHpag=' 'sha256-aVlkpzlDUq4dOyFcLlTQI4OCxURxiop4/Cfa4+PlvA0=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/; worker-src 'self' blob:; style-src 'unsafe-inline'; img-src 'self' blob: data:; media-src blob:; font-src data:; manifest-src 'self'; connect-src 'self' blob: data: wss://public.cloud.shiftr.io wss://broker.hivemq.com:8884 wss://broker.emqx.io:8084 https://www.cloudflare.com https://ntfy.sh https://cdn.jsdelivr.net/npm/; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Regatta">
 <link rel="apple-touch-icon" href="icon.png"><link rel="icon" type="image/png" href="icon.png">
@@ -24,6 +24,7 @@ button{cursor:pointer;min-height:48px;-webkit-tap-highlight-color:transparent;tr
 button:active{transform:scale(.96)}button:disabled{opacity:.5;cursor:default;transform:none}
 :focus-visible{outline:3px solid currentColor;outline-offset:2px}
 .sky{background:linear-gradient(var(--sky1),var(--sky2));padding:calc(8px + var(--st)) var(--sr) 0 var(--sl);display:grid;grid-template-rows:auto auto auto auto auto 1fr;overflow:hidden}
+:root.red{--sky1:#d4122f;--sky2:#d4122f;--last1:#d4122f;--last2:#d4122f;--sea:#b00e26;--deep:#b00e26;--card:#8c0b1e;--lastink:#fff;--ink:#fff;--soft:#fff;--go1:#7d0a1a;--go2:#6b0816;--hull:#0a1e33;--sail:#fff}
 .last .sky{background:linear-gradient(var(--last1),var(--last2))}
 header{display:flex;justify-content:space-between;align-items:center;gap:16px}
 h1{font-size:20px;line-height:1.2;font-weight:600;margin:0;overflow-wrap:anywhere}
@@ -1219,7 +1220,7 @@ module.exports = QRCode;
 M["index"]=module.exports})({});
 return M.index})();</script>
 <script>{
-const VERSION='V18',STAND='18.12.2026';   // bei jeder Änderung erhöhen, ebenso version.json und CHANGELOG.md
+const VERSION='V19',STAND='18.12.2026';   // bei jeder Änderung erhöhen, ebenso version.json und CHANGELOG.md
 const $=i=>document.getElementById(i),MIN=6e4,RACE=6*36e5;
 const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=/g,'');
 const un64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
@@ -1878,9 +1879,13 @@ function digits(x){   // Einheiten stehen klein unter den Ziffern
 const hm=t=>{const d=new Date(t);return two(d.getHours())+':'+two(d.getMinutes())};
 const at=t=>{const d=new Date(t),s=d.getSeconds();return two(d.getHours())+':'+two(d.getMinutes())+(s?':'+two(s):'')+' Uhr'},date=t=>['So','Mo','Di','Mi','Do','Fr','Sa'][new Date(t).getDay()]+' '+day(t);
 const when=t=>date(t)+', '+at(t);
+// Die letzten zehn Sekunden: je Sekunde einmal rot, eine halbe Sekunde lang. Wer Bewegung reduziert hat, sieht durchgehend Rot
+const calm=matchMedia('(prefers-reduced-motion:reduce)');let redT;
+function red(ms){clearTimeout(redT);const on=ms>0&&ms<=1e4,f=1000-(ms%1000||1000),lit=on&&(calm.matches||f<500);document.documentElement.classList.toggle('red',lit);
+  if(on&&!calm.matches&&lit)redT=setTimeout(()=>document.documentElement.classList.remove('red'),500-f)}
 const long=s=>s>=172800?Math.floor(s/86400)+' Tage':fmt(s);
 function draw(){
-  clearTimeout(tickT);if(view==='home')return;
+  clearTimeout(tickT);if(view==='home')return red(0);
   if(look().last!==cur){cur=look().last;prep=false;finishes()}
   const L=look(),a=L.a,lead=view==='lead',on=!!a?.t,ms=on?a.t-now():0,r=Math.ceil(ms/1000),past=on&&ms<=0,n=a?lauf(a.no):'';
   const txt=!on?'5:00':past?fmt(Math.floor(-ms/1000)):long(r);
@@ -1898,7 +1903,7 @@ function draw(){
     :past?(L.next===null?'':S.h?`Lauf ${L.no} ist verschoben`:`Nächster Start: Lauf ${L.no}, ${when(L.next)}, noch ${long(Math.ceil((L.next-now())/1000))}`)
     :lead&&r<=900?(TOOT.some(x=>r===x||r===x-1)?'Jetzt tuten':`Tuten ${z?`bei ${z/60} ${z===60?'Minute':'Minuten'} Restlaufzeit`:'zum Start'}, in ${r-z<60?r-z+' s':fmt(r-z)+' min'}`):r<=60?'Letzte Minute':'';
   $('p3').textContent=on?(past?'Start war '+when(a.t):date(a.t)):'';
-  $('app').className=on&&!past&&r<=60?'last':'';
+  $('app').className=on&&!past&&r<=60?'last':'';red(on?ms:0);
   const fin=lead&&L.last!==null&&!prep,beg=lead&&(L.last===null||prep||L.soon);
   $('fin').hidden=!fin;document.body.classList.toggle('race',fin&&!L.soon);$('back').hidden=!(prep&&L.last!==null);$('begin').hidden=!beg;$('run').hidden=!lead||L.next===null||!beg&&!S.h;$('stop').hidden=!!S.h;$('fsx').hidden=!(ff&&!ff.b.length);$('fsb').textContent=ff&&ff.b.length?'Fehlstart ändern':'Fehlstart melden';$('sec').hidden=!L.soon;$('recall').hidden=L.last===null||L.lastNo<S.p.filter(started).length;
   const k=(S.p.length?`Lauf ${L.no}: `:'')+'Start in 5 Minuten';if($('k5').textContent!==k)$('k5').textContent=k;

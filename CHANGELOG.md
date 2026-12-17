@@ -1,5 +1,9 @@
 # Änderungen
 
+## V19 (18.12.2026)
+
+- In den letzten zehn Sekunden blinkt der ganze Bildschirm einmal pro Sekunde rot, bei den Booten und bei der Regattaleitung, auf allen Handys gleichzeitig. Wer am Handy „Bewegung reduzieren“ eingeschaltet hat, sieht stattdessen durchgehend Rot
+
 ## V18 (18.12.2026)
 
 - Neuer Knopf „Nach neuer Version suchen“ ganz unten auf der Startseite, auf der Seite der Boote und im Bereich „Regatta“. Gibt es eine neue Version, lädt der nächste Tipp sie. Der automatische Hinweis bleibt zusätzlich bestehen
