@@ -60,22 +60,21 @@ h1{font-size:20px;line-height:1.2;font-weight:600;margin:0;overflow-wrap:anywher
 summary{cursor:pointer;min-height:48px;display:flex;align-items:center;justify-content:space-between;list-style:none}summary::-webkit-details-marker{display:none}
 summary::after{content:"";width:9px;height:9px;border:solid;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform 220ms var(--ease);margin-right:4px}
 details[open] summary::after{transform:rotate(225deg)}
-details.card{padding:0 16px;display:block}details.card>div{display:grid;gap:8px;padding-bottom:16px}
+details.card{padding:0 16px;display:block}details.card>div,.run>div{display:grid;gap:8px;padding-bottom:16px}
 input[type=text]{background:var(--key);color:var(--keyink);min-height:48px;padding:0 12px;font-size:17px;width:100%}
 input::placeholder{color:inherit;opacity:.68}
-#fin ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-#fin li{display:grid;grid-template-columns:32px minmax(0,1fr) auto 48px;gap:8px;align-items:center}
-#fin li b{font-size:20px;text-align:right;font-variant-numeric:tabular-nums}#fin li time{font-size:17px;font-weight:600;font-variant-numeric:tabular-nums}
-#fin li button{background:none;padding:0}#fin li svg{width:18px;height:18px;display:block;margin:auto;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+ol.fl{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+ol.fl li{display:grid;grid-template-columns:32px minmax(0,1fr) auto 48px;gap:8px;align-items:center}
+ol.fl li b{font-size:20px;text-align:right;font-variant-numeric:tabular-nums}ol.fl li time{font-size:17px;font-weight:600;font-variant-numeric:tabular-nums}
+ol.fl li button{background:none;padding:0}ol.fl li svg{width:18px;height:18px;display:block;margin:auto;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 .lnk{background:none;min-height:48px;padding:0;text-decoration:underline;text-underline-offset:4px}
-#old>div>div{display:grid;gap:8px;padding:8px 0}
 input[type=datetime-local]{background:var(--key);color:var(--keyink);min-height:48px;padding:0 8px;font-size:16px;width:100%;-webkit-appearance:none;appearance:none}
-#plan ol,#plist ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+#plan ol,#plist ol,#log ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 #plan li{display:grid;grid-template-columns:52px minmax(0,1fr) 40px;gap:8px;align-items:center;min-height:32px}
 #plan li.done{grid-template-columns:56px minmax(0,1fr)}#plan li button{background:none;padding:0}#plan li svg{width:18px;height:18px;display:block;margin:auto;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 #plist li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px}#plist li.next{font-weight:700}
 #score table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}#score th:last-child,#score td:last-child{padding-right:0}#score th,#score td{padding:8px 8px 8px 0;text-align:right;white-space:nowrap}#score th{font-weight:500}#score tr>:nth-child(2){text-align:left;white-space:normal;overflow-wrap:anywhere;min-width:64px}#score tbody tr{border-top:1px solid #ffffff3d}
-.scroll{overflow-x:auto}#score h3{font-size:17px;font-weight:600;margin:16px 0 0}#ysl{list-style:none;margin:0;padding:0;display:grid;gap:8px}#ysl li{display:grid;grid-template-columns:minmax(0,1fr) 88px;gap:8px;align-items:center;overflow-wrap:anywhere}
+.scroll{overflow-x:auto}#score h3{font-size:17px;font-weight:600;margin:16px 0 0}#ysl{list-style:none;margin:0;padding:0;display:grid;gap:8px}#ysl li{display:grid;grid-template-columns:minmax(0,1fr) 88px;gap:8px;align-items:center;overflow-wrap:anywhere}#ysl button{background:none;text-align:left;padding:4px 0;border-radius:8px}#yslh{display:grid;grid-template-columns:minmax(0,1fr) 88px;gap:8px;min-height:0;margin-bottom:-8px}#yslh[hidden]{display:none}#ysl small,.sub{display:block;font-size:15px;font-weight:400;opacity:.85}
 input[type=number],select{background:var(--key);color:var(--keyink);border:0;border-radius:12px;min-height:48px;padding:0 12px;font:inherit;font-size:17px;width:100%}#disc{display:grid;grid-template-columns:minmax(0,1fr) 88px;gap:8px;align-items:center}
 #upd{background:#ffd21f;color:#0a1e33;border-radius:12px;padding:8px 8px 8px 16px;display:flex;justify-content:space-between;align-items:center;gap:16px}#upd button{flex:none;background:#0a1e33;color:#fff;padding:0 16px}
 #nt2{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}#ver{font-size:15px;text-align:center}#ver a{color:inherit}#resume{display:grid;gap:8px}#resume:empty{display:none}details.card ol.how{margin:0;padding-left:24px;display:grid;gap:8px}
@@ -83,8 +82,37 @@ input[type=number],select{background:var(--key);color:var(--keyink);border:0;bor
 #st{font-size:15px;display:grid;gap:4px}
 #st span{display:flex;gap:8px;align-items:center}#st span::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:#5fe08a}
 #st .w::before{background:none;border:2px solid #ffd21f}
-#say{min-height:24px;flex:1}#undo{flex:none}
-@media (orientation:landscape) and (max-height:560px){#app{grid-template:auto/1.200fr 1fr;align-items:stretch}.sky{position:sticky;top:0;height:100vh}#t{font-size:min(22vw,44vh)}#t.mid{font-size:min(17vw,40vh)}#t.long{font-size:min(12.500vw,36vh)}.sea{overflow:auto}}
+#toast{position:fixed;z-index:3;left:16px;right:16px;bottom:calc(var(--bar) + 8px);max-width:560px;margin:auto;background:#fff;color:#0a1e33;border-radius:14px;padding:4px 16px;display:flex;align-items:center;gap:16px;min-height:56px;box-shadow:0 8px 24px -6px #0009;transform:translateY(16px);opacity:0;visibility:hidden;transition:transform 220ms var(--ease),opacity 220ms var(--ease),visibility 0s 220ms}
+#toast.on{transform:none;opacity:1;visibility:visible;transition:transform 220ms var(--ease),opacity 220ms var(--ease)}#say{flex:1;padding:8px 0;line-height:1.3}#undo{flex:none;font-weight:600}
+:root{--bar:env(safe-area-inset-bottom,0px)}
+.tabs{--bar:calc(64px + env(safe-area-inset-bottom,0px))}.tabs .sea{padding-bottom:calc(var(--bar) + 24px)}
+#tabs{position:fixed;z-index:2;left:0;right:0;bottom:0;height:var(--bar);padding-bottom:env(safe-area-inset-bottom,0px);background:var(--deep);border-top:1px solid #ffffff2e}
+#tabs div{max-width:560px;height:64px;margin:auto;display:grid;grid-template-columns:repeat(5,1fr);position:relative;padding:0 4px}
+#tabs{color:var(--on)}#tabs button{background:none;position:relative;display:grid;place-content:center;justify-items:center;gap:4px;font-size:13px;line-height:1;padding:0;border-radius:10px}
+#tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#tabs i{position:absolute;left:4px;top:6px;bottom:6px;width:calc((100% - 8px)/5);border-radius:10px;background:#ffffff26;transition:transform 220ms var(--ease)}
+#tabs [aria-current]{font-weight:700}#tabs :focus-visible{outline-offset:-3px}
+.off{display:none!important}html:has(.tabs){scroll-padding:16px 0 150px}
+.tabs.side #scene,.tabs.side #p2,.tabs.side #p3{display:none}.tabs.side .sky{padding-bottom:8px}.tabs.side #t,.tabs.side #t.mid,.tabs.side #t.long{font-size:64px;margin-bottom:20px}.tabs.side #t [data-u]::after{font-size:13px;line-height:16px}.tabs.side #app{grid-template-rows:auto 1fr}.tabs.side #ph b{font-size:17px}
+fieldset{border:0;margin:0;padding:0}legend{padding:0;margin-bottom:4px}
+.ck{display:grid;grid-template-columns:28px 1fr auto;gap:8px;align-items:center;min-height:48px;cursor:pointer}.ck+.ck{border-top:1px solid #ffffff2e}
+input[type=checkbox]{width:24px;height:24px;margin:0;accent-color:var(--go1);cursor:pointer}
+#pk2 summary{font-weight:500}.run{border-top:1px solid #ffffff3d}.run summary{gap:16px}.run summary span{display:block}.run>div{padding-bottom:16px}
+#log li b{font-weight:600}#log li span{display:block}
+.big{min-height:48px;font-size:17px;border-radius:12px}
+dialog{border:0;padding:0;color:var(--on);background:var(--deep);width:100%;max-width:640px;max-height:100dvh;margin:auto;border-radius:16px;overscroll-behavior:contain}
+dialog[open]{display:flex;flex-direction:column;animation:up 240ms var(--ease)}@keyframes up{from{transform:translateY(24px);opacity:0}}
+dialog::backdrop{background:#02101dcc}
+dialog.full{height:100dvh;max-width:900px;border-radius:0}dialog>header{padding:8px 8px 8px 16px;flex:none}dialog h2{font-size:17px;font-weight:600;margin:0;overflow-wrap:anywhere}
+dialog>header button{background:none;width:48px;padding:0;flex:none}dialog>header svg{width:18px;height:18px;display:block;margin:auto;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.body{overflow:auto;padding:8px 16px 16px;display:grid;gap:16px;align-content:start;flex:1}.foot{flex:none;display:grid;gap:8px;padding:8px 16px max(16px,env(safe-area-inset-bottom,0px))}
+#pages{display:block;background:#5b6b7a;padding:8px}#pages svg+svg{margin-top:8px}#pages svg{display:block;width:100%;height:auto;background:#fff;border-radius:2px;cursor:zoom-in}#pages.zoom svg{width:220%;cursor:zoom-out}
+.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.fld{display:grid;gap:4px}textarea{font:inherit;font-size:16px;background:var(--key);color:var(--keyink);border:0;border-radius:12px;padding:12px;width:100%;min-height:180px;resize:vertical}
+#imcol{display:grid;gap:8px}#imcol label{display:grid;grid-template-columns:minmax(0,1fr) 148px;gap:8px;align-items:center;overflow-wrap:anywhere}
+#imlist{list-style:none;margin:0;padding:0;display:grid}#imlist li{display:grid;grid-template-columns:28px minmax(0,1fr) 80px;gap:8px;align-items:center;padding:8px 0;border-top:1px solid #ffffff2e}#imlist .sub{grid-column:2/4}
+@media (prefers-reduced-motion:reduce){dialog[open]{animation:none}}
+@media (orientation:landscape) and (max-height:560px){#app{grid-template:auto/1.200fr 1fr;align-items:stretch}.sky{position:sticky;top:0;height:calc(100vh - var(--bar))}#t{font-size:min(22vw,44vh)}#t.mid{font-size:min(17vw,40vh)}#t.long{font-size:min(12.500vw,36vh)}.sea{overflow:auto}}
 @media (prefers-contrast:more){:root{--line:#fff;--soft:var(--ink)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
 </style>
@@ -113,20 +141,22 @@ input[type=number],select{background:var(--key);color:var(--keyink);border:0;bor
 <button class="lnk" type="button" data-load>Sicherung laden</button>
 <p>Du bekommst einen Link für alle Boote. Wer mitsegelt, braucht hier nichts zu tun und öffnet einfach den Link der Regattaleitung.</p></div>
 
-<div class="grp" id="fin" hidden>
+<div class="grp" id="fin" data-t="start" hidden>
 <button class="go" id="plus" type="button">Zieldurchlauf</button>
 <div class="lab"><span id="cnt"></span><button class="lnk" id="undoF" type="button" hidden>Rückgängig</button></div>
-<ol id="list" reversed></ol><datalist id="known"></datalist>
-<div class="two" id="exp" hidden><button class="q" type="button" data-x="share">Ergebnis teilen</button><button class="q" type="button" data-x="csv">Tabelle sichern</button></div>
-<div class="two"><button class="q h" id="recall" type="button"><i></i><span>Neu starten (halten)</span></button><button class="q" id="again" type="button">Nächster Start</button></div></div>
+<ol id="list" class="fl" reversed></ol><datalist id="known"></datalist>
+<button class="q" id="res" type="button" hidden>Ergebnis ansehen</button>
+<div class="two"><button class="q" id="end" type="button">Lauf beenden</button><button class="q" id="again" type="button">Nächster Start</button></div>
+<button class="q h" id="recall" type="button"><i></i><span>Neu starten (gedrückt halten)</span></button></div>
 
-<div class="grp" data-v="lead" id="begin" hidden>
+<div class="grp" data-v="lead" data-t="start" id="begin" hidden>
 <button class="q" id="back" type="button" hidden>Zurück zum Zieleinlauf</button>
 <button class="go" id="k5" data-n="5" type="button" disabled>Start in 5 Minuten</button>
 <p>Oder Restzeit setzen</p>
 <div class="keys" id="keys"></div></div>
 
-<div class="grp" id="run" hidden>
+<div class="grp" id="run" data-t="start" hidden>
+<fieldset id="pick" hidden><legend>Diese Läufe verschieben</legend><div id="pk1"></div><details id="pk2"><summary>Andere Tage</summary><div></div></details></fieldset>
 <p id="shl">Verschieben</p>
 <div class="keys"><button type="button" data-m="5" disabled><b>+5</b>min</button><button type="button" data-m="10" disabled><b>+10</b>min</button><button type="button" data-m="15" disabled><b>+15</b>min</button><button type="button" data-m="30" disabled><b>+30</b>min</button><button type="button" data-m="45" disabled><b>+45</b>min</button><button type="button" data-m="60" disabled><b>+60</b>min</button><button type="button" data-m="90" disabled><b>+90</b>min</button><button type="button" data-m="120" disabled><b>+120</b>min</button></div>
 <label for="nt" id="ntl">Oder direkt eine neue Startzeit</label>
@@ -134,45 +164,79 @@ input[type=number],select{background:var(--key);color:var(--keyink);border:0;bor
 <div class="two" id="sec"><button class="q" type="button" id="m1">1 s früher</button><button class="q" type="button" id="p1s">1 s später</button></div>
 <button class="q h" id="stop" type="button"><i></i><span>Start aussetzen (gedrückt halten)</span></button></div>
 
-<button class="go" data-v="boat" id="son" type="button" hidden>Ton einschalten</button>
-<div class="grp"><div class="lab"><p id="say" role="status"></p><button class="lnk" id="undo" type="button" hidden>Rückgängig</button></div>
-<div id="st" data-v="lead boat" hidden><span id="net" class="w">Verbinde …</span><span id="clk" class="w">Uhr wird abgeglichen …</span></div></div>
+<button class="go" data-v="boat" data-t="start" id="son" type="button" hidden>Ton einschalten</button>
+<div id="st" data-v="lead boat" data-t="start" hidden><span id="net" class="w">Verbinde …</span><span id="clk" class="w">Uhr wird abgeglichen …</span></div>
 <div id="upd" hidden><span id="updt"></span><button type="button" id="updgo">Jetzt laden</button></div>
 
 <section class="card" id="plist" hidden><h2>Geplante Läufe</h2><ol></ol></section>
 
-<section class="card" id="plan" data-v="lead" hidden><h2>Laufplan</h2><p id="pe">Noch kein Lauf geplant. Trag Datum und Uhrzeit ein, dann sehen alle Boote den Countdown schon jetzt.</p><ol></ol><p id="pm" role="alert"></p>
+<section class="card" id="plan" data-v="lead" data-t="plan" hidden><h2>Laufplan</h2><p id="pe">Noch kein Lauf geplant. Trag Datum und Uhrzeit ein, dann sehen alle Boote den Countdown schon jetzt.</p><ol></ol><p id="pm" role="alert"></p>
 <div class="two"><button class="q" id="padd" type="button">Lauf hinzufügen</button><button class="go" id="psend" type="button" disabled>Plan senden</button></div>
 <button class="lnk" id="pclr" type="button" hidden>Plan leeren</button></section>
 
-<details class="card" id="score" hidden><summary>Wertung</summary><div>
+<section class="card" id="log" data-t="plan" hidden><h2>Änderungen der Startzeiten</h2><ol></ol></section>
+
+<section class="card" id="old" data-v="lead" data-t="runs" hidden><h2>Beendete Läufe</h2><p id="olde">Noch kein Lauf beendet. Mit „Lauf beenden“ im Bereich „Start“ landen alle Zeiten hier.</p><div></div></section>
+<section class="card" id="score" data-t="runs" hidden><h2>Wertung</h2>
 <div id="tot"></div>
-<div class="two"><button class="q" id="tshare" type="button">Wertung teilen</button><button class="q" id="tcsv" type="button">Tabelle sichern</button></div>
-<div id="each"></div>
-<h3>Yardstickzahlen</h3><p>Jedes Boot erscheint hier, sobald es einmal im Ziel eingetragen ist. Die Zahlen gelten für alle Läufe.</p><ul id="ysl"></ul>
-<label id="disc"><span>Streichläufe (schlechteste Läufe, die nicht zählen)</span><select id="dis"><option>0</option><option>1</option><option>2</option><option>3</option></select></label></div></details>
+<button class="go big" id="tview" type="button">Wertung ansehen und sichern</button>
+<label id="disc"><span>Streichläufe (schlechteste Läufe, die nicht zählen)</span><select id="dis"><option>0</option><option>1</option><option>2</option><option>3</option></select></label>
+<div id="each"></div></section>
 
-<div class="grp" data-v="lead" hidden><label for="nm">Name der Regatta</label><input id="nm" type="text" maxlength="60" placeholder="z. B. Pfingstregatta" autocomplete="off" enterkeyhint="done"></div>
+<section class="card" id="fleet" data-v="lead" data-t="boats" hidden><h2 id="fleeth">Boote</h2>
+<p id="fleete">Noch keine Boote. Lies eine Liste ein oder trag sie einzeln ein. Wer ins Ziel kommt und noch fehlt, wird von selbst ergänzt.</p>
+<div class="two"><button class="go big" id="imfile" type="button">Liste einlesen</button><button class="q" id="badd" type="button">Boot hinzufügen</button></div>
+<p class="sub">Liste als Excel (.xlsx), CSV, PDF oder Foto. Sie wird auf diesem Gerät gelesen und nicht hochgeladen.</p>
+<input id="find" type="text" autocomplete="off" placeholder="Boot suchen" aria-label="Boot suchen" hidden>
+<div class="lab sub" id="yslh" hidden><span>Segelnummer</span><span>Yardstick</span></div>
+<ul id="ysl"></ul>
+<div class="two"><button class="lnk" id="impaste" type="button">Text einfügen</button><button class="lnk" id="bcsv" type="button">Liste als CSV sichern</button></div></section>
+<details class="card" id="kl" data-t="boats" hidden><summary>Yardstickzahlen nach Bootsklasse</summary><div><p>Neue Boote dieser Klassen bekommen die Zahl automatisch.</p><ul id="kll"></ul></div></details>
+<input id="ifile" type="file" accept=".csv,.txt,.tsv,.xlsx,.pdf,image/*,text/csv,application/pdf,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden>
 
-<details class="card" id="old" hidden><summary>Frühere Läufe</summary><div></div></details>
+<div class="grp" data-v="lead" data-t="club" hidden><label for="nm">Name der Regatta</label><input id="nm" type="text" maxlength="60" placeholder="z. B. Pfingstregatta" autocomplete="off" enterkeyhint="done"></div>
 
-<section class="card" data-v="lead" hidden><h2>Link für die Boote</h2><div id="qr" role="img" aria-label="QR-Code mit dem Link für die Boote"></div>
+<section class="card" data-v="lead" data-t="club" hidden><h2>Link für die Boote</h2><div id="qr" role="img" aria-label="QR-Code mit dem Link für die Boote"></div>
 <div class="two"><button class="q" id="share" type="button">Link teilen</button><button class="q" id="copy" type="button">Link kopieren</button></div>
 <p id="url"></p><p>Der Link bleibt gleich und gilt auch für die nächsten Starts.</p></section>
 
-<details class="card" id="safe" data-v="lead" hidden><summary>Daten sichern</summary><div>
+<details class="card" id="safe" data-v="lead" data-t="club" hidden><summary>Daten sichern</summary><div>
 <p id="how"></p>
 <ol class="how" id="steps"><li>Diese Seite in Safari öffnen.</li><li>Auf „Teilen“ tippen, dann „Zum Home-Bildschirm“.</li><li>Ab dann nur noch über das neue Symbol öffnen. Die App hat einen eigenen Speicher. Bisherige Läufe nimmst du mit der Sicherung mit.</li></ol>
 <div class="two"><button class="q" id="bsave" type="button">Speichern</button><button class="q" type="button" data-load>Laden</button></div>
-<p>Die Sicherung enthält alle Zeiten, Yardstickzahlen und den Zugang zur Leitung. Gib sie nur an die Regattaleitung weiter.</p></div></details>
+<p>Die Sicherung enthält alle Zeiten, die Bootsliste und den Zugang zur Leitung. Gib sie nur an die Regattaleitung weiter.</p></div></details>
 <input id="bfile" type="file" accept=".json,application/json" hidden>
 
-<details class="card" data-v="lead" hidden><summary>Leitung übergeben</summary><div>
+<details class="card" data-v="lead" data-t="club" hidden><summary>Leitung übergeben</summary><div>
 <p>Mit diesem Link kann auch ein anderes Handy die Startzeit festlegen. Nur an die Regattaleitung geben. Als Lesezeichen gespeichert, bleibt er dir erhalten.</p><button class="q" id="copyl" type="button">Leitungs-Link kopieren</button></div></details>
 
-<p id="ver"></p>
+<p id="ver" data-t="club"></p>
 </div></section>
 </main>
+<div id="toast"><span id="say" role="status"></span><button class="lnk" id="undo" type="button" hidden>Rückgängig</button></div>
+<nav id="tabs" aria-label="Bereiche" hidden><div><i></i>
+<button type="button" data-tab="start"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.500" r="7.500"/><path d="M12 9.500v4l2.500 2M9.500 2.500h5"/></svg>Start</button>
+<button type="button" data-tab="plan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10.500h16M8 3v4M16 3v4"/></svg>Laufplan</button>
+<button type="button" data-tab="runs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 5h14l-3 4 3 4H5"/></svg>Läufe</button>
+<button type="button" data-tab="boats"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3v12M11 4q7 5 8 11h-8M8 7q-3 4-4 8h4M3 18h18l-2.500 3h-13z"/></svg>Boote</button>
+<button type="button" data-tab="club"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M18 7h2M4 17h2M11 17h9"/><circle cx="15.500" cy="7" r="2.500"/><circle cx="8.500" cy="17" r="2.500"/></svg>Regatta</button></div></nav>
+
+<dialog id="pv" class="full" aria-labelledby="pvh"><header><div><h2 id="pvh"></h2><span class="sub">Antippen zum Vergrößern</span></div><button type="button" data-close aria-label="Schließen"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="m3 3 12 12M15 3 3 15"/></svg></button></header>
+<div class="body" id="pages" tabindex="0" aria-label="Vorschau, antippen zum Vergrößern"></div>
+<div class="foot"><button class="go big" id="pvpdf" type="button">Als PDF sichern oder teilen</button><div class="two"><button class="q" id="pvcsv" type="button">Als CSV (Excel)</button><button class="q" id="pvtxt" type="button">Als Text teilen</button></div></div></dialog>
+
+<dialog id="bd" aria-labelledby="bdh"><header><h2 id="bdh"></h2><button type="button" data-close aria-label="Schließen"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="m3 3 12 12M15 3 3 15"/></svg></button></header>
+<form class="body" id="bdf" method="dialog"><label class="fld">Segelnummer<input id="bn" type="text" maxlength="60" autocomplete="off" autocapitalize="characters"></label>
+<label class="fld">Name (Steuermann, Crew oder Boot)<input id="bm" type="text" maxlength="60" autocomplete="off"></label>
+<label class="fld">Bootsklasse<input id="bc" type="text" maxlength="40" autocomplete="off" list="klassen"></label><datalist id="klassen"></datalist>
+<label class="fld">Yardstickzahl<input id="by" type="number" inputmode="decimal" step="any" min="40" max="250"></label><p id="bde" role="alert" hidden></p>
+<button class="go big" type="submit">Speichern</button><button class="q h" id="bdel" type="button"><i></i><span>Boot löschen (gedrückt halten)</span></button></form></dialog>
+
+<dialog id="im" class="full" aria-labelledby="imh"><header><h2 id="imh">Liste einlesen</h2><button type="button" data-close aria-label="Schließen"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="m3 3 12 12M15 3 3 15"/></svg></button></header>
+<div class="body"><p id="imt" role="status"></p>
+<div class="grp" id="impst"><label class="fld">Eine Zeile pro Boot<textarea id="imx" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="GER 1234; Müller; Laser; 102"></textarea></label><p class="sub">Tipp: Aus einem Foto kannst du auf dem iPhone auch direkt Text kopieren (Finger auf den Text im Foto halten) und hier einsetzen.</p><button class="go big" id="imread" type="button">Auswerten</button></div>
+<details id="imcolb"><summary>Spalten zuordnen</summary><div id="imcol"></div></details><ul id="imlist"></ul></div>
+<div class="foot" id="imfoot"><button class="go big" id="imgo" type="button">Übernehmen</button></div></dialog>
 <script>/* QRCode for JavaScript, Copyright (c) 2009 Kazuhiko Arase, http://www.d-project.com/ - MIT license, http://www.opensource.org/licenses/mit-license.php */
 var QRCode=(function(){var M={},require=function(n){return M[n.slice(2)]};
 (function(module){module.exports = {
@@ -1063,23 +1127,35 @@ module.exports = QRCode;
 M["index"]=module.exports})({});
 return M.index})();</script>
 <script>{
-const VERSION='V05',STAND='17.12.2026';   // bei jeder Änderung erhöhen, ebenso version.json und CHANGELOG.md
+const VERSION='V06',STAND='17.12.2026';   // bei jeder Änderung erhöhen, ebenso version.json und CHANGELOG.md
 const $=i=>document.getElementById(i),MIN=6e4,RACE=6*36e5;
 const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=/g,'');
 const un64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
 const enc=s=>new TextEncoder().encode(s),sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const ALG={name:'ECDSA',namedCurve:'P-256'},SIG={name:'ECDSA',hash:'SHA-256'};
-let view='home',topic='',code='',key=null,pub='',S={n:0,r:'',p:[],h:0},sayT,prep=false;
+let view='home',topic='',code='',key=null,pub='',S={n:0,r:'',p:[],h:0,e:[],l:[]},sayT,prep=false;
 const store={get(k){try{return JSON.parse(localStorage.getItem('regatta:'+k))}catch{return null}},set(k,v){try{localStorage.setItem('regatta:'+k,JSON.stringify(v))}catch{}}};
-const say=(s,ms=5000)=>{$('say').textContent=s;clearTimeout(sayT);if(ms)sayT=setTimeout(()=>$('say').textContent='',ms)};
+// Meldungen gleiten unten herein. Mit einer Funktion dazu gibt es 12 Sekunden lang „Rückgängig“.
+let undoFn=null,undoT;
+const toast=()=>$('toast').classList.toggle('on',!!$('say').textContent&&(!!undoFn||!!$('toast').dataset.on));
+function say(s,ms=5000,undo){
+  if(s)$('say').textContent=s;$('toast').dataset.on=s?1:'';clearTimeout(sayT);if(ms)sayT=setTimeout(()=>{$('toast').dataset.on='';toast()},ms);
+  if(undo){undoFn=undo;$('undo').hidden=false;clearTimeout(undoT);undoT=setTimeout(noUndo,12000)}toast()}
+function noUndo(){undoFn=null;$('undo').hidden=true;clearTimeout(undoT);toast()}
+$('undo').onclick=()=>{const f=undoFn;noUndo();$('toast').dataset.on='';toast();f?.()};
+$('say').onclick=()=>{$('toast').dataset.on='';undoFn=null;$('undo').hidden=true;toast()};
 
 /* ---------- Stand der Regatta ----------
-   n: wann gesendet (der neueste Stand gewinnt), r: Name, p: alle Startzeiten in Reihenfolge, h: ausgesetzt seit.
+   n: wann gesendet (der neueste Stand gewinnt), r: Name, p: alle Startzeiten in Reihenfolge, h: ausgesetzt seit,
+   e: davon beendet, l: Protokoll der Startzeiten als [geändert um, Lauf, alt, neu] mit neu 0 = gestrichen, -1 = ausgesetzt.
    Welcher Lauf gerade dran ist, rechnet jedes Gerät daraus selbst aus. */
-const clean=d=>({n:d.n,r:String(d.r??'').slice(0,60),p:(Array.isArray(d.p)?d.p:[d.t]).filter(Number.isFinite).slice(0,30).sort((a,b)=>a-b),h:Number(d.h)||0});
+const clean=d=>{const p=(Array.isArray(d.p)?d.p:[d.t]).filter(Number.isFinite).slice(0,30).sort((a,b)=>a-b);
+  return{n:d.n,r:String(d.r??'').slice(0,60),p,h:Number(d.h)||0,e:(Array.isArray(d.e)?d.e:[]).filter(t=>p.includes(t)),
+    l:(Array.isArray(d.l)?d.l:[]).filter(x=>Array.isArray(x)&&x.length===4&&x.every(Number.isFinite)).slice(-40)}};
 const started=t=>t<=now()&&!(S.h&&t>S.h);
 function look(){
-  const i=S.p.findIndex(t=>!started(t)),next=i<0?null:S.p[i],li=(i<0?S.p.length:i)-1,last=li>=0&&now()-S.p[li]<RACE?S.p[li]:null;
+  const i=S.p.findIndex(t=>!started(t)),next=i<0?null:S.p[i];let li=(i<0?S.p.length:i)-1;while(li>=0&&S.e.includes(S.p[li]))li--;   // beendete Läufe überspringen
+  const last=li>=0&&now()-S.p[li]<RACE?S.p[li]:null;
   const soon=next!==null&&!S.h&&(last===null||prep||next-now()<=10*MIN);   // ab 10 Minuten vorher zeigt die Uhr den nächsten Lauf
   return{i,next,no:i<0?S.p.length+1:i+1,last,lastNo:li+1,soon,a:last!==null&&!soon?{t:last,no:li+1}:next===null?null:S.h?{hold:1,no:i+1}:{t:next,no:i+1}}}
 const lauf=n=>S.p.length>1?'Lauf '+n:'';
@@ -1131,7 +1207,7 @@ class Hub{
     if(this.buf.length<i+1+n)return;const h=this.buf[0],b=this.buf.slice(i+1,i+1+n);this.buf.splice(0,i+1+n);const k=h>>4;
     if(k===2){if(b[1]===0)this.ws.send(packet(0x82,[0,1,...str(topic),0,...str(topic+'/frage'),0]))}
     else if(k===9){this.ready=true;this.wait=1500;status();if(queue||view==='lead'&&raw)this.put(raw);else this.ask()}
-    else if(k===4&&queue===raw){queue=null;say('An alle Boote gesendet.'+note);note=''}
+    else if(k===4&&queue===raw){queue=null;say((sent||'An alle Boote gesendet.')+note);note=sent=''}
     else if(k===3){const l=b[0]<<8|b[1],t=new TextDecoder().decode(new Uint8Array(b.slice(2,2+l))),x=new TextDecoder().decode(new Uint8Array(b.slice(2+l+(h&6?2:0))));
       t===topic?newer(x,this):answer(this)}}}
   put(m){if(m&&this.ready)this.ws.send(packet(0x33,[...str(topic),0,7,...enc(m)]))}     // bleibt auf dem Server liegen, wenn er das kann
@@ -1149,15 +1225,25 @@ async function newer(x,h){   // nur annehmen, was mit dem Schlüssel dieser Rega
     if(d.n>=S.n)h.fresh=Date.now();
     if(!(d.n>S.n))return;
     const was=S;S=d;raw=x;store.set(code,S);store.set(code+':post',raw);name();
-    if(view==='boat'&&was.p+'|'+was.h!==S.p+'|'+S.h)say(S.h?'Der Start ist verschoben.':S.p.length?'Neue Startzeit von der Regattaleitung.':'');
+    if(view==='boat'){if(was.p+'|'+was.h!==S.p+'|'+S.h){const s=S.h?'Der Start ist verschoben.':S.p.length?'Neue Startzeit von der Regattaleitung.':'';if(s)say(s)}
+      else{const t=S.e.filter(t=>!was.e.includes(t)).at(-1);if(t)say(`${lauf(S.p.indexOf(t)+1)||'Der Lauf'} ist beendet.`)}}
     plan();prev=null;draw()}catch{}}
 function connect(){if(hubs.length)return;hubs=HUBS.map(h=>new Hub(h))}
 function disconnect(){for(const h of hubs)h.close();hubs=[]}
-let note='';
-async function send(p,h=0,r=S.r){
-  const turn=p+'|'+h!==S.p+'|'+S.h;
-  if(turn){old={p:S.p,h:S.h};clearTimeout(undoT);$('undo').hidden=false;undoT=setTimeout(()=>$('undo').hidden=true,20000)}
-  S=clean({n:Math.max(now(),S.n+1),r,p,h});store.set(code,S);name();prev=null;plan();draw();await publish()}
+let note='',sent='';
+async function send(p,h=0,r=S.r,x={}){   // x: e = beendete Läufe, l = Protokoll, pairs = Zuordnung [Lauf, alt, neu], say = Meldung
+  const e=x.e??S.e,l=x.l??logged(p,h,x.pairs),was={p:S.p,h:S.h,e:S.e,l:S.l};
+  if(p+'|'+h+'|'+e!==S.p+'|'+S.h+'|'+S.e){sent=x.say||'An alle Boote gesendet.';say('Wird gesendet …',0,()=>{dirty=false;send(was.p,was.h,S.r,{e:was.e,l:was.l,say:'Zurückgenommen und an alle Boote gesendet.'}).catch(()=>{})})}
+  S=clean({n:Math.max(now(),S.n+1),r,p,h,e,l});store.set(code,S);name();prev=null;plan();draw();await publish()}
+// Wer hat wann welche Startzeit geändert? Kleine Korrekturen unter 30 Sekunden zählen nicht, mehrere Schritte hintereinander werden einer.
+function logged(p,h,pairs){
+  const l=[...S.l],t=now(),add=(no,a,b)=>{
+    const k=l.findLastIndex(x=>x[1]===no),x=l[k];
+    if(x&&t-x[0]<2*MIN&&(x[3]===-1||Math.abs(x[3]-a)<3e4)){a=x[2];l.splice(k,1)}
+    if(b>0&&Math.abs(b-a)<3e4)return;l.push([t,no,a,b])};
+  for(const[no,a,b]of pairs||S.p.map((a,i)=>[i+1,a,p[i]]))if(b===0||b>0&&Math.abs(b-a)>=3e4)add(no,a,b);
+  if(h&&!S.h){const i=S.p.findIndex(t=>!started(t));if(i>=0)add(i+1,S.p[i],-1)}
+  return l}
 async function publish(){
   const d=JSON.stringify(S),m=JSON.stringify({d,k:pub,s:b64(await crypto.subtle.sign(SIG,key,enc(d)))});
   if(JSON.parse(d).n!==S.n)return;raw=queue=m;store.set(code+':post',raw);say('Wird gesendet …',0);for(const h of hubs)h.put(raw)}
@@ -1165,7 +1251,7 @@ setInterval(()=>{if(queue){if(!online())say('Noch nicht gesendet, kein Netz. Neu
 function status(){
   const net=online();$('net').className=net?'':'w';$('net').textContent=net?'Mit der Regatta verbunden':look().a?.t?'Kein Netz, der Countdown läuft weiter':'Kein Netz, neuer Versuch läuft …';
   $('clk').className=synced?'':'w';$('clk').textContent=synced?`Uhr abgeglichen, auf ${(Math.max(acc,10)/1000).toFixed(2).replace('.',',')} s genau`:syncing?'Uhr wird abgeglichen …':'Uhr nicht abgeglichen, es gilt die Handy-Uhr';
-  const ready=synced||!syncing;for(const b of document.querySelectorAll('[data-n],[data-m],#recall'))b.disabled=!ready}
+  const ready=synced||!syncing;for(const b of document.querySelectorAll('[data-n],[data-m],#recall,#end'))b.disabled=!ready}
 
 /* ---------- Ton ---------- */
 let snd=false,ac;
@@ -1181,37 +1267,56 @@ function signal(s){if(!snd||ac?.state!=='running')return;
    Die Zielzeiten verlassen dieses Gerät nicht. Gespeichert wird der Zeitpunkt auf der gemeinsamen Uhr,
    die gesegelte Zeit ergibt sich daraus minus Startzeit. */
 const name=()=>{$('h').textContent=S.r||'Regatta-Start';document.title=S.r||'Regatta-Start';if(document.activeElement!==$('nm'))$('nm').value=S.r;if(view==='lead'&&S.r&&leads()[0]?.r!==S.r)remember()};
-let runs=[],undoFT,before=null,cur=null;
+let runs=[],undoFT,before=null,cur=null;const open=new Set;
 const saveRuns=()=>store.set(code+':laeufe',runs),run=()=>runs.find(x=>x.start===cur);
 const dur=ms=>fmt(Math.floor(ms/1000))+','+Math.floor(ms%1000/100);
 const day=t=>{const d=new Date(t);return two(d.getDate())+'.'+two(d.getMonth()+1)+'.'+d.getFullYear()};
-function finishes(){
-  score();
-  const x=run(),f=x?.f||[];
-  $('cnt').textContent=f.length?f.length+(f.length===1?' Boot im Ziel':' Boote im Ziel'):'Noch kein Boot im Ziel';
-  $('list').replaceChildren(...f.map((e,i)=>{const li=document.createElement('li');
+function rows(x,ol,redo){   // Zieleinläufe eines Laufs zum Bearbeiten
+  ol.replaceChildren(...x.f.map((e,i)=>{const li=document.createElement('li');
     li.innerHTML=`<b>${i+1}.</b><input type="text" maxlength="60" autocomplete="off" autocapitalize="characters" enterkeyhint="done" list="known" placeholder="Segelnr. oder Name" aria-label="Segelnummer oder Name, Platz ${i+1}"><time>${dur(e.at-x.start)}</time><button type="button" aria-label="Platz ${i+1} löschen"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="m3 3 12 12M15 3 3 15"/></svg></button>`;
     const n=li.children[1];n.value=e.name;n.oninput=()=>{e.name=n.value;saveRuns()};n.onchange=score;n.onkeydown=k=>{if(k.key==='Enter')n.blur()};
-    li.lastChild.onclick=()=>change(()=>x.f.splice(i,1));return li}).reverse());
-  $('exp').hidden=!f.length;
-  const past=runs.filter(x=>x.f.length&&x.start!==cur);$('old').hidden=view!=='lead'||!past.length;
-  $('old').lastElementChild.replaceChildren(...past.map(x=>{const d=document.createElement('div');
-    d.innerHTML='<p></p><div class="two"><button class="q" type="button">Teilen</button><button class="q" type="button">Tabelle sichern</button></div><button class="lnk" type="button">Diesen Lauf löschen</button>';
-    d.firstChild.textContent=`${x.title||'Regatta'}${x.no?', Lauf '+x.no:''}, ${day(x.start)}, ${clockSync(x.start)}, ${x.f.length} im Ziel`;
-    const[a,b,c]=d.querySelectorAll('button');a.onclick=()=>shareRun(x);b.onclick=()=>csv(x);
-    c.onclick=()=>{if(confirm('Diesen Lauf mit allen Zeiten endgültig löschen?')){runs=runs.filter(y=>y!==x);saveRuns();finishes()}};return d}))}
+    li.lastChild.onclick=()=>redo(()=>x.f.splice(i,1));return li}).reverse())}
+const runName=x=>`${x.no?'Lauf '+x.no:'Lauf'}`;
+function finishes(){
+  score();
+  const x=run(),f=x?.f||[];if(x)delete x.end;
+  $('cnt').textContent=f.length?f.length+(f.length===1?' Boot im Ziel':' Boote im Ziel'):'Noch kein Boot im Ziel';
+  if(x)rows(x,$('list'),change);else $('list').replaceChildren();
+  $('res').hidden=!f.length;
+  const past=runs.filter(x=>(x.f.length||x.end)&&x.start!==cur);$('olde').hidden=!!past.length;
+  $('old').lastElementChild.replaceChildren(...past.map(x=>{const d=document.createElement('details');d.className='run';d.open=open.has(x.start);d.ontoggle=()=>d.open?open.add(x.start):open.delete(x.start);
+    d.innerHTML='<summary><span><span></span><span class="sub"></span></span></summary><div><ol class="fl" reversed></ol><p>Kein Boot im Ziel gestoppt.</p><button class="q" type="button">Ergebnis ansehen</button><div class="two"><button class="q" type="button">Lauf fortsetzen</button><button class="q h" type="button"><i></i><span>Löschen (halten)</span></button></div></div>';
+    const[a,b]=d.querySelectorAll('summary span span'),[v,c,z]=d.querySelectorAll('div>button'),undo=s=>{const w=JSON.stringify(runs);return()=>say(s,5000,()=>{runs=JSON.parse(w);saveRuns();finishes()})};
+    a.textContent=runName(x)+((x.title||'')!==S.r?`, ${x.title||'ohne Namen'}`:'');b.textContent=`${when(x.start)}, ${x.f.length} ${x.f.length===1?'Boot':'Boote'} im Ziel`;
+    rows(x,d.querySelector('ol'),g=>{const u=undo('Zieleinlauf gelöscht.');g();saveRuns();finishes();u()});d.querySelector('div>p').hidden=!!x.f.length;v.hidden=!x.f.length;
+    v.onclick=()=>viewRun(x);c.onclick=()=>goOn(x);
+    holdable(z,()=>{const u=undo(`${runName(x)} gelöscht.`);runs=runs.filter(y=>y!==x);saveRuns();finishes();u()});return d}))}
+function change(f){before=JSON.stringify(runs);f();saveRuns();finishes();clearTimeout(undoFT);$('undoF').hidden=false;undoFT=setTimeout(()=>$('undoF').hidden=true,10000)}
+
+/* ---------- Lauf beenden und fortsetzen ---------- */
+$('end').onclick=()=>{const L=look(),t=L.last;if(t===null)return;const n=lauf(L.lastNo)||'Lauf';
+  let x=runs.find(x=>x.start===t);if(!x)runs.unshift(x={start:t,title:S.r,no:L.lastNo,f:[]});x.end=Math.round(now());saveRuns();$('undoF').hidden=true;scrollTo({top:0,behavior:'smooth'});
+  send(S.p,S.h,S.r,{e:S.p.filter(p=>p<=t),say:`${n} beendet. Alle Zeiten stehen unter „Läufe“.`}).catch(()=>{})};
+function goOn(x){const L=look(),i=S.p.indexOf(x.start);
+  if(i<0)return say('Dieser Lauf steht nicht mehr im Laufplan und kann nicht fortgesetzt werden.');
+  if(now()-x.start>=RACE)return say('Fortsetzen geht nur bis 6 Stunden nach dem Start. Die Zeiten kannst du hier weiter bearbeiten.');
+  if(L.last!==null&&L.last>x.start)return say(`Gerade läuft Lauf ${L.lastNo}. Beende ihn zuerst.`);
+  delete x.end;saveRuns();prep=false;send(S.p,S.h,S.r,{e:S.e.filter(t=>t!==x.start),say:`${lauf(i+1)||'Lauf'} läuft weiter, die Zeit zählt seit dem Start.`}).catch(()=>{});finishes();go('start')}
 
 /* ---------- Wertung ----------
    Berechnete Zeit = gesegelte Zeit x 100 / Yardstickzahl. Punkte = Platz, bei gleicher Zeit geteilt.
    Wer in einem Lauf fehlt, bekommt einen Punkt mehr, als Boote in der Wertung sind. */
-let boats=[];
-const norm=n=>n.trim().replace(/\s+/g,' ').toUpperCase(),boat=n=>boats.find(b=>norm(b.n)===norm(n)),pt=x=>String(Math.round(x*100)/100).replace('.',',');
+let boats=[],klassen=[];   // Boot: n Segelnummer, m Name, c Klasse, y Yardstickzahl, f von Hand oder per Liste angelegt
+const norm=n=>n.trim().replace(/\s+/g,' ').toUpperCase(),lab=b=>b.m?`${b.n}, ${b.m}`:b.n,pt=x=>String(Math.round(x*100)/100).replace('.',',');
+function boat(s){   // Segelnummer, Name, oder nur die Ziffern der Segelnummer, wenn das eindeutig ist
+  const k=norm(s);if(!k)return;const a=boats.find(b=>norm(b.n)===k)||boats.find(b=>b.m&&norm(b.m)===k);if(a)return a;
+  const z=k.replace(/[ -]/g,''),l=boats.filter(b=>b.f||b.y).filter(b=>{const n=norm(b.n).replace(/[ -]/g,'');return n===z||/^\d+$/.test(z)&&n.replace(/^[A-Z]{1,3}(?=\d+$)/,'')===z});return l.length===1?l[0]:undefined}
 function ranked(x){
-  const used=new Set,l=x.f.map((e,i)=>{const k=norm(e.name),dup=k&&used.has(k);used.add(k);const y=boat(e.name)?.y||0,ms=e.at-x.start;return{n:boat(e.name)?.n||e.name.trim().replace(/\s+/g,' ')||'ohne Namen',k:k&&!dup?k:'',dup,y,ms,c:Math.round(ms/(y||100)),i:i+1}}).sort((a,b)=>a.c-b.c||a.i-b.i);   // c in Zehntelsekunden
+  const used=new Set,l=x.f.map((e,i)=>{const b=boat(e.name),k=b?norm(b.n):norm(e.name),dup=k&&used.has(k);used.add(k);const y=b?.y||0,ms=e.at-x.start,n=b?.n||e.name.trim().replace(/\s+/g,' ')||'ohne Namen';return{n,m:b?.m||'',c2:b?.c||'',b:b?lab(b):n,k:k&&!dup?k:'',dup,y,ms,c:Math.round(Math.floor(ms/100)*100/(y||100)),i:i+1}}).sort((a,b)=>a.c-b.c||a.i-b.i);   // c in Zehntelsekunden
   for(let i=0;i<l.length;){let j=i;while(j<l.length&&l[j].c===l[i].c)j++;for(let m=i;m<j;m++){l[m].place=i+1;l[m].pts=(i+1+j)/2}i=j}return l}
 function series(){
   const rs=runs.filter(x=>x.f.length&&(x.title||'')===S.r).sort((a,b)=>a.start-b.start).map((x,i)=>({x,no:x.no||i+1,l:ranked(x)})),all=new Map;
-  for(const q of rs)for(const e of q.l)if(e.k&&!all.has(e.k))all.set(e.k,{n:e.n,y:e.y});
+  for(const q of rs)for(const e of q.l)if(e.k&&!all.has(e.k))all.set(e.k,{n:e.n,m:e.m,c2:e.c2,b:e.b,y:e.y});
   const drop=Math.min(+$('dis').value,Math.max(0,rs.length-1)),t=[...all].map(([k,b])=>{
     const p=rs.map(q=>{const e=q.l.find(e=>e.k===k);return{p:e?e.pts:all.size+1,miss:!e,out:false}});
     [...p].sort((a,b)=>b.p-a.p).slice(0,drop).forEach(z=>z.out=true);
@@ -1221,21 +1326,140 @@ function series(){
 const esc=v=>String(v).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),cell=z=>(z.out?'(':'')+pt(z.p)+(z.miss?'*':'')+(z.out?')':'');
 const table=(h,rows)=>`<div class="scroll"><table><thead><tr>${h.map(x=>`<th scope="col">${esc(x)}</th>`).join('')}</tr></thead><tbody>${rows.map(l=>`<tr>${l.map(x=>`<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 const runHead=['Pl.','Boot','YS','Gesegelt','Berechnet','Pkt.'],runRow=e=>[e.place,e.n,e.y||'–',dur(e.ms),dur(e.c*100),pt(e.pts)];
+const gaps=rs=>({no:[...new Set(rs.flatMap(q=>q.l.filter(e=>e.k&&!e.y).map(e=>e.n)))],un:rs.flatMap(q=>q.l.filter(e=>!e.k).map(e=>`Lauf ${q.no}, Einlauf ${e.i}${e.dup?` (${e.n} doppelt)`:''}`))});
+const inRuns=()=>new Set(runs.flatMap(x=>x.f.map(e=>boat(e.name))));
 function score(){
   for(const x of runs)for(const e of x.f)if(norm(e.name)&&!boat(e.name))boats.push({n:e.name.trim().replace(/\s+/g,' '),y:0});
-  const live=new Set(runs.flatMap(x=>x.f.map(e=>norm(e.name))));boats=boats.filter(b=>b.y||live.has(norm(b.n)));store.set(code+':boote',boats);
-  $('known').replaceChildren(...boats.map(b=>Object.assign(document.createElement('option'),{value:b.n})));
-  const{rs,t}=series();$('score').hidden=view!=='lead'||!rs.length;if($('score').hidden)return;
-  const no=[...new Set(rs.flatMap(q=>q.l.filter(e=>e.k&&!e.y).map(e=>e.n)))],un=rs.flatMap(q=>q.l.filter(e=>!e.k).map(e=>`Lauf ${q.no}, Einlauf ${e.i}${e.dup?` (${e.n} doppelt)`:''}`));
+  const live=inRuns();boats=boats.filter(b=>b.y||b.m||b.c||b.f||live.has(b));store.set(code+':boote',boats);
+  $('known').replaceChildren(...boats.map(b=>Object.assign(document.createElement('option'),{value:b.n,textContent:[b.m,b.c].filter(Boolean).join(', ')})));
+  fleet();const{rs,t}=series();$('score').hidden=view!=='lead'||!rs.length;if($('score').hidden)return;
+  const{no,un}=gaps(rs);
   $('tot').innerHTML=(t.length?`<h3>Gesamt nach ${rs.length} ${rs.length===1?'Lauf':'Läufen'}</h3>`+table(['Platz','Boot',...rs.map(q=>'L'+q.no),'Summe'],t.map(b=>[b.place+'.',b.n,...b.p.map(cell),pt(b.sum)])):'')
     +(t.some(b=>b.p.some(z=>z.miss))?'<p>* nicht im Ziel</p>':'')+(no.length?`<p>Ohne Yardstickzahl, mit 100 gerechnet: ${esc(no.join(', '))}</p>`:'')+(un.length?`<p>Zählt nicht in der Gesamtwertung, weil der Name fehlt oder doppelt ist: ${esc(un.join('; '))}</p>`:'');
-  $('each').innerHTML=rs.map(q=>`<h3>Lauf ${q.no}, ${when(q.x.start)}</h3>`+table(runHead,q.l.map(runRow))).join('');
-  const key=boats.map(b=>b.n).join('|');if($('ysl').dataset.k!==key){$('ysl').dataset.k=key;
-    $('ysl').replaceChildren(...boats.map(b=>{const li=document.createElement('li'),a=document.createElement('span'),i=document.createElement('input');a.textContent=b.n;i.type='number';i.inputMode='numeric';i.min=40;i.max=250;i.placeholder='YS';i.value=b.y||'';i.setAttribute('aria-label','Yardstickzahl '+b.n);
-      i.onchange=()=>{const v=+i.value;b.y=v>=40&&v<=250?v:0;if(!b.y)i.value='';score()};li.append(a,i);return li}))}}
-function change(f){before=JSON.stringify(runs);f();saveRuns();finishes();clearTimeout(undoFT);$('undoF').hidden=false;undoFT=setTimeout(()=>$('undoF').hidden=true,10000)}
-const shareRun=async x=>{const s=[`${x.title||'Regatta'}${x.no?', Lauf '+x.no:''}, Start ${day(x.start)} ${clockSync(x.start)}`,...ranked(x).map(e=>`${e.place}. ${e.n}  gesegelt ${dur(e.ms)}${e.y?`, YS ${e.y}, berechnet ${dur(e.c*100)}`:''}`)].join('\n');
-  if(!navigator.share)return copy(s,'Ergebnis kopiert.');try{await navigator.share({text:s})}catch{}};
+  $('each').innerHTML=rs.map(q=>`<h3>Lauf ${q.no}, ${when(q.x.start)}</h3>`+table(runHead,q.l.map(runRow))).join('')}
+
+/* ---------- Bootsliste ---------- */
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
+const num=(v,l,f)=>{const i=el('input');i.type='number';i.inputMode='decimal';i.step='any';i.min=40;i.max=250;i.placeholder='YS';i.value=v||'';i.setAttribute('aria-label',l);i.onchange=()=>{const y=+i.value;f(y>=40&&y<=250?y:(i.value='',0))};return i};
+const byNo=(a,b)=>a.n.localeCompare(b.n,'de',{numeric:true}),tight=n=>norm(n).replace(/[ -]/g,'');
+const classY=c=>klassen.find(k=>norm(k.c)===norm(c))?.y||c&&boats.find(b=>b.y&&norm(b.c)===norm(c))?.y||0;
+const saveBoats=()=>{store.set(code+':boote',boats);store.set(code+':klassen',klassen)};
+const fleetKey=()=>JSON.stringify([boats,klassen,$('find').value]);
+function undoBoats(text){const w=JSON.stringify([boats,klassen,runs]);return()=>say(text,5000,()=>{[boats,klassen,runs]=JSON.parse(w);saveBoats();saveRuns();finishes()})}
+function fleet(){
+  const key=fleetKey(),u=$('ysl');if(u.dataset.k===key)return;u.dataset.k=key;
+  const q=norm($('find').value),set=f=>y=>{f(y);u.dataset.k=fleetKey();saveBoats();score()};
+  $('fleeth').textContent=boats.length?`Boote (${boats.length})`:'Boote';$('fleete').hidden=!!boats.length;$('find').hidden=boats.length<10&&!q;$('bcsv').hidden=$('yslh').hidden=!boats.length;
+  u.replaceChildren(...boats.filter(b=>!q||norm([b.n,b.m,b.c].join(' ')).includes(q)).sort(byNo).map(b=>{const li=el('li'),a=el('button','',b.n);a.type='button';a.append(el('small','',[b.m,b.c].filter(Boolean).join(', ')||'Name und Klasse ergänzen'));a.setAttribute('aria-label',`${lab(b)} bearbeiten`);a.onclick=()=>edit(b);
+    li.append(a,num(b.y,'Yardstickzahl '+b.n,set(y=>b.y=y)));return li}));
+  $('kl').hidden=!klassen.length;$('kll').replaceChildren(...[...klassen].sort((a,b)=>a.c.localeCompare(b.c,'de',{numeric:true})).map(k=>{const li=el('li');li.append(el('span','',k.c),num(k.y,'Yardstickzahl '+k.c,set(y=>k.y=y)));return li}));
+  $('klassen').replaceChildren(...[...new Set([...klassen,...boats].map(k=>k.c).filter(Boolean))].map(c=>Object.assign(el('option'),{value:c})))}
+$('find').oninput=()=>fleet();
+for(const d of document.querySelectorAll('dialog')){d.onclick=e=>{if(e.target===d)d.close()};d.querySelector('[data-close]').onclick=()=>d.close()}
+let boatNow=null;
+function edit(b){boatNow=b;$('bdh').textContent=b?'Boot bearbeiten':'Boot hinzufügen';$('bn').value=b?.n||'';$('bm').value=b?.m||'';$('bc').value=b?.c||'';$('by').value=b?.y||'';$('bdel').hidden=!b;$('bde').hidden=true;$('bd').showModal()}
+const oops=t=>{$('bde').textContent=t;$('bde').hidden=false};
+$('badd').onclick=()=>edit(null);
+$('bc').onchange=()=>{const y=classY($('bc').value);if(y&&!$('by').value)$('by').value=y};
+$('bdf').onsubmit=e=>{e.preventDefault();const v=i=>$(i).value.trim().replace(/\s+/g,' '),n=v('bn')||v('bm'),y=+v('by');
+  if(!n)return oops('Bitte eine Segelnummer oder einen Namen eintragen.');
+  if(v('by')&&!(y>=40&&y<=250))return oops('Yardstickzahlen liegen zwischen 40 und 250.');
+  if(boats.some(b=>b!==boatNow&&tight(b.n)===tight(n)))return oops(`${n} steht schon in der Liste.`);
+  const b=boatNow||{},mine=runs.flatMap(x=>x.f).filter(e=>boatNow&&boat(e.name)===boatNow);
+  Object.assign(b,{n,m:v('bn')?v('bm'):'',c:v('bc'),y:y||classY(v('bc')),f:1});for(const e of mine)e.name=n;if(!boatNow)boats.push(b);saveBoats();saveRuns();$('bd').close();finishes()};
+holdable($('bdel'),()=>{if(inRuns().has(boatNow))return oops('Dieses Boot ist in einem Lauf eingetragen. Lösche dort zuerst den Zieleinlauf.');
+  const u=undoBoats(`${boatNow.n} gelöscht.`);boats=boats.filter(b=>b!==boatNow);saveBoats();$('bd').close();finishes();u()});
+$('bcsv').onclick=()=>file(`${S.r||'Regatta'} Bootsliste`,[['Segelnummer','Name','Bootsklasse','Yardstick'],...[...boats].sort(byNo).map(b=>[b.n,b.m||'',b.c||'',b.y||''])]);
+
+/* ---------- Bootsliste einlesen ---------- */
+let photo=false,mod,rowsIn=[],roles=[],headAt=-1,found=[],turnNo=0;
+const ROLE=[['x','nicht übernehmen'],['n','Segelnummer'],['m','Name'],['c','Bootsklasse'],['y','Yardstickzahl']];
+function panel(paste,text){$('impst').hidden=!paste;$('imt').textContent=text;$('imt').hidden=!text;$('imcolb').hidden=$('imfoot').hidden=true;$('imlist').replaceChildren();if(!$('im').open)$('im').showModal()}
+async function take(get){const me=++turnNo;try{mod??=await import('./einlesen.js?'+VERSION).catch(()=>{throw Error('Das Einlesen ließ sich nicht laden. Bitte einmal mit Internet versuchen.')});
+    const r=await get(mod);if(me!==turnNo||!$('im').open)return;rowsIn=r;({roles,head:headAt}=mod.guess(r));review(true)}
+  catch(e){if(me===turnNo){$('imt').hidden=false;$('imt').textContent=/[äöüß]|Bitte|Datei|Format/.test(e.message)?e.message:'Diese Datei ließ sich nicht lesen. Versuch es als CSV oder füge den Text ein.'}}}
+$('imfile').onclick=()=>$('ifile').click();
+$('ifile').onchange=()=>{const f=$('ifile').files[0];$('ifile').value='';if(!f)return;photo=false;panel(false,`${f.name} wird gelesen …`);take(m=>m.readFile(f,t=>{if(/Text/.test(t))photo=true;if($('imlist').childElementCount===0)$('imt').textContent=t}))};
+$('impaste').onclick=()=>{photo=false;$('imx').value='';panel(true,'')};
+$('imread').onclick=()=>{if($('imx').value.trim())take(m=>m.readText($('imx').value))};
+$('im').onclose=()=>turnNo++;
+function review(first){
+  $('impst').hidden=true;$('imcolb').hidden=$('imfoot').hidden=false;
+  found=mod.boatsFrom(rowsIn,roles,headAt);const onlyClass=found.length&&!found.some(b=>b.n),seen=new Set;if(!onlyClass)found=found.filter(b=>b.n);
+  if(first)$('imcolb').open=!found.length||!roles.includes('y')||!roles.some(r=>'nm'.includes(r));
+  if(first||$('imcol').childElementCount!==roles.length)$('imcol').replaceChildren(...roles.map((r,i)=>{const l=el('label'),e=el('select'),ex=rowsIn.slice(headAt+1).map(r=>r[i]).filter(Boolean).slice(0,2).join(', ');
+    e.append(...ROLE.map(([v,t])=>Object.assign(el('option','',t),{value:v})));e.value=r;e.onchange=()=>{roles[i]=e.value;review()};l.append(el('span','',ex||'leer'),e);return l}));
+  $('imt').hidden=false;$('imt').textContent=!found.length?'Keine Boote erkannt. Ordne die Spalten zu.':onlyClass?`${found.length} Bootsklassen gefunden. Die Zahlen gelten für alle Boote dieser Klassen.`:`${found.length} ${found.length===1?'Boot':'Boote'} gefunden. ${photo?'Beim Foto werden Ziffern manchmal falsch gelesen. Vergleich die Zahlen bitte mit dem Original.':'Bitte kurz prüfen, hier kannst du alles noch ändern.'}`;
+  $('imlist').replaceChildren(...found.map(b=>{const li=el('li'),c=el('input'),sub=el('span','sub'),show=()=>{
+      const o=onlyClass?klassen.find(k=>norm(k.c)===norm(b.c)):boats.find(z=>tight(z.n)===tight(b.n));
+      sub.textContent=[...(onlyClass?[]:[b.m,b.c]),b.twice?'doppelt in der Liste':o?o.y&&b.y&&o.y!==b.y?`schon da, YS ${pt(o.y)} wird ${pt(b.y)}`:'schon da':'neu',b.y?b.c&&!onlyClass&&found.some(z=>z.y&&z.y!==b.y&&norm(z.c)===norm(b.c))?`YS bei ${b.c} uneinheitlich`:'':'YS fehlt'].filter(Boolean).join(', ')};
+    if(!b.y&&b.c)b.y=classY(b.c);const k=tight(onlyClass?b.c:b.n);b.twice=seen.has(k);seen.add(k);b.on=!b.twice;
+    c.type='checkbox';c.checked=b.on;c.setAttribute('aria-label',`${b.n||b.c} übernehmen`);c.onchange=()=>{b.on=c.checked;total()};
+    let a;if(onlyClass)a=el('span','',b.c);else{a=el('input');a.type='text';a.maxLength=60;a.value=b.n;a.setAttribute('aria-label','Segelnummer');a.onchange=()=>{b.n=a.value.trim();b.twice=false;show();total()}}
+    li.append(c,a,num(b.y,'Yardstickzahl',y=>{b.y=y;show()}),sub);show();return li}));
+  const total=()=>{const n=found.filter(b=>b.on&&(b.n||onlyClass)).length;$('imgo').disabled=!n;$('imgo').textContent=onlyClass?`${n} ${n===1?'Klasse':'Klassen'} übernehmen`:`${n} ${n===1?'Boot':'Boote'} übernehmen`};total();
+  $('imgo').onclick=()=>{const l=found.filter(b=>b.on&&(b.n||onlyClass)),u=undoBoats(`${l.length} ${onlyClass?l.length===1?'Klasse':'Klassen':l.length===1?'Boot':'Boote'} übernommen.`);
+    for(const b of l)if(onlyClass){if(!b.y)continue;const k=klassen.find(k=>norm(k.c)===norm(b.c));if(k)k.y=b.y;else klassen.push({c:b.c,y:b.y});for(const z of boats)if(norm(z.c||'')===norm(b.c))z.y=b.y}
+      else{const o=boats.find(z=>tight(z.n)===tight(b.n));if(o)Object.assign(o,{m:b.m||o.m||'',c:b.c||o.c||'',y:b.y||o.y,f:1});else boats.push({n:b.n,m:b.m,c:b.c,y:b.y,f:1})}
+    saveBoats();$('im').close();finishes();u()}}
+
+/* ---------- Ergebnisblatt: eine Beschreibung, daraus Vorschau und PDF ---------- */
+const WIDE=[[278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584,761,556,278,222,556,333,1000,556,556,333,1000,667,333,1000,278,611,278,278,222,222,333,333,350,556,1000,333,1000,500,333,944,278,500,667,278,333,556,556,556,556,260,556,333,737,370,556,584,333,737,333,400,584,333,333,333,556,537,278,333,333,365,556,834,834,834,611,667,667,667,667,667,667,1000,722,667,667,667,667,278,278,278,278,722,722,778,778,778,778,778,584,778,722,722,722,722,667,667,611,556,556,556,556,556,556,889,500,556,556,556,556,278,278,278,278,556,556,556,556,556,556,556,584,611,556,556,556,556,500,556,500],[278,333,474,556,556,889,722,238,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,333,333,584,584,584,611,975,722,722,722,722,667,611,778,722,278,556,722,611,833,722,778,667,778,722,667,611,722,667,944,667,667,611,333,278,333,584,556,333,556,611,556,611,556,333,611,611,278,278,556,278,889,611,611,611,611,389,556,333,611,556,778,556,556,500,389,280,389,584,761,556,278,278,556,500,1000,556,556,333,1000,667,333,1000,278,611,278,278,278,278,500,500,350,556,1000,333,1000,556,333,944,278,500,667,278,333,556,556,556,556,280,556,333,737,370,556,584,333,737,333,400,584,333,333,333,611,556,278,333,333,365,556,834,834,834,611,722,722,722,722,722,722,1000,722,667,667,667,667,278,278,278,278,722,722,778,778,778,778,778,584,778,722,722,722,722,667,667,611,556,556,556,556,556,556,889,556,556,556,556,556,278,278,278,278,611,611,611,611,611,611,611,584,611,611,611,611,611,556,611,556]];   // Zeichenbreiten von Helvetica, normal und fett
+const WIN={'€':128,'‚':130,'„':132,'…':133,'–':150,'—':151,'‘':145,'’':146,'“':147,'”':148,'•':149,'ł':108,'Ł':76,'đ':100,'ı':105};
+const win=s=>Array.from(String(s).normalize('NFC'),c=>{const u=c.codePointAt(0);if(u>31&&u<127||u>159&&u<256)return u;if(WIN[c])return WIN[c];const d=c.normalize('NFD').charCodeAt(0);return d>31&&d<127?d:63});
+const wide=(s,z,b)=>win(s).reduce((a,c)=>a+WIDE[b?1:0][c-32],0)*z/1000;
+function sheet(land){
+  const W=land?842:595,H=land?595:842,M=42,pages=[];let pg,y;
+  const add=()=>{pages.push(pg=[]);y=M+12},room=h=>{if(y+h>H-M-20){add();return true}};add();
+  const put=(s,x,z,b,right,g)=>pg.push({s:String(s),x:right?x-wide(s,z,b):x,y,z,b,g}),rule=(g=.75)=>pg.push({x:M,x2:W-M,y:y+5,g});
+  const clip=(s,w,z,b)=>{s=String(s);if(wide(s,z,b)<=w)return s;while(s&&wide(s+'…',z,b)>w)s=s.slice(0,-1);return s+'…'};
+  const o={W,H,pages,gap:h=>{y+=h},
+    head(s,z){room(z+40);put(clip(s,W-2*M,z,1),M,z,1);y+=z*1.35},
+    para(s,z=9,g=.3){let l='';for(const w of [...String(s).split(' '),null]){if(w===null||wide(l+' '+w,z)>W-2*M){room(z*1.4);put(l,M,z,0,false,g);y+=z*1.4;l=w||''}else l=l?l+' '+w:w}},
+    table(cols,rows){const free=W-2*M-cols.reduce((a,c)=>a+(c.w||0),0),n=cols.filter(c=>!c.w).length,z=10;let x=M;for(const c of cols){c.x=x;c.ww=c.w||free/n;x+=c.ww}
+      const row=(r,b)=>{cols.forEach((c,i)=>put(clip(r[i],c.ww-6,z,b||c.b),c.r?c.x+c.ww:c.x,z,b||c.b,c.r));rule(b?.2:.8);y+=18};
+      const top=()=>row(cols.map(c=>c.h),1);room(54);top();for(const r of rows){if(room(18))top();row(r)}y+=4},
+    done(foot){pages.forEach((p,i)=>{pg=p;y=H-M+8;put(foot,M,8,0,false,.4);put(`Seite ${i+1} von ${pages.length}`,W-M,8,0,true,.4)});return o}};
+  return o}
+const svg=o=>o.pages.map((p,i)=>`<svg viewBox="0 0 ${o.W} ${o.H}" role="img" aria-label="Seite ${i+1}" font-family="Helvetica,Arial,sans-serif">${p.map(t=>t.s===undefined?`<path d="M${t.x} ${t.y}H${t.x2}" stroke="rgb(${[t.g,t.g,t.g].map(g=>g*255|0)})" stroke-width=".7"/>`:`<text x="${t.x.toFixed(1)}" y="${t.y.toFixed(1)}" font-size="${t.z}"${t.b?' font-weight="700"':''} fill="rgb(${[t.g||0,t.g||0,t.g||0].map(g=>g*255|0)})" xml:space="preserve">${esc(t.s)}</text>`).join('')}</svg>`).join('');
+function pdf(o,title){
+  const str=s=>'('+win(s).map(c=>(c===40||c===41||c===92?'\\':'')+String.fromCharCode(c)).join('')+')',f=n=>n.toFixed(2),obj=[],n=o.pages.length;
+  obj.push('<</Type/Catalog/Pages 2 0 R/Lang(de-DE)>>',`<</Type/Pages/Count ${n}/Kids[${o.pages.map((_,i)=>6+2*i+' 0 R').join(' ')}]>>`,
+    ...['Helvetica','Helvetica-Bold'].map(b=>`<</Type/Font/Subtype/Type1/BaseFont/${b}/Encoding/WinAnsiEncoding>>`),`<</Title${str(title)}/Producer(Regatta-Start ${VERSION})>>`);
+  o.pages.forEach((p,i)=>{const c=p.map(t=>t.s===undefined?`${f(t.g)} G .7 w ${f(t.x)} ${f(o.H-t.y)} m ${f(t.x2)} ${f(o.H-t.y)} l S`:`${f(t.g||0)} g BT /F${t.b?2:1} ${t.z} Tf ${f(t.x)} ${f(o.H-t.y)} Td ${str(t.s)} Tj ET`).join('\n');
+    obj.push(`<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${o.W} ${o.H}]/Resources<</Font<</F1 3 0 R/F2 4 0 R>>>>/Contents ${7+2*i} 0 R>>`,`<</Length ${c.length}>>stream\n${c}\nendstream`)});
+  let d='%PDF-1.4\n%\xe2\xe3\xcf\xd3\n';const at=obj.map((b,i)=>{const p=d.length;d+=`${i+1} 0 obj\n${b}\nendobj\n`;return p}),x=d.length;
+  d+=`xref\n0 ${obj.length+1}\n0000000000 65535 f \n${at.map(p=>String(p).padStart(10,'0')+' 00000 n \n').join('')}trailer\n<</Size ${obj.length+1}/Root 1 0 R/Info 5 0 R>>\nstartxref\n${x}\n%%EOF`;
+  return Uint8Array.from(d,c=>c.charCodeAt(0))}
+
+const runTable=(o,l,start)=>o.table([{h:'Platz',w:36},{h:'Segelnummer',w:84,b:1},{h:'Name'},{h:'YS',w:34,r:1},{h:'Im Ziel',w:60,r:1},{h:'Gesegelt',w:62,r:1},{h:'Berechnet',w:64,r:1},{h:'Punkte',w:44,r:1}],
+  l.map(e=>[e.place,e.n,[e.m,e.c2].filter(Boolean).join(', '),e.y?pt(e.y):'–',clockSync(start+e.ms).slice(0,8),dur(e.ms),dur(e.c*100),pt(e.pts)]));
+const RULE='Berechnete Zeit = gesegelte Zeit × 100 : Yardstickzahl. Bei gleicher berechneter Zeit werden die Punkte geteilt.',foot=()=>`Regatta-Start ${VERSION}, erstellt am ${day(now())} um ${hm(now())} Uhr`;
+let view1=null;
+function show(v){view1=v;$('pvh').textContent=v.title;$('pages').className='body';$('pages').innerHTML=svg(v.o);$('pages').scrollTop=0;$('pv').showModal()}
+$('pages').onclick=e=>{const p=$('pages'),t=e.target.closest('svg');if(!t)return;const b=t.getBoundingClientRect(),q=p.getBoundingClientRect(),fx=(e.clientX-b.left)/b.width,fy=(e.clientY-b.top)/b.height;p.classList.toggle('zoom');   // an der angetippten Stelle vergrößern
+  const c=t.getBoundingClientRect();p.scrollLeft+=c.left+fx*c.width-q.left-q.width/2;p.scrollTop+=c.top+fy*c.height-q.top-q.height/2};
+$('pvpdf').onclick=()=>give(view1.title+'.pdf',pdf(view1.o,view1.title),'application/pdf');$('pvcsv').onclick=()=>view1.csv();
+$('pvtxt').onclick=async()=>{const t=view1.text();if(navigator.share)try{await navigator.share({text:t})}catch{}else{try{await navigator.clipboard.writeText(t);$('pvtxt').textContent='Text kopiert'}catch{$('pvtxt').textContent='Kopieren ging nicht'}setTimeout(()=>$('pvtxt').textContent='Als Text teilen',3000)}};
+function viewRun(x){
+  const l=ranked(x),o=sheet(),no=x.no||'';o.head(x.title||'Regatta',20);o.head(`${runName(x)}, ${when(x.start)}`,12);o.gap(8);runTable(o,l,x.start);o.gap(4);o.para(RULE);
+  const g=gaps([{l,no}]);if(g.no.length)o.para('Ohne Yardstickzahl, mit 100 gerechnet: '+g.no.join(', '));
+  show({title:`${x.title||'Regatta'}${no?' Lauf '+no:''} ${day(x.start)}`,o:o.done(foot()),csv:()=>csv(x),
+    text:()=>[`${x.title||'Regatta'}${no?', Lauf '+no:''}, Start ${day(x.start)} ${clockSync(x.start)}`,...l.map(e=>`${e.place}. ${e.b}  gesegelt ${dur(e.ms)}${e.y?`, YS ${pt(e.y)}, berechnet ${dur(e.c*100)}`:''}`)].join('\n')})}
+function viewAll(){
+  const{rs,t}=series(),o=sheet(rs.length>7),k=rs.length>14?Math.floor(480/rs.length):34;
+  const days=[...new Set(rs.map(q=>day(q.x.start)))],sum=`${rs.length} ${rs.length===1?'Lauf':'Läufe'}, ${t.length} ${t.length===1?'Boot':'Boote'}`;
+  o.head(S.r||'Regatta',20);o.para(`${days.length>1?days[0]+' bis '+days.at(-1):days[0]}, ${sum}`,11,.2);o.gap(14);
+  if(t.length){o.head('Gesamtwertung',13);o.gap(4);o.table([{h:'Platz',w:36},{h:'Segelnummer',w:84,b:1},{h:'Name'},{h:'YS',w:34,r:1},...rs.map(q=>({h:'L'+q.no,w:k,r:1})),{h:'Summe',w:48,r:1,b:1}],t.map(b=>[b.place,b.n,[b.m,b.c2].filter(Boolean).join(', '),b.y?pt(b.y):'–',...b.p.map(cell),pt(b.sum)]))}
+  const g=gaps(rs);if(t.some(b=>b.p.some(z=>z.miss)))o.para(`* nicht im Ziel, zählt ${t.length+1} Punkte`);if(t.some(b=>b.p.some(z=>z.out)))o.para('( ) Streichlauf, zählt nicht mit');
+  if(g.no.length)o.para('Ohne Yardstickzahl, mit 100 gerechnet: '+g.no.join(', '));if(g.un.length)o.para('Zählt nicht in der Gesamtwertung, weil der Name fehlt oder doppelt ist: '+g.un.join('; '));o.para(RULE);
+  for(const q of rs){o.gap(16);o.head(`Lauf ${q.no}, ${when(q.x.start)}`,13);o.gap(4);runTable(o,q.l,q.x.start)}
+  if(S.l.length){o.gap(16);o.head('Änderungen der Startzeiten',13);o.gap(4);for(const c of changes()){o.para(c.t,10,0);for(const z of c.l)o.para('• '+z,10,.2);o.gap(4)}}
+  show({title:`${S.r||'Regatta'} Wertung`,o:o.done(foot()),
+    csv:()=>file(`${S.r||'Regatta'} Wertung`,[['Platz','Segelnummer','Name','Bootsklasse','Yardstick',...rs.map(q=>'Lauf '+q.no),'Summe'],...t.map(b=>[b.place,b.n,b.m,b.c2,b.y||'',...b.p.map(cell),pt(b.sum)]),[],runCols,...rs.flatMap(q=>runRows(q.x,q.no))]),
+    text:()=>[`${S.r||'Regatta'}, Wertung nach ${rs.length} ${rs.length===1?'Lauf':'Läufen'}`,...t.map(b=>`${b.place}. ${b.b}  ${pt(b.sum)} Punkte (${b.p.map(cell).join(' / ')})`)].join('\n')})}
+$('tview').onclick=viewAll;$('res').onclick=()=>viewRun(run());
+
 async function give(name,text,type){   // Auf dem Handy über das Teilen-Menü (auch „In Dateien sichern“), sonst als Download
   const f=new File([text],name.replace(/[^\p{L}\p{N} ._-]/gu,''),{type});
   if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]}))try{await navigator.share({files:[f]});return true}catch(e){if(e.name==='AbortError')return false}
@@ -1251,14 +1475,15 @@ async function safety(){
     :keep?'Dieser Browser hat dauerhaften Speicher zugesagt. Auf dem iPhone ist die App auf dem Home-Bildschirm trotzdem der sicherere Weg:':'Im Browser können Daten nach längerer Pause gelöscht werden. Als App auf dem Home-Bildschirm sind sie besser geschützt:'}
 const leads=()=>store.get('leitung')||[];
 const remember=()=>{const h=location.hash.slice(1);store.set('leitung',[{h,r:S.r},...leads().filter(x=>x.h!==h)].slice(0,6))};
-$('bsave').onclick=async()=>{const ok=await give(`Sicherung ${S.r||'Regatta'} ${day(now())}.json`,JSON.stringify({app:'regatta-start',version:VERSION,leitung:location.hash.slice(1),stand:S,post:raw,laeufe:runs,boote:boats,streicher:$('dis').value}),'application/json');if(ok)say('Sicherung erstellt.')};
+$('bsave').onclick=async()=>{const ok=await give(`Sicherung ${S.r||'Regatta'} ${day(now())}.json`,JSON.stringify({app:'regatta-start',version:VERSION,leitung:location.hash.slice(1),stand:S,post:raw,laeufe:runs,boote:boats,klassen,streicher:$('dis').value}),'application/json');if(ok)say('Sicherung erstellt.')};
 for(const b of document.querySelectorAll('[data-load]'))b.onclick=()=>$('bfile').click();
 $('bfile').onchange=async()=>{const f=$('bfile').files[0];$('bfile').value='';if(!f)return;
   try{const d=JSON.parse(await f.text());if(d.app!=='regatta-start'||!/^L\.[\w-]+\.[\w-]+\.[\w-]+$/.test(d.leitung)||!Array.isArray(d.laeufe))throw 0;
     const[,,x,y]=d.leitung.split('.'),c=b64(await crypto.subtle.digest('SHA-256',new Uint8Array([4,...un64(x),...un64(y)]))).slice(0,16);
-    const good=d.laeufe.filter(x=>Number.isFinite(x.start)&&Array.isArray(x.f)).map(x=>({start:x.start,title:String(x.title||''),no:+x.no||0,f:x.f.filter(e=>Number.isFinite(e.at)).map(e=>({at:e.at,name:String(e.name||'').slice(0,60)}))}));
+    const good=d.laeufe.filter(x=>Number.isFinite(x.start)&&Array.isArray(x.f)).map(x=>({start:x.start,title:String(x.title||''),no:+x.no||0,...(x.end?{end:+x.end||1}:{}),f:x.f.filter(e=>Number.isFinite(e.at)).map(e=>({at:e.at,name:String(e.name||'').slice(0,60)}))}));
     const all=new Map((store.get(c+':laeufe')||[]).map(x=>[x.start,x]));for(const x of good)if(!all.has(x.start)||all.get(x.start).f.length<=x.f.length)all.set(x.start,x);   // zusammenführen, nichts verlieren
-    const bs=store.get(c+':boote')||[];for(const b of d.boote||[]){const o=bs.find(z=>norm(z.n)===norm(String(b.n)));if(o)o.y=o.y||+b.y||0;else bs.push({n:String(b.n).slice(0,60),y:+b.y||0})}
+    const bs=store.get(c+':boote')||[];for(const b of d.boote||[]){const o=bs.find(z=>norm(z.n)===norm(String(b.n)));const z={m:String(b.m||'').slice(0,60),c:String(b.c||'').slice(0,40)};if(o)Object.assign(o,{y:o.y||+b.y||0,m:o.m||z.m,c:o.c||z.c});else bs.push({n:String(b.n).slice(0,60),y:+b.y||0,...z,...(b.f?{f:1}:{})})}
+    const ks=store.get(c+':klassen')||[];for(const k of Array.isArray(d.klassen)?d.klassen:[])if(!ks.some(z=>norm(z.c)===norm(String(k.c))))ks.push({c:String(k.c).slice(0,40),y:+k.y||0});store.set(c+':klassen',ks);
     store.set(c+':laeufe',[...all.values()].sort((a,b)=>b.start-a.start));store.set(c+':boote',bs);if(d.streicher)store.set(c+':streicher',String(d.streicher));
     const was=store.get(c);if(d.stand&&!(was?.n>=d.stand.n)){store.set(c,clean(d.stand));store.set(c+':post',String(d.post||''))}
     if(location.hash.slice(1)===d.leitung)await boot();else{location.hash=d.leitung;await sleep(300)}
@@ -1274,22 +1499,20 @@ async function news(){if(document.hidden||Date.now()-looked<6e5)return;looked=Da
     if(/^V\d+$/.test(v)&&+v.slice(1)>+VERSION.slice(1)){$('updt').textContent=`Neue Version ${v} ist da.`;$('upd').hidden=false}}catch{}}
 $('updgo').onclick=()=>location.reload();
 if('serviceWorker'in navigator&&isSecureContext)navigator.serviceWorker.register('sw.js').catch(()=>{});   // damit die Seite auch ohne Netz startet
-const runRows=(x,no)=>ranked(x).map(e=>[x.title,no,day(x.start),clockSync(x.start).slice(0,8),e.i,e.n,clockSync(x.start+e.ms).slice(0,8),dur(e.ms),e.y||'',dur(e.c*100),e.place,pt(e.pts)]);
-const runCols=['Regatta','Lauf','Datum','Start','Einlauf Nr.','Segelnummer oder Name','Zieleinlauf','Gesegelte Zeit','Yardstick','Berechnete Zeit','Platz','Punkte'];
+const runRows=(x,no)=>ranked(x).map(e=>[x.title,no,day(x.start),clockSync(x.start).slice(0,8),e.i,e.n,e.m,e.c2,clockSync(x.start+e.ms).slice(0,8),dur(e.ms),e.y||'',dur(e.c*100),e.place,pt(e.pts)]);
+const runCols=['Regatta','Lauf','Datum','Start','Einlauf Nr.','Segelnummer oder Name','Name','Bootsklasse','Zieleinlauf','Gesegelte Zeit','Yardstick','Berechnete Zeit','Platz','Punkte'];
 const csv=x=>file(`${x.title||'Regatta'}${x.no?' Lauf '+x.no:''} ${day(x.start)}`,[runCols,...runRows(x,x.no||'')]);
-$('tcsv').onclick=()=>{const{rs,t}=series();file(`${S.r||'Regatta'} Wertung`,[['Platz','Boot','Yardstick',...rs.map(q=>'Lauf '+q.no),'Summe'],...t.map(b=>[b.place,b.n,b.y||'',...b.p.map(cell),pt(b.sum)]),[],runCols,...rs.flatMap(q=>runRows(q.x,q.no))])};
-$('tshare').onclick=async()=>{const{rs,t}=series(),m=[`${S.r||'Regatta'}, Wertung nach ${rs.length} ${rs.length===1?'Lauf':'Läufen'}`,...t.map(b=>`${b.place}. ${b.n}  ${pt(b.sum)} Punkte (${b.p.map(cell).join(' / ')})`)].join('\n');
-  if(!navigator.share)return copy(m,'Wertung kopiert.');try{await navigator.share({text:m})}catch{}};
 $('dis').onchange=()=>{store.set(code+':streicher',$('dis').value);score()};
 
 /* ---------- Anzeige ---------- */
-let prev=null,prevT=null,tickT,old=null,undoT,lock;
+let prev=null,prevT=null,tickT,lock;
 const two=n=>String(n).padStart(2,'0'),fmt=s=>{const h=Math.floor(s/3600),m=Math.floor(s/60)%60;return(h?h+':'+two(m):m)+':'+two(s%60)};
 const clockSync=t=>{const d=new Date(t);return two(d.getHours())+':'+two(d.getMinutes())+':'+two(d.getSeconds())+' Uhr'};
 function digits(x){   // Einheiten stehen klein unter den Ziffern
   const t=$('t');if(t.dataset.x===x)return;t.dataset.x=x;const g=x.split(':'),u=['Std.','Min.','Sek.'].slice(-g.length);
   if(g.length===1){t.textContent=x;t.setAttribute('aria-label',x);return}
   t.innerHTML=g.map((v,i)=>`<span data-u="${u[i]}">${v}</span>`).join('<span>:</span>');t.setAttribute('aria-label',g.map((v,i)=>+v+' '+['Stunden','Minuten','Sekunden'].slice(-g.length)[i]).join(' '))}
+const hm=t=>{const d=new Date(t);return two(d.getHours())+':'+two(d.getMinutes())};
 const at=t=>{const d=new Date(t),s=d.getSeconds();return two(d.getHours())+':'+two(d.getMinutes())+(s?':'+two(s):'')+' Uhr'},date=t=>['So','Mo','Di','Mi','Do','Fr','Sa'][new Date(t).getDay()]+' '+day(t);
 const when=t=>date(t)+', '+at(t);
 const long=s=>s>=172800?Math.floor(s/86400)+' Tage':fmt(s);
@@ -1299,30 +1522,56 @@ function draw(){
   const L=look(),a=L.a,lead=view==='lead',on=!!a?.t,ms=on?a.t-now():0,r=Math.ceil(ms/1000),past=on&&ms<=0,n=a?lauf(a.no):'';
   const txt=!on?'5:00':past?fmt(Math.floor(-ms/1000)):long(r);
   digits(txt);$('t').hidden=!on&&!(lead&&!a);$('t').className=txt.length>5?'long':txt.length>4?'mid':'';
-  const p=!a?(lead?'Bereit':'Warte auf die Startzeit'):a.hold?(n||'Start')+' verschoben':past?(n?n+' gestartet':'Gestartet'):(n?n+': ':'')+'Start um '+at(a.t);
+  const ended=!a&&S.p.length&&S.e.includes(S.p.at(-1))&&now()-S.p.at(-1)<RACE;
+  const p=!a?(ended?(lauf(S.p.length)||'Lauf')+' beendet':lead?'Bereit':'Warte auf die Startzeit'):a.hold?(n||'Start')+' verschoben':past?(n?n+' gestartet':'Gestartet'):(n?n+': ':'')+'Start um '+at(a.t);
   if($('p1').textContent!==p)$('p1').textContent=p;
   const z=TOOT.find(x=>x<=r);
-  $('p2').textContent=!a?(lead?'Tippe genau dann, wenn du tutest, oder plane unten feste Zeiten.':'Sie erscheint hier von selbst.')
+  $('p2').textContent=!a?(lead?'Tippe genau dann, wenn du tutest, oder plane feste Zeiten im Laufplan.':ended?'Die nächste Startzeit erscheint hier von selbst.':'Sie erscheint hier von selbst.')
     :a.hold?(lead?'Verschieben oder eine neue Zeit setzen, dann geht es weiter.':'Die neue Startzeit folgt und erscheint hier von selbst.')
     :past?(L.next===null?'':S.h?`Lauf ${L.no} ist verschoben`:`Nächster Start: Lauf ${L.no}, ${when(L.next)}, noch ${long(Math.ceil((L.next-now())/1000))}`)
     :lead&&r<=900?(TOOT.some(x=>r===x||r===x-1)?'Jetzt tuten':`Tuten ${z?`bei ${z/60} ${z===60?'Minute':'Minuten'} Restlaufzeit`:'zum Start'}, in ${r-z<60?r-z+' s':fmt(r-z)+' min'}`):r<=60?'Letzte Minute':'';
   $('p3').textContent=on?(past?'Start war '+when(a.t):date(a.t)):'';
   $('app').className=on&&!past&&r<=60?'last':'';
   const fin=lead&&L.last!==null&&!prep,beg=lead&&(L.last===null||prep||L.soon);
-  $('fin').hidden=!fin;$('back').hidden=!(prep&&L.last!==null);$('begin').hidden=!beg;$('run').hidden=!lead||L.next===null||!beg&&!S.h;$('stop').hidden=!!S.h;$('sec').hidden=!L.soon;
+  $('fin').hidden=!fin;$('back').hidden=!(prep&&L.last!==null);$('begin').hidden=!beg;$('run').hidden=!lead||L.next===null||!beg&&!S.h;$('stop').hidden=!!S.h;$('sec').hidden=!L.soon;$('recall').hidden=L.last===null||L.lastNo<S.p.filter(started).length;
   const k=(S.p.length?`Lauf ${L.no}: `:'')+'Start in 5 Minuten';if($('k5').textContent!==k)$('k5').textContent=k;
-  $('shl').textContent=S.p.length>L.no?`Lauf ${L.no} und alle folgenden verschieben`:'Start verschieben';
-  if(L.next!==null&&$('nt').dataset.k!==L.next+''){$('nt').dataset.k=L.next;$('nt').value=local(L.next)}
-  $('ntl').textContent=S.p.length>1?`Oder Lauf ${L.no} direkt neu ansetzen auf`:'Oder direkt eine neue Startzeit';
+  choose(L);const c0=chosen(L);$('shl').textContent=c0.length>1?`${c0.length} gewählte Läufe verschieben`:S.p.length>1&&c0.length?`Lauf ${c0[0]+1} verschieben`:'Start verschieben';
+  if(c0.length&&$('nt').dataset.k!==S.p[c0[0]]+''){$('nt').dataset.k=S.p[c0[0]];$('nt').value=local(S.p[c0[0]])}
+  $('ntl').textContent=S.p.length>1&&c0.length?`Oder Lauf ${c0[0]+1} neu ansetzen auf${c0.length>1?' (die anderen gewählten rutschen gleich weit mit)':''}`:'Oder direkt eine neue Startzeit';
   $('sail').style.transform=(k=>`translate(${205-44*k}px,${112-112*k}px) scale(${k})`)(on&&!past?+(1-.45*Math.min(ms,3e5)/3e5).toFixed(3):1);   // das Boot kommt aus der Ferne auf die Linie zwischen Tonne und Steg zu
   list(L);
   if(on){const c=past?0:r;if(a.t!==prevT){prevT=a.t;prev=null}if(prev!==null&&c<prev&&prev-c<=2)signal(c);prev=c;tickT=setTimeout(draw,((ms%1000)+1000)%1000+3)}else prev=null}
 let listKey='';
 function list(L){   // Übersicht für die Boote
-  const key=view+S.p+'|'+S.h+'|'+L.i;if(key===listKey)return;listKey=key;if(view==='lead')plan();
+  const key=view+S.p+'|'+S.h+'|'+L.i+'|'+S.e+'|'+S.l;if(key===listKey)return;listKey=key;if(view==='lead')plan();protocol();
   $('plist').hidden=view!=='boat'||S.p.length<2;
   $('plist').lastElementChild.replaceChildren(...S.p.map((t,i)=>{const li=document.createElement('li'),b=document.createElement('span'),c=document.createElement('span');
-    b.textContent='Lauf '+(i+1);const done=L.i<0||i<L.i;c.textContent=!done&&S.h?'verschoben':when(t)+(done?', gestartet':'');if(i===L.i)li.className='next';li.append(b,c);return li}))}
+    b.textContent='Lauf '+(i+1);const done=L.i<0||i<L.i;c.textContent=!done&&S.h&&day(t)===day(L.next)?'verschoben':when(t)+(S.e.includes(t)?', beendet':done?', gestartet':'');if(i===L.i)li.className='next';li.append(b,c);return li}))}
+
+// Protokoll der Startzeiten, für alle sichtbar. Änderungen aus einem Schritt stehen zusammen, die neueste zuerst.
+function changes(){const by=new Map;for(const x of S.l)by.set(x[0],[...(by.get(x[0])||[]),x]);
+  return[...by].reverse().map(([ts,l])=>({t:`${date(ts)}, ${hm(ts)} Uhr`,l:l.map(([,no,a,b])=>{
+    const n=S.p.length>1||no>1?'Lauf '+no:'Start',f=t=>(day(t)===day(ts)?'':date(t)+', ')+at(t).replace(' Uhr',''),m=Math.round(Math.abs(b-a)/MIN),h=Math.floor(m/60);
+    return b===0?`${n} (${f(a)} Uhr) gestrichen`:b===-1?`${n} (${f(a)} Uhr) ausgesetzt, neue Zeit folgt`:`${n} von ${f(a)} auf ${f(b)} Uhr (${b>a?'+':'–'}${[h?h+'\u00a0Std.':'',m%60||!h?m%60+'\u00a0min':''].filter(Boolean).join('\u00a0')})`})}))}
+function protocol(){$('log').hidden=!S.l.length;$('log').lastElementChild.replaceChildren(...changes().map(c=>{const li=el('li');li.append(el('b','',c.t),...c.l.map(x=>el('span','',x)));return li}))}
+
+/* ---------- Welche Läufe werden verschoben? ----------
+   Vorausgewählt sind der nächste Lauf und alle weiteren am selben Tag. Andere Tage bleiben stehen, außer man wählt sie aus. */
+let sel=new Set,selKey='',selKeep=false;
+const chosen=L=>L.i<0?[]:L.i===S.p.length-1?[L.i]:[...sel].filter(j=>j>=L.i).sort((a,b)=>a-b);
+function choose(L){
+  const key=S.p+'|'+L.i;if(key===selKey)return;selKey=key;const open=S.p.map((t,j)=>j).filter(j=>L.i>=0&&j>=L.i);
+  if(!selKeep)sel=new Set(open.filter(j=>day(S.p[j])===day(L.next)));selKeep=false;$('pick').hidden=open.length<2;
+  const row=(j,other)=>{const l=el('label','ck'),c=el('input');c.type='checkbox';c.checked=sel.has(j);c.onchange=()=>{c.checked?sel.add(j):sel.delete(j);draw()};l.append(c,el('span','','Lauf '+(j+1)),el('span','',other?when(S.p[j]):at(S.p[j])));return l};
+  const far=open.filter(j=>day(S.p[j])!==day(L.next));$('pk1').replaceChildren(...open.filter(j=>!far.includes(j)).map(j=>row(j)));
+  $('pk2').hidden=!far.length;$('pk2').lastElementChild.replaceChildren(...far.map(j=>row(j,true)));if(far.some(j=>sel.has(j)))$('pk2').open=true}
+function shift(m){
+  const L=look(),c=chosen(L);if(L.next===null)return;if(!c.length)return say('Bitte mindestens einen Lauf auswählen.');
+  const p=S.p.map((t,j)=>c.includes(j)?t+m:t),hold=S.h&&!c.includes(L.i);
+  for(let j=L.i;j<p.length;j++){
+    if(p[j]<=now()&&!(hold&&!c.includes(j)))return say(p.length-L.i===1?'Auch diese Zeit ist schon vorbei. Bitte weiter verschieben oder eine neue Uhrzeit setzen.':c.includes(j)?`Lauf ${j+1} läge damit in der Vergangenheit. Bitte weiter verschieben.`:`Die Zeit von Lauf ${j+1} ist schon vorbei. Bitte mit auswählen.`,8000);
+    if(j>0&&p[j]<=p[j-1])return say(`Lauf ${j} käme damit nach Lauf ${j+1}. Wähle ${c.includes(j-1)?`Lauf ${j+1}`:`Lauf ${j}`} mit aus.`,8000)}
+  selKeep=true;dirty=false;send(p,hold?S.h:0)}
 
 /* ---------- Laufplan der Regattaleitung ---------- */
 let draft=[],dirty=false;
@@ -1330,7 +1579,7 @@ const local=t=>{const d=new Date(t);return d.getFullYear()+'-'+two(d.getMonth()+
 function plan(force){
   if(view!=='lead'||dirty&&!force)return;
   const done=S.p.filter(started);if(!dirty)draft=S.p.filter(t=>!started(t)).map(t=>({t,v:local(t)}));
-  $('plan').querySelector('ol').replaceChildren(...done.map((t,i)=>{const li=document.createElement('li'),b=document.createElement('span'),c=document.createElement('span');li.className='done';b.textContent='Lauf '+(i+1);c.textContent=when(t)+', gestartet';li.append(b,c);return li}),
+  $('plan').querySelector('ol').replaceChildren(...done.map((t,i)=>{const li=document.createElement('li'),b=document.createElement('span'),c=document.createElement('span');li.className='done';b.textContent='Lauf '+(i+1);c.textContent=when(t)+(S.e.includes(t)?', beendet':', gestartet');li.append(b,c);return li}),
     ...draft.map((d,i)=>{const no=done.length+i+1,li=document.createElement('li');
       li.innerHTML=`<span>Lauf ${no}</span><input type="datetime-local" aria-label="Datum und Uhrzeit von Lauf ${no}"><button type="button" aria-label="Lauf ${no} entfernen"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="m3 3 12 12M15 3 3 15"/></svg></button>`;
       const n=li.children[1];n.value=d.v;n.oninput=()=>{d.v=n.value;touch()};li.lastChild.onclick=()=>{draft.splice(i,1);touch();plan(true)};return li}));
@@ -1345,35 +1594,32 @@ $('psend').onclick=()=>{
     if(t<=now()){$('pm').textContent=`${no} liegt in der Vergangenheit. Bitte Datum und Uhrzeit prüfen.`;return}
     ts.push(t)}
   if(new Set(ts).size<ts.length){$('pm').textContent='Zwei Läufe haben dieselbe Startzeit.';return}
-  dirty=false;send([...done,...ts])};
-$('pclr').onclick=()=>{if(confirm('Alle Läufe aus dem Plan entfernen? Gestoppte Zielzeiten bleiben erhalten.')){dirty=false;send([])}};
+  const pairs=S.p.map((t,i)=>[i+1,t,i<done.length?t:ts[draft.findIndex(d=>d.t===t)]??0]);
+  dirty=false;send([...done,...ts],0,S.r,{pairs,say:'Plan an alle Boote gesendet.'})};
+$('pclr').onclick=()=>{if(confirm('Alle Läufe aus dem Plan entfernen? Gestoppte Zielzeiten bleiben erhalten.')){dirty=false;send([],0,S.r,{e:[],l:[],say:'Plan geleert und an alle Boote gesendet.'})}};
 
 async function awake(){if(view==='home'||document.hidden||lock&&!lock.released)return;try{lock=await navigator.wakeLock.request('screen')}catch{}}
 
 /* ---------- Bedienung ---------- */
 $('keys').innerHTML=[4,3,2,1].map(n=>`<button type="button" id="k${n}" data-n="${n}" aria-label="Start in ${n} ${n===1?'Minute':'Minuten'}" disabled><b>${n}</b>min</button>`).join('');
-// Einen Lauf neu setzen. Verspätet er sich, rutschen die folgenden mit: beim Antippen in 5-Minuten-Schritten, bei freier Uhrzeit auf die Minute.
-function setRun(i,t,step=5*MIN){
-  const p=[...S.p],was=p[i],k=was===undefined?0:Math.max(0,Math.round((t-was)/step)*step);p[i]=t;
-  for(let j=i+1;j<p.length;j++)p[j]=Math.max(p[j]+k,p[j-1]+5*MIN);
-  note=k&&i<p.length-1?` Folgende Läufe rutschen um ${k/MIN} min mit.`:'';dirty=false;send(p)}
+// Einen Lauf neu setzen. Verspätet er sich, rutschen die gewählten folgenden mit, in 5-Minuten-Schritten. Kein Lauf überholt einen anderen.
+function setRun(i,t){
+  const L=look(),p=[...S.p],was=p[i],k=was===undefined?0:Math.max(0,Math.round((t-was)/(5*MIN))*5*MIN),moved=[];p[i]=t;
+  for(let j=i+1;j<p.length;j++){const go=i===L.i?sel.has(j):day(S.p[j])===day(was),a=p[j];if(go)p[j]+=k;if(p[j]<p[j-1]+(go?5*MIN:1000))p[j]=p[j-1]+5*MIN;if(p[j]!==a)moved.push(j+1)}
+  note=moved.length?` Lauf ${moved.join(', ').replace(/, (\d+)$/,' und $1')} ${moved.length>1?'rutschen':'rutscht'} mit.`:'';dirty=false;send(p)}
 for(const b of document.querySelectorAll('[data-n]'))b.onclick=()=>setRun(look().no-1,now()+b.dataset.n*MIN);
-for(const b of document.querySelectorAll('[data-m]'))b.onclick=()=>{const L=look(),m=b.dataset.m*MIN;if(L.next===null)return;
-  if(L.next+m<=now())return say('Auch diese Zeit ist schon vorbei. Bitte weiter verschieben oder im Laufplan neu setzen.');
-  dirty=false;send(S.p.map((t,j)=>j<L.i?t:t+m))};
+for(const b of document.querySelectorAll('[data-m]'))b.onclick=()=>shift(b.dataset.m*MIN);
 $('plus').onclick=()=>{const at=now();if(!run())runs.unshift({start:cur,title:S.r,no:look().lastNo,f:[]});change(()=>run().f.push({at,name:''}));navigator.vibrate?.(40);if(snd)blip()};
 $('undoF').onclick=()=>{runs=JSON.parse(before);saveRuns();finishes();$('undoF').hidden=true};
 $('back').onclick=()=>{prep=false;draw()};
 $('again').onclick=()=>{prep=true;draw();scrollTo({top:0})};
-for(const b of document.querySelectorAll('[data-x]'))b.onclick=()=>(b.dataset.x==='csv'?csv:shareRun)(run());
 $('nm').onkeydown=$('nm0').onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
 $('nm').onchange=()=>{const v=$('nm').value.trim();if(v===S.r)return;const same=runs.filter(x=>x.f.length&&(x.title||'')===S.r);
-  if(same.length&&confirm(`Bisherige Läufe auch in „${v||'ohne Namen'}“ umbenennen?\n\nOK: nur der Name ändert sich. Abbrechen: Es beginnt eine neue Regatta mit eigener Wertung.`))for(const x of same)x.title=v;
+  if(same.length&&confirm(`Bisherige Läufe auch in „${v||'ohne Namen'}“ umbenennen?\n\nOK: nur der Name ändert sich. Abbrechen: Es beginnt eine neue Regatta mit eigener Wertung.`))for(const x of same)x.title=v;else if(same.length)S.l=[];
   saveRuns();send(S.p,S.h,v).then(finishes)};
-$('undo').onclick=()=>{if(old){dirty=false;send(old.p,old.h).catch(()=>{})}$('undo').hidden=true};
-$('ntgo').onclick=()=>{const L=look(),t=new Date($('nt').value).getTime();if(L.next===null)return;
-  if(!Number.isFinite(t))return say('Bitte Datum und Uhrzeit wählen.');if(t<=now())return say('Diese Zeit liegt in der Vergangenheit.');setRun(L.i,t,MIN)};
-const nudge=d=>{const L=look();if(L.soon&&L.next+d>now()+1000)send(S.p.map((t,j)=>j===L.i?t+d:t))};$('m1').onclick=()=>nudge(-1000);$('p1s').onclick=()=>nudge(1000);
+$('ntgo').onclick=()=>{const L=look(),c=chosen(L),t=new Date($('nt').value).getTime();if(L.next===null)return;
+  if(!c.length)return say('Bitte mindestens einen Lauf auswählen.');if(!Number.isFinite(t))return say('Bitte Datum und Uhrzeit wählen.');if(t<=now())return say('Diese Zeit liegt in der Vergangenheit.');shift(t-S.p[c[0]])};
+const nudge=d=>{const L=look();if(L.soon&&L.next+d>now()+1000){selKeep=true;send(S.p.map((t,j)=>j===L.i?t+d:t))}};$('m1').onclick=()=>nudge(-1000);$('p1s').onclick=()=>nudge(1000);
 // Was einen Start umwirft, braucht 1 Sekunde Halten
 function holdable(b,f){let t;const hold=on=>{clearTimeout(t);b.classList.toggle('on',on&&!b.disabled);if(on&&!b.disabled)t=setTimeout(()=>{hold(false);f()},1000)};
   b.onpointerdown=e=>{if(e.button===0)hold(true)};for(const n of['pointerup','pointerleave','pointercancel'])b.addEventListener(n,()=>hold(false));
@@ -1385,21 +1631,32 @@ const base=()=>location.origin+location.pathname,link=()=>base()+'#'+code;
 const copy=async(s,ok)=>{try{await navigator.clipboard.writeText(s);say(ok)}catch{say('Kopieren ging nicht. Link bitte lange antippen und kopieren.')}};
 $('copy').onclick=()=>copy(link(),'Link für die Boote kopiert.');$('copyl').onclick=()=>copy(location.href,'Leitungs-Link kopiert.');
 $('share').onclick=async()=>{if(!navigator.share)return copy(link(),'Link für die Boote kopiert.');try{await navigator.share({title:'Regatta-Start',text:'Countdown zum Regattastart',url:link()})}catch{}};
-$('new').onclick=async()=>{const k=await crypto.subtle.generateKey(ALG,true,['sign']),j=await crypto.subtle.exportKey('jwk',k.privateKey);fresh=$('nm0').value.trim();navigator.storage?.persist?.().catch(()=>{});location.hash='L.'+[j.d,j.x,j.y].join('.')};
+// Ein neuer Leitungs-Link übernimmt die Bootsliste der letzten Regatta auf diesem Gerät
+const codeOf=async h=>{const[,,x,y]=h.split('.');return b64(await crypto.subtle.digest('SHA-256',new Uint8Array([4,...un64(x),...un64(y)]))).slice(0,16)};
+$('new').onclick=async()=>{const k=await crypto.subtle.generateKey(ALG,true,['sign']),j=await crypto.subtle.exportKey('jwk',k.privateKey);fresh=$('nm0').value.trim();navigator.storage?.persist?.().catch(()=>{});const h='L.'+[j.d,j.x,j.y].join('.');
+  if(leads()[0])try{const a=await codeOf(leads()[0].h),b=await codeOf(h);store.set(b+':boote',(store.get(a+':boote')||[]).filter(b=>b.y||b.m||b.c||b.f).map(b=>({...b,f:1})));store.set(b+':klassen',store.get(a+':klassen')||[])}catch{}
+  location.hash=h};
+
+/* ---------- Bereiche der Regattaleitung ---------- */
+let tab='start';
+function go(t){tab=t;const l=view==='lead',n=$('tabs').querySelectorAll('button');$('tabs').hidden=!l;document.body.className=l?'tabs'+(t==='start'?'':' side'):'';
+  for(const e of document.querySelectorAll('[data-t]'))e.classList.toggle('off',l&&e.dataset.t!==t);
+  n.forEach((b,i)=>{const on=b.dataset.tab===t;if(on){b.setAttribute('aria-current','page');$('tabs').querySelector('i').style.transform=`translateX(${i*100}%)`}else b.removeAttribute('aria-current')})}
+for(const b of $('tabs').querySelectorAll('button'))b.onclick=()=>{go(b.dataset.tab);scrollTo({top:0})};
 
 /* ---------- Start ---------- */
 let fresh='';
 async function boot(){
-  const h=location.hash.slice(1);disconnect();S={n:0,r:'',p:[],h:0};raw='';cur=null;dirty=false;listKey='';queue=null;prep=false;runs=[];view='home';name();
+  const h=location.hash.slice(1);disconnect();S={n:0,r:'',p:[],h:0,e:[],l:[]};raw='';noUndo();selKey='';cur=null;dirty=false;listKey='';queue=null;prep=false;runs=[];view='home';name();
   if(h.startsWith('L.'))try{const[,d,x,y]=h.split('.'),jwk={kty:'EC',crv:'P-256',d,x,y,ext:true};
     key=await crypto.subtle.importKey('jwk',jwk,ALG,false,['sign']);const raw=new Uint8Array([4,...un64(x),...un64(y)]);
     pub=b64(raw);code=b64(await crypto.subtle.digest('SHA-256',raw)).slice(0,16);view='lead'}catch{say('Dieser Leitungs-Link ist unvollständig.',0)}
   else if(/^[\w-]{16}$/.test(h)){code=h;view='boat'}
   else if(h)say('Dieser Link ist unvollständig. Bitte noch einmal vollständig kopieren.',0);
   for(const e of document.querySelectorAll('[data-v]'))e.hidden=!e.dataset.v.split(' ').includes(view);
-  $('snd').hidden=view==='home';$('son').hidden=view!=='boat'||snd;for(const i of['run','fin','old','plist','undo','score'])$(i).hidden=true;
+  $('snd').hidden=view==='home';$('son').hidden=view!=='boat'||snd;for(const i of['run','fin','plist','score','log','kl'])$(i).hidden=true;go('start');
   if(view==='home'){resume();news();return}
-  topic='regatta-start/'+code;raw=store.get(code+':post')||'';S=clean({...S,...store.get(code)});runs=store.get(code+':laeufe')||[];boats=store.get(code+':boote')||[];$('dis').value=store.get(code+':streicher')||'0';$('ysl').dataset.k='';name();finishes();plan();if(view==='lead'){remember();safety()}news();
+  topic='regatta-start/'+code;raw=store.get(code+':post')||'';S=clean({...S,...store.get(code)});runs=store.get(code+':laeufe')||[];boats=store.get(code+':boote')||[];klassen=store.get(code+':klassen')||[];$('find').value='';$('dis').value=store.get(code+':streicher')||'0';$('ysl').dataset.k='';name();finishes();plan();if(view==='lead'){remember();safety()}news();
   if(view==='lead'){$('url').textContent=link();try{const q=new QRCode(-1,1);q.addData(link());q.make();const n=q.getModuleCount();let p='';for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.isDark(y,x))p+=`M${x+2} ${y+2}h1v1h-1z`;
     $('qr').innerHTML=`<svg viewBox="0 0 ${n+4} ${n+4}" shape-rendering="crispEdges"><path d="${p}" fill="#000"/></svg>`}catch{$('qr').hidden=true}}
   draw();connect();awake();syncClock();status();if(view==='lead'&&fresh){send([],0,fresh);fresh=''}}

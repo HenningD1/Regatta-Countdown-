@@ -1,5 +1,16 @@
 # Änderungen
 
+## V06 (17.12.2026)
+
+- Leiste unten für die Regattaleitung: Start, Laufplan, Läufe, Boote, Regatta
+- Verschieben: Du wählst per Häkchen aus, welche Läufe verschoben werden. Vorausgewählt sind der nächste Lauf und die weiteren am selben Tag, andere Tage bleiben stehen
+- „Lauf beenden“: Alle Zeiten liegen danach unter „Läufe“. Mit „Lauf fortsetzen“ geht es weiter, die Zeit zählt seit dem Start
+- Protokoll „Änderungen der Startzeiten“, für alle Boote sichtbar
+- Vorschau der Ergebnisse, Export als PDF, CSV oder Text
+- Neuer Bereich „Boote“ mit Segelnummer, Name, Bootsklasse und Yardstickzahl. Listen lassen sich aus Excel, CSV, PDF, Foto oder eingefügtem Text einlesen
+- Beim Zieleinlauf reichen die Ziffern der Segelnummer oder der Name, wenn das Boot in der Liste steht
+- Eine neue Regatta übernimmt die Bootsliste der letzten
+
 ## V05 (17.12.2026)
 - Start frei neu ansetzen: Datum und Uhrzeit direkt wählen, folgende Läufe rutschen bei Verspätung mit
 - Verschieben jetzt auch um 45, 60, 90 und 120 Minuten

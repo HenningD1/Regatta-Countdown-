@@ -9,3 +9,9 @@ Web-App auf GitHub Pages: https://henningd1.github.io/Regatta-Countdown-/
 4. Commit-Text beginnt mit der Nummer, z. B. „V06: …“. Darüber findet man jede alte Version wieder (Git-Tags sind optional, aus Claude heraus lassen sie sich nicht hochladen)
 
 Gespeicherte Daten (localStorage, Schlüssel `regatta:…`) und alte Sicherungen müssen mit neuen Versionen lesbar bleiben.
+
+## Dateien
+- `index.html`: die ganze App
+- `einlesen.js`: liest Bootslisten (Excel, CSV, PDF, Foto), wird erst bei Bedarf geladen
+- `lib/`: pdf.js von Mozilla (Apache 2.0). Die Texterkennung für Fotos (Tesseract.js 5.1.1) kommt bei Bedarf von cdn.jsdelivr.net
+- `sw.js`: hält die Seite für den Start ohne Netz bereit
