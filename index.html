@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#071a2c" media="(prefers-color-scheme:dark)">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-phb1rF7hsV480u0xi0HAp81mWHudUAR4pxt+sNgHpag=' 'sha256-5FwmKjc1AWKF8PtnwO8HAiGfUI/VCYDO8nJ3fAFmgVQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/; worker-src 'self' blob:; style-src 'unsafe-inline'; img-src 'self' blob: data:; media-src blob:; font-src data:; manifest-src 'self'; connect-src 'self' blob: data: wss://public.cloud.shiftr.io wss://broker.hivemq.com:8884 wss://broker.emqx.io:8084 https://www.cloudflare.com https://ntfy.sh https://cdn.jsdelivr.net/npm/; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-phb1rF7hsV480u0xi0HAp81mWHudUAR4pxt+sNgHpag=' 'sha256-2ecMEdApi4TUVWV0CUGp+vqZxeex9e6+ThfELrSWD8c=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/; worker-src 'self' blob:; style-src 'unsafe-inline'; img-src 'self' blob: data:; media-src blob:; font-src data:; manifest-src 'self'; connect-src 'self' blob: data: wss://public.cloud.shiftr.io wss://broker.hivemq.com:8884 wss://broker.emqx.io:8084 https://www.cloudflare.com https://ntfy.sh https://cdn.jsdelivr.net/npm/; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Regatta">
 <link rel="apple-touch-icon" href="icon.png"><link rel="icon" type="image/png" href="icon.png">
@@ -140,7 +140,7 @@ dialog>header button{background:none;width:48px;padding:0;flex:none}dialog>heade
 <p id="ph" data-v="lead boat" hidden><b id="p1" aria-live="polite"></b><span id="p2"></span><span id="p3"></span></p>
 <svg id="scene" viewBox="0 0 360 120" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
 <g fill="var(--wood)"><path d="M296 78h70v9h-70z"/><path d="M304 84h7v40h-7zM340 84h7v40h-7z"/></g>
-<path d="M318 78V60" stroke="var(--hull)" stroke-width="4"/><path d="m330 48-24 8v4l24 8z" fill="#d23c1f"/><path d="M302 52q-6 6 0 12M295 48q-10 10 0 20" fill="none" stroke="var(--ink)" stroke-width="2.500" stroke-linecap="round"/>
+<path d="M318 78V60" stroke="var(--hull)" stroke-width="4"/><path d="m306 46 25 9v6l-25 9z" fill="#d23c1f"/><path d="M300 52q-6 6 0 12M293 48q-10 10 0 20" fill="none" stroke="var(--ink)" stroke-width="2.500" stroke-linecap="round"/>
 <g transform="rotate(-5 32 112)"><path d="M12 66v48h40V66z" fill="var(--pink)"/><path d="M42 66v48h10V66z" fill="var(--pinkd)"/><path d="M12 80q20 9 40 0v15q-20 9-40 0z" fill="#fff"/><path d="M42 83.600q5-1.200 10-3.600v15q-5 2.400-10 3.600z" fill="#e3d3dc"/><ellipse cx="32" cy="66" rx="20" ry="6.500" fill="var(--pinkl)"/><ellipse cx="32" cy="66" rx="5" ry="1.800" fill="var(--pinkd)"/></g>
 <g id="sail" style="transform:translate(161px,0)"><path d="M40 12v78" stroke="var(--hull)" stroke-width="3"/><path d="M44 14q28 34 30 68H44z" fill="var(--sail)" stroke="var(--hull)" stroke-width="2"/><path d="M36 26Q14 54 10 82h26z" fill="#d23c1f"/><path d="M2 90h84q-8 20-22 24H18Q8 106 2 90z" fill="var(--hull)"/></g>
 <path d="M-400 112h1160v12H-400z" fill="var(--sea)"/>
@@ -1167,7 +1167,7 @@ module.exports = QRCode;
 M["index"]=module.exports})({});
 return M.index})();</script>
 <script>{
-const VERSION='V11',STAND='17.12.2026';   // bei jeder Änderung erhöhen, ebenso version.json und CHANGELOG.md
+const VERSION='V12',STAND='17.12.2026';   // bei jeder Änderung erhöhen, ebenso version.json und CHANGELOG.md
 const $=i=>document.getElementById(i),MIN=6e4,RACE=6*36e5;
 const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=/g,'');
 const un64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));

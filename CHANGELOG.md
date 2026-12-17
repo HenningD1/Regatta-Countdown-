@@ -1,5 +1,9 @@
 # Änderungen
 
+## V12 (17.12.2026)
+
+- Die Tute zeigt jetzt in die richtige Richtung, in der App und im Symbol der Regattaleitung
+
 ## V11 (17.12.2026)
 
 - Ränder auf dem iPhone: oben ein fester Balken hinter Uhrzeit und Akku, unten Abstand zum Home-Balken. Auch quer und in allen Fenstern
