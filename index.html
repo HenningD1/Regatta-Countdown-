@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#071a2c" media="(prefers-color-scheme:dark)">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-phb1rF7hsV480u0xi0HAp81mWHudUAR4pxt+sNgHpag=' 'sha256-qT+5LjNBuHUocRVRKEVmQz1coyAGWVfmwmMB3RoZXOI=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/; worker-src 'self' blob:; style-src 'unsafe-inline'; img-src 'self' blob: data:; media-src blob:; font-src data:; manifest-src 'self'; connect-src 'self' blob: data: wss://public.cloud.shiftr.io wss://broker.hivemq.com:8884 wss://broker.emqx.io:8084 https://www.cloudflare.com https://ntfy.sh https://cdn.jsdelivr.net/npm/; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-phb1rF7hsV480u0xi0HAp81mWHudUAR4pxt+sNgHpag=' 'sha256-4hMtRozrkbwhMQU5AhPZO22UrfpHT5wtGI7FdKHO6w4=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/; worker-src 'self' blob:; style-src 'unsafe-inline'; img-src 'self' blob: data:; media-src blob:; font-src data:; manifest-src 'self'; connect-src 'self' blob: data: wss://public.cloud.shiftr.io wss://broker.hivemq.com:8884 wss://broker.emqx.io:8084 https://www.cloudflare.com https://ntfy.sh https://cdn.jsdelivr.net/npm/; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Regatta">
 <link rel="apple-touch-icon" href="icon.png"><link rel="icon" type="image/png" href="icon.png">
@@ -88,18 +88,22 @@ input[type=number],select{background:var(--key);color:var(--keyink);border:0;bor
 /* Ränder des Geräts: Uhrzeit-Leiste oben, Home-Balken unten, Kamera quer. Nur diese Variablen benutzen. */
 :root{--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:max(16px,env(safe-area-inset-left,0px));--sr:max(16px,env(safe-area-inset-right,0px));--bar:var(--sb)}
 :root.rund{--sb:max(20px,env(safe-area-inset-bottom,0px))}
+/* App vom Home-Bildschirm: Ist die Seite kürzer als der Bildschirm, misst iOS die Anzeige um die Uhrzeit-Leiste zu niedrig und rückt
+   alles Feststehende nach oben. Darum ist die Seite dort immer einen Hauch höher als der Bildschirm (--full setzt das Skript). */
+:root.app #app{min-height:calc(var(--full,100vh) + 1px)}
+.two:has(>#bcsv[hidden]){grid-template-columns:1fr}#old>div:empty,#plan ol:empty,#ysl:empty{display:none}
 #cap{position:fixed;z-index:2;top:0;left:0;right:0;height:var(--st);background:var(--deep)}
 .tabs{--low:max(8px,calc(var(--sb) - 20px));--bar:calc(52px + var(--low))}.tabs .sea{padding-bottom:calc(var(--bar) + 24px)}
 /* Schwebende Kapsel aus Milchglas, dicht über dem Home-Balken. Innenradius = Außenradius minus 4 px Rand */
 #tabs{position:fixed;z-index:2;left:var(--sl);right:var(--sr);bottom:var(--low);height:52px;max-width:420px;margin:auto;border-radius:26px;color:var(--glassink);background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);box-shadow:inset 0 0 0 1px var(--glassrim),0 8px 24px -6px #0008}
 #tabs div{height:100%;display:grid;grid-template-columns:repeat(5,1fr);position:relative;padding:0 4px}
-#tabs button{background:none;position:relative;display:grid;place-content:center;justify-items:center;gap:3px;font-size:11px;line-height:1;padding:0;min-height:0;height:52px;border-radius:22px}
+#tabs button{background:none;position:relative;display:grid;place-content:center;justify-items:center;gap:4px;font-size:11px;line-height:1;padding:0;min-height:0;height:52px;border-radius:22px}
 #tabs svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #tabs i{position:absolute;left:4px;top:4px;bottom:4px;width:calc((100% - 8px)/5);border-radius:22px;background:var(--glasson);transition:transform 220ms var(--ease)}
-:root{--glass:#f4f8fbd1;--glassink:#0a1e33;--glassrim:#ffffffb3;--glasson:#0a1e3324}
-@media (prefers-color-scheme:dark){:root{--glass:#0b2a42d9;--glassink:#fff;--glassrim:#ffffff33;--glasson:#ffffff2e}}
-@media (prefers-reduced-transparency:reduce),(prefers-contrast:more){:root{--glass:#fff}}
-@media (prefers-color-scheme:dark) and (prefers-reduced-transparency:reduce),(prefers-color-scheme:dark) and (prefers-contrast:more){:root{--glass:#0b2a42}}
+:root{--glass:#f4f8fbd1;--glassink:#0a1e33;--glassrim:#ffffffb3;--glasson:#fff}
+@media (prefers-color-scheme:dark){:root{--glass:#174a6ee6;--glassink:#fff;--glassrim:#ffffff33;--glasson:#ffffff2e}}
+@media (prefers-reduced-transparency:reduce),(prefers-contrast:more){:root{--glass:#dce8f2}}
+@media (prefers-color-scheme:dark) and (prefers-reduced-transparency:reduce),(prefers-color-scheme:dark) and (prefers-contrast:more){:root{--glass:#174a6e}}
 #tabs [aria-current]{font-weight:700}#tabs :focus-visible{outline:3px solid currentColor;outline-offset:-5px}
 #fs{background:#ffd21f;color:#0a1e33;border-radius:14px;padding:8px 16px;margin:8px 0;text-align:center;box-shadow:inset 0 0 0 3px #0a1e33}#fs b{display:block;font-size:26px;line-height:1.2;font-weight:700;overflow-wrap:anywhere}#fs span{display:block;font-size:17px}
 #chips{display:flex;flex-wrap:wrap;gap:8px}#chips button{background:none;box-shadow:inset 0 0 0 1.500px var(--line);padding:8px 16px}#chips [aria-pressed=true]{background:#ffd21f;color:#0a1e33;box-shadow:none;font-weight:700}#chips [aria-pressed=true]::before{content:"✓ "}#chips:empty{display:none}
@@ -1172,7 +1176,7 @@ module.exports = QRCode;
 M["index"]=module.exports})({});
 return M.index})();</script>
 <script>{
-const VERSION='V13',STAND='17.12.2026';   // bei jeder Änderung erhöhen, ebenso version.json und CHANGELOG.md
+const VERSION='V14',STAND='17.12.2026';   // bei jeder Änderung erhöhen, ebenso version.json und CHANGELOG.md
 const $=i=>document.getElementById(i),MIN=6e4,RACE=6*36e5;
 const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=/g,'');
 const un64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
@@ -1836,7 +1840,8 @@ let fresh='',first=true;
 function badge(h){const lead=h.startsWith('L.'),f=lead?'icon-leitung.png':'icon.png';
   document.querySelector('meta[name=apple-mobile-web-app-title]').content=lead?'Regattaleitung':h?'Regatta-Segler':'Regatta';
   for(const l of document.querySelectorAll('link[rel~=icon],link[rel=apple-touch-icon]')){const n=l.cloneNode();n.href=f;l.replaceWith(n)}}   // neu einsetzen, damit Safari es sicher übernimmt
-if(app()&&IOS&&Math.max(screen.width,screen.height)>=812)document.documentElement.classList.add('rund');   // Display mit runden Ecken: unten immer Abstand lassen
+if(app()&&IOS){const e=document.documentElement,full=()=>{const a=Math.max(screen.width,screen.height),b=Math.min(screen.width,screen.height);e.style.setProperty('--full',(matchMedia('(orientation:landscape)').matches?b:a)+'px')};
+  e.classList.add('app');full();matchMedia('(orientation:landscape)').addEventListener('change',full);if(Math.max(screen.width,screen.height)>=812)e.classList.add('rund')}   // Display mit runden Ecken: unten immer Abstand lassen
 async function boot(){
   badge(location.hash.slice(1));
   const h=location.hash.slice(1),top=leads()[0]?.h;if(first){first=false;if(app()&&top&&top!==h&&leads().some(x=>x.h===h))return location.replace('#'+top)}

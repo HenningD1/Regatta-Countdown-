@@ -1,5 +1,11 @@
 # Änderungen
 
+## V14 (17.12.2026)
+
+- Das Menü unten sitzt jetzt in allen Bereichen an derselben Stelle. In der App auf dem Home-Bildschirm stand es bei kurzen Seiten (Laufplan, Läufe, Boote) zu hoch
+- Der gewählte Bereich ist im Menü als helle Fläche zu sehen, und im Dunkelmodus hebt sich das Menü besser vom Hintergrund ab
+- Keine doppelten Lücken mehr, wenn noch keine Läufe oder Boote eingetragen sind
+
 ## V13 (17.12.2026)
 
 - Das Menü unten ist jetzt eine schmale, schwebende Leiste aus Milchglas. Sie sitzt weiter unten, der leere Streifen darunter ist weg
