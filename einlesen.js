@@ -110,12 +110,12 @@ async function words(c,tell){
 
 /* ---------- Welche Spalte ist was? ---------- */
 const NUM=/^(?:[A-Z]{1,3}[ -]?)?\d{1,6}$/i,ys=v=>{const n=/^\d{2,3}(?:[.,]\d+)?$/.test(v)?+v.replace(',','.'):0;return n>=50&&n<=180?n:0};
-const HEAD=[['x',/^(lfd|pos|platz|rang|nr\.?$|#$|start\s?nr|verein|club|jahr|datum|tel|mail)/i],['y',/yard|^y\.?\s?s\.?$|^yst|^ys\b|^ysz|handicap/i],['n',/segel|sail|bug|nummer/i],['c',/klasse|bootstyp|typ|class/i],['m',/name|steuer|skipper|eigner|segler|crew|mannschaft|vorschoter|boot/i]];
+const HEAD=[['x',/^(lfd|pos|platz|rang|nr\.?$|#$|start\s?nr|verein|club|jahr|datum|tel|mail)/i],['y',/yard|^y\.?\s?s\.?$|^yst|^ys\b|^ysz|handicap/i],['n',/segel|sail|bug|nummer/i],['c',/klasse|bootstyp|typ|class/i],['w',/^(?!.*(steuer|skipper|name)).*(crew|mannschaft|vorschot)/i],['m',/name|steuer|skipper|eigner|segler|crew|mannschaft|vorschoter|boot/i]];
 export function guess(rows){
   const w=Math.max(...rows.map(r=>r.length)),roles=Array(w).fill('x');
   const head=rows.slice(0,8).findIndex(r=>r.filter(c=>c&&!/\d{2}/.test(c)&&HEAD.some(([,re])=>re.test(c))).length>=Math.min(2,r.filter(Boolean).length));
-  const body=rows.slice(head+1),free=new Set(['n','m','c','y']);
-  if(head>=0)for(const[k,re]of HEAD)for(let i=0;i<w;i++)if(roles[i]==='x'&&re.test(rows[head][i]||'')){if(k==='x')roles[i]='-';else if(free.has(k)||k==='m'){roles[i]=k;free.delete(k)}}
+  const body=rows.slice(head+1),free=new Set(['n','m','w','c','y']);
+  if(head>=0)for(const[k,re]of HEAD)for(let i=0;i<w;i++)if(roles[i]==='x'&&re.test(rows[head][i]||'')){if(k==='x')roles[i]='-';else if(free.has(k)||k==='m'||k==='w'){roles[i]=k;free.delete(k)}}
   if(free.has('c')){const i=roles.findLastIndex((r,i)=>r==='m'&&/^boot$/i.test(rows[head][i]));if(i>=0&&roles.indexOf('m')!==i){roles[i]='c';free.delete('c')}}
   const col=i=>body.map(r=>r[i]||'').filter(Boolean),share=(v,f)=>v.length?v.filter(f).length/v.length:0;
   const open=()=>roles.map((r,i)=>i).filter(i=>roles[i]==='x'&&col(i).length>=Math.max(1,body.length*.3));
@@ -130,9 +130,9 @@ export function guess(rows){
 const score=rows=>{const g=guess(rows).roles;return(g.includes('y')?4:0)+(g.includes('n')?3:0)+(g.includes('m')?1:0)+(g.includes('c')?1:0)+Math.min(rows.length,99)/100};
 export function boatsFrom(rows,roles,head){
   const get=(r,k)=>roles.map((x,i)=>x===k?r[i]||'':'').filter(Boolean).join(', ');
-  return rows.slice(head+1).map(r=>{let n=get(r,'n'),m=get(r,'m');const c=get(r,'c'),y=ys(get(r,'y'));
+  return rows.slice(head+1).map(r=>{let n=get(r,'n'),m=get(r,'m'),w=get(r,'w');if(!m){m=w;w=''}const c=get(r,'c'),y=ys(get(r,'y'));
     if(/\d/.test(n)&&/^[\dA-Z OIl-]+$/.test(n))n=n.replace(/(?<=\d)[Oo]|[Oo](?=\d)/g,'0').replace(/(?<=\d)[Il]|[Il](?=\d)/g,'1');   // häufige Lesefehler bei Bildern
-    if(!n&&m){n=m;m=''}return{n:n.slice(0,60),m:m.slice(0,60),c:c.slice(0,40),y}}).filter(b=>b.n||b.c&&b.y)}
+    if(!n&&m){n=m;m=''}return{n:n.slice(0,60),m:m.slice(0,60),w:w.slice(0,120),c:c.slice(0,40),y}}).filter(b=>b.n||b.c&&b.y)}
 
 export async function readFile(file,tell=()=>{}){
   if(file.size>25e6)throw Error('Diese Datei ist zu groß. Bitte höchstens 25 MB.');

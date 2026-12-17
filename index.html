@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#071a2c" media="(prefers-color-scheme:dark)">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-phb1rF7hsV480u0xi0HAp81mWHudUAR4pxt+sNgHpag=' 'sha256-uY6xTwkNpUUCzXmRslJ0bIrsMN70Nig3G3PYsTc7dP8=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/; worker-src 'self' blob:; style-src 'unsafe-inline'; img-src 'self' blob: data:; media-src blob:; font-src data:; manifest-src 'self'; connect-src 'self' blob: data: wss://public.cloud.shiftr.io wss://broker.hivemq.com:8884 wss://broker.emqx.io:8084 https://www.cloudflare.com https://ntfy.sh https://cdn.jsdelivr.net/npm/; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-phb1rF7hsV480u0xi0HAp81mWHudUAR4pxt+sNgHpag=' 'sha256-jBQR6eNxzoHq4E8vOxc9XpI43uPgVf0/Fmo66yXOTSo=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/; worker-src 'self' blob:; style-src 'unsafe-inline'; img-src 'self' blob: data:; media-src blob:; font-src data:; manifest-src 'self'; connect-src 'self' blob: data: wss://public.cloud.shiftr.io wss://broker.hivemq.com:8884 wss://broker.emqx.io:8084 https://www.cloudflare.com https://ntfy.sh https://cdn.jsdelivr.net/npm/; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Regatta">
 <link rel="apple-touch-icon" href="icon.png"><link rel="icon" type="image/png" href="icon.png">
@@ -104,16 +104,18 @@ input[type=checkbox]{width:24px;height:24px;margin:0;accent-color:var(--go1);cur
 #pk2 summary{font-weight:500}.run{border-top:1px solid #ffffff3d}.run summary{gap:16px}.run summary span{display:block}.run>div{padding-bottom:16px}
 #log li b{font-weight:600}#log li span{display:block}
 .big{min-height:48px;font-size:17px;border-radius:12px}
-dialog{border:0;padding:0;color:var(--on);background:var(--deep);width:100%;max-width:640px;max-height:100dvh;margin:auto;border-radius:16px;overscroll-behavior:contain}
+dialog{border:0;padding:0;color:var(--on);background:var(--deep);width:100%;max-width:640px;max-height:calc(100dvh - 32px);margin:auto;border-radius:16px;overscroll-behavior:contain}
 dialog[open]{display:flex;flex-direction:column;animation:up 240ms var(--ease)}@keyframes up{from{transform:translateY(24px);opacity:0}}
 dialog::backdrop{background:#02101dcc}
-dialog.full{height:100dvh;max-width:900px;border-radius:0}dialog>header{padding:8px 8px 8px 16px;flex:none}dialog h2{font-size:17px;font-weight:600;margin:0;overflow-wrap:anywhere}
+dialog.full{height:100dvh;max-height:100dvh;max-width:900px;border-radius:0}dialog>header{padding:8px 8px 8px 16px;flex:none}dialog h2{font-size:17px;font-weight:600;margin:0;overflow-wrap:anywhere}
 dialog>header button{background:none;width:48px;padding:0;flex:none}dialog>header svg{width:18px;height:18px;display:block;margin:auto;stroke:currentColor;stroke-width:2;stroke-linecap:round}
-.body{overflow:auto;padding:8px 16px 16px;display:grid;gap:16px;align-content:start;flex:1}.foot{flex:none;display:grid;gap:8px;padding:8px 16px max(16px,env(safe-area-inset-bottom,0px))}
+.body{overflow:auto;-webkit-overflow-scrolling:touch;padding:8px 16px 16px;display:grid;gap:16px;align-content:start;flex:0 1 auto;min-height:0}dialog.full .body{flex:1 1 auto}dialog h2:focus{outline:none}.foot{flex:none;display:grid;gap:8px;padding:8px 16px max(16px,env(safe-area-inset-bottom,0px))}
 #pages{display:block;background:#5b6b7a;padding:8px}#pages svg+svg{margin-top:8px}#pages svg{display:block;width:100%;height:auto;background:#fff;border-radius:2px;cursor:zoom-in}#pages.zoom svg{width:220%;cursor:zoom-out}
 .three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
 .fld{display:grid;gap:4px}textarea{font:inherit;font-size:16px;background:var(--key);color:var(--keyink);border:0;border-radius:12px;padding:12px;width:100%;min-height:180px;resize:vertical}
 #imcol{display:grid;gap:8px}#imcol label{display:grid;grid-template-columns:minmax(0,1fr) 148px;gap:8px;align-items:center;overflow-wrap:anywhere}
+#nrl{list-style:none;margin:0;padding:0;display:grid}#nrl li{border-top:1px solid #ffffff2e;padding:8px 0;display:grid;gap:8px}#nrl .ck+.ck{border:0}#nrl .ck b{font-weight:600}#nrl .ck small{display:block;font-size:15px;opacity:.85}#nrl .two{padding-left:36px}
+#others{display:grid;gap:8px}#others:empty{display:none}#others button{text-align:left;display:flex;justify-content:space-between;gap:16px;align-items:center}#others small{font-size:15px;font-weight:400;opacity:.85;flex:none}
 #imlist{list-style:none;margin:0;padding:0;display:grid}#imlist li{display:grid;grid-template-columns:28px minmax(0,1fr) 80px;gap:8px;align-items:center;padding:8px 0;border-top:1px solid #ffffff2e}#imlist .sub{grid-column:2/4}
 @media (prefers-reduced-motion:reduce){dialog[open]{animation:none}}
 @media (orientation:landscape) and (max-height:560px){#app{grid-template:auto/1.200fr 1fr;align-items:stretch}.sky{position:sticky;top:0;height:calc(100vh - var(--bar))}#t{font-size:min(22vw,44vh)}#t.mid{font-size:min(17vw,40vh)}#t.long{font-size:min(12.500vw,36vh)}.sea{overflow:auto}}
@@ -199,6 +201,7 @@ dialog>header button{background:none;width:48px;padding:0;flex:none}dialog>heade
 <input id="find" type="text" autocomplete="off" placeholder="Boot suchen" aria-label="Boot suchen" hidden>
 <div class="lab sub" id="yslh" hidden><span>Segelnummer</span><span>Yardstick</span></div>
 <ul id="ysl"></ul>
+<button class="q" id="badds" type="button" hidden>Boote aus früheren Regatten</button>
 <div class="two"><button class="lnk" id="impaste" type="button">Text einfügen</button><button class="lnk" id="bcsv" type="button">Liste als CSV sichern</button></div></section>
 <details class="card" id="kl" data-t="boats" hidden><summary>Yardstickzahlen nach Bootsklasse</summary><div><p>Neue Boote dieser Klassen bekommen die Zahl automatisch.</p><ul id="kll"></ul></div></details>
 <input id="ifile" type="file" accept=".csv,.txt,.tsv,.xlsx,.pdf,image/*,text/csv,application/pdf,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden>
@@ -208,6 +211,8 @@ dialog>header button{background:none;width:48px;padding:0;flex:none}dialog>heade
 <section class="card" data-v="lead" data-t="club" hidden><h2>Link für die Boote</h2><div id="qr" role="img" aria-label="QR-Code mit dem Link für die Boote"></div>
 <div class="two"><button class="q" id="share" type="button">Link teilen</button><button class="q" id="copy" type="button">Link kopieren</button></div>
 <p id="url"></p><p>Der Link bleibt gleich und gilt auch für die nächsten Starts.</p></section>
+
+<section class="card" data-v="lead" data-t="club" hidden><h2>Regatten</h2><button class="go big" id="nrb" type="button">Neue Regatta anlegen</button><div id="others"></div></section>
 
 <details class="card" id="safe" data-v="lead" data-t="club" hidden><summary>Daten sichern</summary><div>
 <p id="how"></p>
@@ -230,24 +235,32 @@ dialog>header button{background:none;width:48px;padding:0;flex:none}dialog>heade
 <button type="button" data-tab="boats"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3v12M11 4q7 5 8 11h-8M8 7q-3 4-4 8h4M3 18h18l-2.500 3h-13z"/></svg>Boote</button>
 <button type="button" data-tab="club"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M18 7h2M4 17h2M11 17h9"/><circle cx="15.500" cy="7" r="2.500"/><circle cx="8.500" cy="17" r="2.500"/></svg>Regatta</button></div></nav>
 
-<dialog id="pv" class="full" aria-labelledby="pvh"><header><div><h2 id="pvh"></h2><span class="sub">Antippen zum Vergrößern</span></div><button type="button" data-close aria-label="Schließen"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="m3 3 12 12M15 3 3 15"/></svg></button></header>
+<dialog id="pv" class="full" aria-labelledby="pvh"><header><div><h2 id="pvh" tabindex="-1" autofocus></h2><span class="sub">Antippen zum Vergrößern</span></div><button type="button" data-close aria-label="Schließen"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="m3 3 12 12M15 3 3 15"/></svg></button></header>
 <div class="body" id="pages" tabindex="0" aria-label="Vorschau, antippen zum Vergrößern"></div>
 <div class="foot"><button class="go big" id="pvpdf" type="button">Als PDF sichern oder teilen</button><div class="two"><button class="q" id="pvcsv" type="button">Als CSV (Excel)</button><button class="q" id="pvtxt" type="button">Als Text teilen</button></div></div></dialog>
 
-<dialog id="fd" aria-labelledby="fdh"><header><h2 id="fdh">Fehlstart</h2><button type="button" data-close aria-label="Schließen"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="m3 3 12 12M15 3 3 15"/></svg></button></header>
+<dialog id="fd" aria-labelledby="fdh"><header><h2 id="fdh" tabindex="-1" autofocus>Fehlstart</h2><button type="button" data-close aria-label="Schließen"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="m3 3 12 12M15 3 3 15"/></svg></button></header>
 <div class="body"><div class="grp"><button class="go" id="fdall" type="button">Alle Boote zurück</button><p class="sub">Der Lauf gilt als nicht gestartet. Danach legst du die neue Startzeit fest.</p></div>
 <div class="grp"><h2>Nur einzelne Boote</h2><div id="chips" role="group" aria-label="Boote mit Fehlstart"></div>
 <label for="fdn">Weitere Segelnummer</label><div id="fdadd" style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px"><input id="fdn" type="text" maxlength="24" autocomplete="off" autocapitalize="characters" enterkeyhint="done" placeholder="z. B. GER 1234"><button class="q" id="fdplus" type="button">Hinzufügen</button></div>
 <button class="go big" id="fdgo" type="button" disabled>Boote melden</button><p class="sub">Alle Boote sehen genau das, was hier auf den Tasten steht. Für die übrigen läuft das Rennen weiter.</p></div></div></dialog>
 
-<dialog id="bd" aria-labelledby="bdh"><header><h2 id="bdh"></h2><button type="button" data-close aria-label="Schließen"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="m3 3 12 12M15 3 3 15"/></svg></button></header>
+<dialog id="bd" aria-labelledby="bdh"><header><h2 id="bdh" tabindex="-1" autofocus></h2><button type="button" data-close aria-label="Schließen"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="m3 3 12 12M15 3 3 15"/></svg></button></header>
 <form class="body" id="bdf" method="dialog"><label class="fld">Segelnummer<input id="bn" type="text" maxlength="60" autocomplete="off" autocapitalize="characters"></label>
-<label class="fld">Name (Steuermann, Crew oder Boot)<input id="bm" type="text" maxlength="60" autocomplete="off"></label>
+<label class="fld">Steuermann oder Name<input id="bm" type="text" maxlength="60" autocomplete="off"></label>
+<label class="fld">Crew<input id="bw" type="text" maxlength="120" autocomplete="off" placeholder="z. B. Anna Klein, Ben Groß"></label>
 <label class="fld">Bootsklasse<input id="bc" type="text" maxlength="40" autocomplete="off" list="klassen"></label><datalist id="klassen"></datalist>
 <label class="fld">Yardstickzahl<input id="by" type="number" inputmode="decimal" step="any" min="40" max="250"></label><p id="bde" role="alert" hidden></p>
 <button class="go big" type="submit">Speichern</button><button class="q h" id="bdel" type="button"><i></i><span>Boot löschen (gedrückt halten)</span></button></form></dialog>
 
-<dialog id="im" class="full" aria-labelledby="imh"><header><h2 id="imh">Liste einlesen</h2><button type="button" data-close aria-label="Schließen"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="m3 3 12 12M15 3 3 15"/></svg></button></header>
+<dialog id="nr" class="full" aria-labelledby="nrh"><header><h2 id="nrh" tabindex="-1" autofocus></h2><button type="button" data-close aria-label="Schließen"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="m3 3 12 12M15 3 3 15"/></svg></button></header>
+<div class="body"><label class="fld" id="nrnl">Name der Regatta<input id="nrn" type="text" maxlength="60" placeholder="z. B. Pfingstregatta" autocomplete="off" enterkeyhint="done"></label>
+<div class="grp" id="nrs"><label for="nrf">Boote übernehmen aus</label><select id="nrf"></select>
+<div class="lab"><span id="nrc"></span><button class="lnk" id="nrall" type="button"></button></div><ul id="nrl"></ul></div>
+<p class="sub" id="nrp"></p></div>
+<div class="foot"><button class="go big" id="nrgo" type="button"></button></div></dialog>
+
+<dialog id="im" class="full" aria-labelledby="imh"><header><h2 id="imh" tabindex="-1" autofocus>Liste einlesen</h2><button type="button" data-close aria-label="Schließen"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="m3 3 12 12M15 3 3 15"/></svg></button></header>
 <div class="body"><p id="imt" role="status"></p>
 <div class="grp" id="impst"><label class="fld">Eine Zeile pro Boot<textarea id="imx" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="GER 1234; Müller; Laser; 102"></textarea></label><p class="sub">Tipp: Aus einem Foto kannst du auf dem iPhone auch direkt Text kopieren (Finger auf den Text im Foto halten) und hier einsetzen.</p><button class="go big" id="imread" type="button">Auswerten</button></div>
 <details id="imcolb"><summary>Spalten zuordnen</summary><div id="imcol"></div></details><ul id="imlist"></ul></div>
@@ -1142,7 +1155,7 @@ module.exports = QRCode;
 M["index"]=module.exports})({});
 return M.index})();</script>
 <script>{
-const VERSION='V07',STAND='17.12.2026';   // bei jeder Änderung erhöhen, ebenso version.json und CHANGELOG.md
+const VERSION='V08',STAND='17.12.2026';   // bei jeder Änderung erhöhen, ebenso version.json und CHANGELOG.md
 const $=i=>document.getElementById(i),MIN=6e4,RACE=6*36e5;
 const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=/g,'');
 const un64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
@@ -1259,6 +1272,7 @@ let note='',sent='';
 async function send(p,h=0,r=S.r,x={}){   // x: e = beendete Läufe, l = Protokoll, pairs = Zuordnung [Lauf, alt, neu], say = Meldung
   const e=x.e??S.e,l=x.l??logged(p,h,x.pairs),f=x.f??S.f,was={p:S.p,h:S.h,e:S.e,l:S.l,f:S.f};
   if(p+'|'+h+'|'+e+JSON.stringify(f)!==S.p+'|'+S.h+'|'+S.e+JSON.stringify(S.f)){sent=x.say||'An alle Boote gesendet.';say('Wird gesendet …',0,()=>{dirty=false;send(was.p,was.h,S.r,{e:was.e,l:was.l,f:was.f,say:'Zurückgenommen und an alle Boote gesendet.'}).catch(()=>{})})}
+  if(x.say)sent=x.say;
   S=clean({n:Math.max(now(),S.n+1),r,p,h,e,l,f});store.set(code,S);name();prev=null;plan();draw();await publish()}
 // Wer hat wann welche Startzeit geändert? Kleine Korrekturen unter 30 Sekunden zählen nicht, mehrere Schritte hintereinander werden einer.
 function logged(p,h,pairs){
@@ -1392,17 +1406,17 @@ $('fsx').onclick=()=>{const f=foul();if(f)send(S.p,0,S.r,{l:S.l,f:S.f.filter(x=>
 /* ---------- Wertung ----------
    Berechnete Zeit = gesegelte Zeit x 100 / Yardstickzahl. Punkte = Platz, bei gleicher Zeit geteilt.
    Wer in einem Lauf fehlt, bekommt einen Punkt mehr, als Boote in der Wertung sind. */
-let boats=[],klassen=[];   // Boot: n Segelnummer, m Name, c Klasse, y Yardstickzahl, f von Hand oder per Liste angelegt
+let boats=[],klassen=[];   // Boot: n Segelnummer, m Steuermann oder Name, w Crew, c Klasse, y Yardstickzahl, f von Hand oder per Liste angelegt
 const norm=n=>n.trim().replace(/\s+/g,' ').toUpperCase(),lab=b=>b.m?`${b.n}, ${b.m}`:b.n,pt=x=>String(Math.round(x*100)/100).replace('.',',');
 function boat(s){   // Segelnummer, Name, oder nur die Ziffern der Segelnummer, wenn das eindeutig ist
   const k=norm(s);if(!k)return;const a=boats.find(b=>norm(b.n)===k)||boats.find(b=>b.m&&norm(b.m)===k);if(a)return a;
   const z=k.replace(/[ -]/g,''),l=boats.filter(b=>b.f||b.y).filter(b=>{const n=norm(b.n).replace(/[ -]/g,'');return n===z||/^\d+$/.test(z)&&n.replace(/^[A-Z]{1,3}(?=\d+$)/,'')===z});return l.length===1?l[0]:undefined}
 function ranked(x){
-  const used=new Set,l=x.f.map((e,i)=>{const b=boat(e.name),k=b?norm(b.n):norm(e.name),dup=k&&used.has(k);used.add(k);const y=b?.y||0,ms=e.at-x.start,n=b?.n||e.name.trim().replace(/\s+/g,' ')||'ohne Namen';return{n,m:b?.m||'',c2:b?.c||'',b:b?lab(b):n,k:k&&!dup?k:'',dup,y,ms,c:Math.round(Math.floor(ms/100)*100/(y||100)),i:i+1}}).sort((a,b)=>a.c-b.c||a.i-b.i);   // c in Zehntelsekunden
+  const used=new Set,l=x.f.map((e,i)=>{const b=boat(e.name),k=b?norm(b.n):norm(e.name),dup=k&&used.has(k);used.add(k);const y=b?.y||0,ms=e.at-x.start,n=b?.n||e.name.trim().replace(/\s+/g,' ')||'ohne Namen';return{n,m:b?.m||'',w:b?.w||'',c2:b?.c||'',b:b?lab(b):n,k:k&&!dup?k:'',dup,y,ms,c:Math.round(Math.floor(ms/100)*100/(y||100)),i:i+1}}).sort((a,b)=>a.c-b.c||a.i-b.i);   // c in Zehntelsekunden
   for(let i=0;i<l.length;){let j=i;while(j<l.length&&l[j].c===l[i].c)j++;for(let m=i;m<j;m++){l[m].place=i+1;l[m].pts=(i+1+j)/2}i=j}return l}
 function series(){
   const rs=runs.filter(x=>x.f.length&&(x.title||'')===S.r).sort((a,b)=>a.start-b.start).map((x,i)=>({x,no:x.no||i+1,l:ranked(x)})),all=new Map;
-  for(const q of rs)for(const e of q.l)if(e.k&&!all.has(e.k))all.set(e.k,{n:e.n,m:e.m,c2:e.c2,b:e.b,y:e.y});
+  for(const q of rs)for(const e of q.l)if(e.k&&!all.has(e.k))all.set(e.k,{n:e.n,m:e.m,w:e.w,c2:e.c2,b:e.b,y:e.y});
   const drop=Math.min(+$('dis').value,Math.max(0,rs.length-1)),t=[...all].map(([k,b])=>{
     const p=rs.map(q=>{const e=q.l.find(e=>e.k===k);return{p:e?e.pts:all.size+1,miss:!e,out:false}});
     [...p].sort((a,b)=>b.p-a.p).slice(0,drop).forEach(z=>z.out=true);
@@ -1416,7 +1430,7 @@ const gaps=rs=>({no:[...new Set(rs.flatMap(q=>q.l.filter(e=>e.k&&!e.y).map(e=>e.
 const inRuns=()=>new Set(runs.flatMap(x=>x.f.map(e=>boat(e.name))));
 function score(){
   for(const x of runs)for(const e of x.f)if(norm(e.name)&&!boat(e.name))boats.push({n:e.name.trim().replace(/\s+/g,' '),y:0});
-  const live=inRuns();boats=boats.filter(b=>b.y||b.m||b.c||b.f||live.has(b));store.set(code+':boote',boats);
+  const live=inRuns();boats=boats.filter(b=>b.y||b.m||b.w||b.c||b.f||live.has(b));store.set(code+':boote',boats);
   $('known').replaceChildren(...boats.map(b=>Object.assign(document.createElement('option'),{value:b.n,textContent:[b.m,b.c].filter(Boolean).join(', ')})));
   fleet();const{rs,t}=series();$('score').hidden=view!=='lead'||!rs.length;if($('score').hidden)return;
   const{no,un}=gaps(rs);
@@ -1427,6 +1441,7 @@ function score(){
 /* ---------- Bootsliste ---------- */
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
 const num=(v,l,f)=>{const i=el('input');i.type='number';i.inputMode='decimal';i.step='any';i.min=40;i.max=250;i.placeholder='YS';i.value=v||'';i.setAttribute('aria-label',l);i.onchange=()=>{const y=+i.value;f(y>=40&&y<=250?y:(i.value='',0))};return i};
+const who=b=>[b.m,b.w].filter(Boolean).join(' mit ');
 const byNo=(a,b)=>a.n.localeCompare(b.n,'de',{numeric:true}),tight=n=>norm(n).replace(/[ -]/g,'');
 const classY=c=>klassen.find(k=>norm(k.c)===norm(c))?.y||c&&boats.find(b=>b.y&&norm(b.c)===norm(c))?.y||0;
 const saveBoats=()=>{store.set(code+':boote',boats);store.set(code+':klassen',klassen)};
@@ -1436,14 +1451,14 @@ function fleet(){
   const key=fleetKey(),u=$('ysl');if(u.dataset.k===key)return;u.dataset.k=key;
   const q=norm($('find').value),set=f=>y=>{f(y);u.dataset.k=fleetKey();saveBoats();score()};
   $('fleeth').textContent=boats.length?`Boote (${boats.length})`:'Boote';$('fleete').hidden=!!boats.length;$('find').hidden=boats.length<10&&!q;$('bcsv').hidden=$('yslh').hidden=!boats.length;
-  u.replaceChildren(...boats.filter(b=>!q||norm([b.n,b.m,b.c].join(' ')).includes(q)).sort(byNo).map(b=>{const li=el('li'),a=el('button','',b.n);a.type='button';a.append(el('small','',[b.m,b.c].filter(Boolean).join(', ')||'Name und Klasse ergänzen'));a.setAttribute('aria-label',`${lab(b)} bearbeiten`);a.onclick=()=>edit(b);
+  u.replaceChildren(...boats.filter(b=>!q||norm([b.n,b.m,b.w,b.c].join(' ')).includes(q)).sort(byNo).map(b=>{const li=el('li'),a=el('button','',b.n);a.type='button';a.append(el('small','',[who(b),b.c].filter(Boolean).join(', ')||'Name, Crew und Klasse ergänzen'));a.setAttribute('aria-label',`${lab(b)} bearbeiten`);a.onclick=()=>edit(b);
     li.append(a,num(b.y,'Yardstickzahl '+b.n,set(y=>b.y=y)));return li}));
   $('kl').hidden=!klassen.length;$('kll').replaceChildren(...[...klassen].sort((a,b)=>a.c.localeCompare(b.c,'de',{numeric:true})).map(k=>{const li=el('li');li.append(el('span','',k.c),num(k.y,'Yardstickzahl '+k.c,set(y=>k.y=y)));return li}));
   $('klassen').replaceChildren(...[...new Set([...klassen,...boats].map(k=>k.c).filter(Boolean))].map(c=>Object.assign(el('option'),{value:c})))}
 $('find').oninput=()=>fleet();
 for(const d of document.querySelectorAll('dialog')){d.onclick=e=>{if(e.target===d)d.close()};d.querySelector('[data-close]').onclick=()=>d.close()}
 let boatNow=null;
-function edit(b){boatNow=b;$('bdh').textContent=b?'Boot bearbeiten':'Boot hinzufügen';$('bn').value=b?.n||'';$('bm').value=b?.m||'';$('bc').value=b?.c||'';$('by').value=b?.y||'';$('bdel').hidden=!b;$('bde').hidden=true;$('bd').showModal()}
+function edit(b){boatNow=b;$('bdh').textContent=b?'Boot bearbeiten':'Boot hinzufügen';$('bn').value=b?.n||'';$('bm').value=b?.m||'';$('bw').value=b?.w||'';$('bc').value=b?.c||'';$('by').value=b?.y||'';$('bdel').hidden=!b;$('bde').hidden=true;$('bd').showModal()}
 const oops=t=>{$('bde').textContent=t;$('bde').hidden=false};
 $('badd').onclick=()=>edit(null);
 $('bc').onchange=()=>{const y=classY($('bc').value);if(y&&!$('by').value)$('by').value=y};
@@ -1452,14 +1467,14 @@ $('bdf').onsubmit=e=>{e.preventDefault();const v=i=>$(i).value.trim().replace(/\
   if(v('by')&&!(y>=40&&y<=250))return oops('Yardstickzahlen liegen zwischen 40 und 250.');
   if(boats.some(b=>b!==boatNow&&tight(b.n)===tight(n)))return oops(`${n} steht schon in der Liste.`);
   const b=boatNow||{},mine=runs.flatMap(x=>x.f).filter(e=>boatNow&&boat(e.name)===boatNow);
-  Object.assign(b,{n,m:v('bn')?v('bm'):'',c:v('bc'),y:y||classY(v('bc')),f:1});for(const e of mine)e.name=n;if(!boatNow)boats.push(b);saveBoats();saveRuns();$('bd').close();finishes()};
+  Object.assign(b,{n,m:v('bn')?v('bm'):'',w:v('bw'),c:v('bc'),y:y||classY(v('bc')),f:1});for(const e of mine)e.name=n;if(!boatNow)boats.push(b);saveBoats();saveRuns();$('bd').close();finishes()};
 holdable($('bdel'),()=>{if(inRuns().has(boatNow))return oops('Dieses Boot ist in einem Lauf eingetragen. Lösche dort zuerst den Zieleinlauf.');
   const u=undoBoats(`${boatNow.n} gelöscht.`);boats=boats.filter(b=>b!==boatNow);saveBoats();$('bd').close();finishes();u()});
-$('bcsv').onclick=()=>file(`${S.r||'Regatta'} Bootsliste`,[['Segelnummer','Name','Bootsklasse','Yardstick'],...[...boats].sort(byNo).map(b=>[b.n,b.m||'',b.c||'',b.y||''])]);
+$('bcsv').onclick=()=>file(`${S.r||'Regatta'} Bootsliste`,[['Segelnummer','Name','Crew','Bootsklasse','Yardstick'],...[...boats].sort(byNo).map(b=>[b.n,b.m||'',b.w||'',b.c||'',b.y||''])]);
 
 /* ---------- Bootsliste einlesen ---------- */
 let photo=false,mod,rowsIn=[],roles=[],headAt=-1,found=[],turnNo=0;
-const ROLE=[['x','nicht übernehmen'],['n','Segelnummer'],['m','Name'],['c','Bootsklasse'],['y','Yardstickzahl']];
+const ROLE=[['x','nicht übernehmen'],['n','Segelnummer'],['m','Name'],['w','Crew'],['c','Bootsklasse'],['y','Yardstickzahl']];
 function panel(paste,text){$('impst').hidden=!paste;$('imt').textContent=text;$('imt').hidden=!text;$('imcolb').hidden=$('imfoot').hidden=true;$('imlist').replaceChildren();if(!$('im').open)$('im').showModal()}
 async function take(get){const me=++turnNo;try{mod??=await import('./einlesen.js?'+VERSION).catch(()=>{throw Error('Das Einlesen ließ sich nicht laden. Bitte einmal mit Internet versuchen.')});
     const r=await get(mod);if(me!==turnNo||!$('im').open)return;rowsIn=r;({roles,head:headAt}=mod.guess(r));review(true)}
@@ -1478,7 +1493,7 @@ function review(first){
   $('imt').hidden=false;$('imt').textContent=!found.length?'Keine Boote erkannt. Ordne die Spalten zu.':onlyClass?`${found.length} Bootsklassen gefunden. Die Zahlen gelten für alle Boote dieser Klassen.`:`${found.length} ${found.length===1?'Boot':'Boote'} gefunden. ${photo?'Beim Foto werden Ziffern manchmal falsch gelesen. Vergleich die Zahlen bitte mit dem Original.':'Bitte kurz prüfen, hier kannst du alles noch ändern.'}`;
   $('imlist').replaceChildren(...found.map(b=>{const li=el('li'),c=el('input'),sub=el('span','sub'),show=()=>{
       const o=onlyClass?klassen.find(k=>norm(k.c)===norm(b.c)):boats.find(z=>tight(z.n)===tight(b.n));
-      sub.textContent=[...(onlyClass?[]:[b.m,b.c]),b.twice?'doppelt in der Liste':o?o.y&&b.y&&o.y!==b.y?`schon da, YS ${pt(o.y)} wird ${pt(b.y)}`:'schon da':'neu',b.y?b.c&&!onlyClass&&found.some(z=>z.y&&z.y!==b.y&&norm(z.c)===norm(b.c))?`YS bei ${b.c} uneinheitlich`:'':'YS fehlt'].filter(Boolean).join(', ')};
+      sub.textContent=[...(onlyClass?[]:[who(b),b.c]),b.twice?'doppelt in der Liste':o?o.y&&b.y&&o.y!==b.y?`schon da, YS ${pt(o.y)} wird ${pt(b.y)}`:'schon da':'neu',b.y?b.c&&!onlyClass&&found.some(z=>z.y&&z.y!==b.y&&norm(z.c)===norm(b.c))?`YS bei ${b.c} uneinheitlich`:'':'YS fehlt'].filter(Boolean).join(', ')};
     if(!b.y&&b.c)b.y=classY(b.c);const k=tight(onlyClass?b.c:b.n);b.twice=seen.has(k);seen.add(k);b.on=!b.twice;
     c.type='checkbox';c.checked=b.on;c.setAttribute('aria-label',`${b.n||b.c} übernehmen`);c.onchange=()=>{b.on=c.checked;total()};
     let a;if(onlyClass)a=el('span','',b.c);else{a=el('input');a.type='text';a.maxLength=60;a.value=b.n;a.setAttribute('aria-label','Segelnummer');a.onchange=()=>{b.n=a.value.trim();b.twice=false;show();total()}}
@@ -1486,7 +1501,7 @@ function review(first){
   const total=()=>{const n=found.filter(b=>b.on&&(b.n||onlyClass)).length;$('imgo').disabled=!n;$('imgo').textContent=onlyClass?`${n} ${n===1?'Klasse':'Klassen'} übernehmen`:`${n} ${n===1?'Boot':'Boote'} übernehmen`};total();
   $('imgo').onclick=()=>{const l=found.filter(b=>b.on&&(b.n||onlyClass)),u=undoBoats(`${l.length} ${onlyClass?l.length===1?'Klasse':'Klassen':l.length===1?'Boot':'Boote'} übernommen.`);
     for(const b of l)if(onlyClass){if(!b.y)continue;const k=klassen.find(k=>norm(k.c)===norm(b.c));if(k)k.y=b.y;else klassen.push({c:b.c,y:b.y});for(const z of boats)if(norm(z.c||'')===norm(b.c))z.y=b.y}
-      else{const o=boats.find(z=>tight(z.n)===tight(b.n));if(o)Object.assign(o,{m:b.m||o.m||'',c:b.c||o.c||'',y:b.y||o.y,f:1});else boats.push({n:b.n,m:b.m,c:b.c,y:b.y,f:1})}
+      else{const o=boats.find(z=>tight(z.n)===tight(b.n));if(o)Object.assign(o,{m:b.m||o.m||'',w:b.w||o.w||'',c:b.c||o.c||'',y:b.y||o.y,f:1});else boats.push({n:b.n,m:b.m,w:b.w,c:b.c,y:b.y,f:1})}
     saveBoats();$('im').close();finishes();u()}}
 
 /* ---------- Ergebnisblatt: eine Beschreibung, daraus Vorschau und PDF ---------- */
@@ -1533,16 +1548,17 @@ function viewRun(x){
   show({title:`${x.title||'Regatta'}${no?' Lauf '+no:''} ${day(x.start)}`,o:o.done(foot()),csv:()=>csv(x),
     text:()=>[`${x.title||'Regatta'}${no?', Lauf '+no:''}, Start ${day(x.start)} ${clockSync(x.start)}`,...l.map(e=>`${e.place}. ${e.b}  gesegelt ${dur(e.ms)}${e.y?`, YS ${pt(e.y)}, berechnet ${dur(e.c*100)}`:''}`)].join('\n')})}
 function viewAll(){
-  const{rs,t}=series(),o=sheet(rs.length>7),k=rs.length>14?Math.floor(480/rs.length):34;
+  const{rs,t}=series(),o=sheet(rs.length>4),k=rs.length>14?Math.floor(480/rs.length):34;
   const days=[...new Set(rs.map(q=>day(q.x.start)))],sum=`${rs.length} ${rs.length===1?'Lauf':'Läufe'}, ${t.length} ${t.length===1?'Boot':'Boote'}`;
   o.head(S.r||'Regatta',20);o.para(`${days.length>1?days[0]+' bis '+days.at(-1):days[0]}, ${sum}`,11,.2);o.gap(14);
   if(t.length){o.head('Gesamtwertung',13);o.gap(4);o.table([{h:'Platz',w:36},{h:'Segelnummer',w:84,b:1},{h:'Name'},{h:'YS',w:34,r:1},...rs.map(q=>({h:'L'+q.no,w:k,r:1})),{h:'Summe',w:48,r:1,b:1}],t.map(b=>[b.place,b.n,[b.m,b.c2].filter(Boolean).join(', '),b.y?pt(b.y):'–',...b.p.map(cell),pt(b.sum)]))}
   const g=gaps(rs);if(t.some(b=>b.p.some(z=>z.miss)))o.para(`* nicht im Ziel, zählt ${t.length+1} Punkte`);if(t.some(b=>b.p.some(z=>z.out)))o.para('( ) Streichlauf, zählt nicht mit');
   if(g.no.length)o.para('Ohne Yardstickzahl, mit 100 gerechnet: '+g.no.join(', '));if(g.un.length)o.para('Zählt nicht in der Gesamtwertung, weil der Name fehlt oder doppelt ist: '+g.un.join('; '));o.para(RULE);
   for(const q of rs){o.gap(16);o.head(`Lauf ${q.no}, ${when(q.x.start)}`,13);o.gap(4);runTable(o,q.l,q.x.start);if(q.x.fs)o.para('Fehlstart gemeldet: '+q.x.fs.join(', '))}
+  if(t.some(b=>b.w)){o.gap(16);o.head('Boote und Crews',13);o.gap(4);o.table([{h:'Segelnummer',w:84,b:1},{h:'Steuermann'},{h:'Crew'},{h:'Klasse',w:90},{h:'YS',w:34,r:1}],[...t].sort(byNo).map(b=>[b.n,b.m,b.w,b.c2,b.y?pt(b.y):'–']))}
   if(S.l.length||S.f.length){o.gap(16);o.head('Startzeiten und Fehlstarts',13);o.gap(4);for(const c of changes()){o.para(c.t,10,0);for(const z of c.l)o.para('• '+z,10,.2);o.gap(4)}}
   show({title:`${S.r||'Regatta'} Wertung`,o:o.done(foot()),
-    csv:()=>file(`${S.r||'Regatta'} Wertung`,[['Platz','Segelnummer','Name','Bootsklasse','Yardstick',...rs.map(q=>'Lauf '+q.no),'Summe'],...t.map(b=>[b.place,b.n,b.m,b.c2,b.y||'',...b.p.map(cell),pt(b.sum)]),[],runCols,...rs.flatMap(q=>runRows(q.x,q.no))]),
+    csv:()=>file(`${S.r||'Regatta'} Wertung`,[['Platz','Segelnummer','Name','Crew','Bootsklasse','Yardstick',...rs.map(q=>'Lauf '+q.no),'Summe'],...t.map(b=>[b.place,b.n,b.m,b.w,b.c2,b.y||'',...b.p.map(cell),pt(b.sum)]),[],runCols,...rs.flatMap(q=>runRows(q.x,q.no))]),
     text:()=>[`${S.r||'Regatta'}, Wertung nach ${rs.length} ${rs.length===1?'Lauf':'Läufen'}`,...t.map(b=>`${b.place}. ${b.b}  ${pt(b.sum)} Punkte (${b.p.map(cell).join(' / ')})`)].join('\n')})}
 $('tview').onclick=viewAll;$('res').onclick=()=>viewRun(run());
 
@@ -1560,7 +1576,7 @@ async function safety(){
   $('how').textContent=app()?'Du nutzt die Seite als App vom Home-Bildschirm. Die Daten bleiben damit auch nach längerer Pause erhalten. Eine Sicherung schützt zusätzlich, falls das Handy verloren geht oder die App gelöscht wird.'
     :keep?'Dieser Browser hat dauerhaften Speicher zugesagt. Auf dem iPhone ist die App auf dem Home-Bildschirm trotzdem der sicherere Weg:':'Im Browser können Daten nach längerer Pause gelöscht werden. Als App auf dem Home-Bildschirm sind sie besser geschützt:'}
 const leads=()=>store.get('leitung')||[];
-const remember=()=>{const h=location.hash.slice(1);store.set('leitung',[{h,r:S.r},...leads().filter(x=>x.h!==h)].slice(0,6))};
+const remember=()=>{const h=location.hash.slice(1);store.set('leitung',[{h,r:S.r},...leads().filter(x=>x.h!==h)].slice(0,30))};
 $('bsave').onclick=async()=>{const ok=await give(`Sicherung ${S.r||'Regatta'} ${day(now())}.json`,JSON.stringify({app:'regatta-start',version:VERSION,leitung:location.hash.slice(1),stand:S,post:raw,laeufe:runs,boote:boats,klassen,streicher:$('dis').value}),'application/json');if(ok)say('Sicherung erstellt.')};
 for(const b of document.querySelectorAll('[data-load]'))b.onclick=()=>$('bfile').click();
 $('bfile').onchange=async()=>{const f=$('bfile').files[0];$('bfile').value='';if(!f)return;
@@ -1568,14 +1584,14 @@ $('bfile').onchange=async()=>{const f=$('bfile').files[0];$('bfile').value='';if
     const[,,x,y]=d.leitung.split('.'),c=b64(await crypto.subtle.digest('SHA-256',new Uint8Array([4,...un64(x),...un64(y)]))).slice(0,16);
     const good=d.laeufe.filter(x=>Number.isFinite(x.start)&&Array.isArray(x.f)).map(x=>({start:x.start,title:String(x.title||''),no:+x.no||0,...(x.end?{end:+x.end||1}:{}),...(Array.isArray(x.fs)?{fs:x.fs.slice(0,40).map(v=>String(v).slice(0,24))}:{}),f:x.f.filter(e=>Number.isFinite(e.at)).map(e=>({at:e.at,name:String(e.name||'').slice(0,60)}))}));
     const all=new Map((store.get(c+':laeufe')||[]).map(x=>[x.start,x]));for(const x of good)if(!all.has(x.start)||all.get(x.start).f.length<=x.f.length)all.set(x.start,x);   // zusammenführen, nichts verlieren
-    const bs=store.get(c+':boote')||[];for(const b of d.boote||[]){const o=bs.find(z=>norm(z.n)===norm(String(b.n)));const z={m:String(b.m||'').slice(0,60),c:String(b.c||'').slice(0,40)};if(o)Object.assign(o,{y:o.y||+b.y||0,m:o.m||z.m,c:o.c||z.c});else bs.push({n:String(b.n).slice(0,60),y:+b.y||0,...z,...(b.f?{f:1}:{})})}
+    const bs=store.get(c+':boote')||[];for(const b of d.boote||[]){const o=bs.find(z=>norm(z.n)===norm(String(b.n)));const z={m:String(b.m||'').slice(0,60),w:String(b.w||'').slice(0,120),c:String(b.c||'').slice(0,40)};if(o)Object.assign(o,{y:o.y||+b.y||0,m:o.m||z.m,w:o.w||z.w,c:o.c||z.c});else bs.push({n:String(b.n).slice(0,60),y:+b.y||0,...z,...(b.f?{f:1}:{})})}
     const ks=store.get(c+':klassen')||[];for(const k of Array.isArray(d.klassen)?d.klassen:[])if(!ks.some(z=>norm(z.c)===norm(String(k.c))))ks.push({c:String(k.c).slice(0,40),y:+k.y||0});store.set(c+':klassen',ks);
     store.set(c+':laeufe',[...all.values()].sort((a,b)=>b.start-a.start));store.set(c+':boote',bs);if(d.streicher)store.set(c+':streicher',String(d.streicher));
     const was=store.get(c);if(d.stand&&!(was?.n>=d.stand.n)){store.set(c,clean(d.stand));store.set(c+':post',String(d.post||''))}
     if(location.hash.slice(1)===d.leitung)await boot();else{location.hash=d.leitung;await sleep(300)}
-    say(`Sicherung geladen: ${good.length} ${good.length===1?'Lauf':'Läufe'}.`)}
+    others();say(`Sicherung geladen: ${good.length} ${good.length===1?'Lauf':'Läufe'}.`)}
   catch{say('Diese Datei ist keine gültige Sicherung.')}};
-function resume(){$('resume').replaceChildren(...leads().map(x=>{const b=document.createElement('button');b.className='q';b.type='button';b.textContent=`Weiter: ${x.r||'Regatta ohne Namen'}`;b.onclick=()=>location.hash=x.h;return b}))}
+function resume(){$('resume').replaceChildren(...leads().slice(0,8).map(x=>{const b=document.createElement('button');b.className='q';b.type='button';b.textContent=`Weiter: ${x.r||'Regatta ohne Namen'}`;b.onclick=()=>location.hash=x.h;return b}))}
 
 /* ---------- Version ---------- */
 $('ver').innerHTML=`Version ${VERSION} vom ${STAND}, <a href="https://github.com/HenningD1/Regatta-Countdown-/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Änderungen</a>`;
@@ -1585,8 +1601,8 @@ async function news(){if(document.hidden||Date.now()-looked<6e5)return;looked=Da
     if(/^V\d+$/.test(v)&&+v.slice(1)>+VERSION.slice(1)){$('updt').textContent=`Neue Version ${v} ist da.`;$('upd').hidden=false}}catch{}}
 $('updgo').onclick=()=>location.reload();
 if('serviceWorker'in navigator&&isSecureContext)navigator.serviceWorker.register('sw.js').catch(()=>{});   // damit die Seite auch ohne Netz startet
-const runRows=(x,no)=>ranked(x).map(e=>[x.title,no,day(x.start),clockSync(x.start).slice(0,8),e.i,e.n,e.m,e.c2,clockSync(x.start+e.ms).slice(0,8),dur(e.ms),e.y||'',dur(e.c*100),e.place,pt(e.pts)]);
-const runCols=['Regatta','Lauf','Datum','Start','Einlauf Nr.','Segelnummer oder Name','Name','Bootsklasse','Zieleinlauf','Gesegelte Zeit','Yardstick','Berechnete Zeit','Platz','Punkte'];
+const runRows=(x,no)=>ranked(x).map(e=>[x.title,no,day(x.start),clockSync(x.start).slice(0,8),e.i,e.n,e.m,e.w,e.c2,clockSync(x.start+e.ms).slice(0,8),dur(e.ms),e.y||'',dur(e.c*100),e.place,pt(e.pts)]);
+const runCols=['Regatta','Lauf','Datum','Start','Einlauf Nr.','Segelnummer oder Name','Name','Crew','Bootsklasse','Zieleinlauf','Gesegelte Zeit','Yardstick','Berechnete Zeit','Platz','Punkte'];
 const csv=x=>file(`${x.title||'Regatta'}${x.no?' Lauf '+x.no:''} ${day(x.start)}`,[runCols,...runRows(x,x.no||'')]);
 $('dis').onchange=()=>{store.set(code+':streicher',$('dis').value);score()};
 
@@ -1720,11 +1736,51 @@ const base=()=>location.origin+location.pathname,link=()=>base()+'#'+code;
 const copy=async(s,ok)=>{try{await navigator.clipboard.writeText(s);say(ok)}catch{say('Kopieren ging nicht. Link bitte lange antippen und kopieren.')}};
 $('copy').onclick=()=>copy(link(),'Link für die Boote kopiert.');$('copyl').onclick=()=>copy(location.href,'Leitungs-Link kopiert.');
 $('share').onclick=async()=>{if(!navigator.share)return copy(link(),'Link für die Boote kopiert.');try{await navigator.share({title:'Regatta-Start',text:'Countdown zum Regattastart',url:link()})}catch{}};
-// Ein neuer Leitungs-Link übernimmt die Bootsliste der letzten Regatta auf diesem Gerät
+/* ---------- Neue Regatta und frühere Boote ----------
+   Jede Regatta hat ihren eigenen Schlüssel, Link und eine eigene Kopie der Bootsliste. Wer hier eine Crew ändert,
+   ändert also nichts an früheren Regatten. */
 const codeOf=async h=>{const[,,x,y]=h.split('.');return b64(await crypto.subtle.digest('SHA-256',new Uint8Array([4,...un64(x),...un64(y)]))).slice(0,16)};
-$('new').onclick=async()=>{const k=await crypto.subtle.generateKey(ALG,true,['sign']),j=await crypto.subtle.exportKey('jwk',k.privateKey);fresh=$('nm0').value.trim();navigator.storage?.persist?.().catch(()=>{});const h='L.'+[j.d,j.x,j.y].join('.');
-  if(leads()[0])try{const a=await codeOf(leads()[0].h),b=await codeOf(h);store.set(b+':boote',(store.get(a+':boote')||[]).filter(b=>b.y||b.m||b.c||b.f).map(b=>({...b,f:1})));store.set(b+':klassen',store.get(a+':klassen')||[])}catch{}
-  location.hash=h};
+async function regattas(){   // alle Regatten auf diesem Gerät, die zuletzt benutzte zuerst
+  const o=[];for(const x of leads())try{const c=await codeOf(x.h),p=store.get(c)?.p||[];o.push({h:x.h,r:x.r||'Regatta ohne Namen',c,last:p.at(-1)||0,
+    b:(store.get(c+':boote')||[]).filter(b=>b&&b.n),k:store.get(c+':klassen')||[]})}catch{}return o}
+let pool=[],picks=[],adding=false;
+async function openNew(add,title=''){
+  adding=add;const all=await regattas();pool=all.filter(x=>x.b.length&&(!add||x.c!==code));
+  const here=new Set(add?boats.map(b=>tight(b.n)):[]),seen=new Map;
+  for(const x of pool)for(const b of x.b){const k=tight(b.n);if(here.has(k))continue;const o=seen.get(k);
+    if(!o)seen.set(k,{k,n:b.n,m:b.m||'',w:b.w||'',c:b.c||'',y:b.y||0,from:[x.c],on:false});
+    else{o.from.push(x.c);o.m||=b.m||'';o.w||=b.w||'';o.c||=b.c||'';o.y||=b.y||0}}   // Angaben der neuesten Regatta zählen, ältere füllen Lücken
+  picks=[...seen.values()].sort(byNo);pool=pool.filter(x=>picks.some(b=>b.from.includes(x.c)));
+  if(add&&!picks.length)return say('In den früheren Regatten gibt es keine weiteren Boote.');
+  if(!add&&!picks.length&&title)return create(title,[]);
+  $('nrh').textContent=add?'Boote aus früheren Regatten':'Neue Regatta';$('nrnl').hidden=add;$('nrn').value=title;$('nrs').hidden=!picks.length;
+  $('nrf').replaceChildren(...pool.map(x=>{const n=picks.filter(b=>b.from.includes(x.c)).length;return Object.assign(el('option','',`${x.r} (${n} ${n===1?'Boot':'Boote'})`),{value:x.c})}),...(pool.length>1?[Object.assign(el('option','',`Allen Regatten (${picks.length} Boote)`),{value:''})]:[]));
+  $('nrp').textContent=add?'':'Die neue Regatta bekommt einen eigenen Link für die Boote. Die bisherige bleibt mit allen Ergebnissen erhalten.';
+  if(!add)for(const b of picks)b.on=!!pool[0]&&b.from.includes(pool[0].c);
+  poolList();$('nr').showModal();if(!add&&!title)$('nrn').focus()}
+const shown=()=>picks.filter(b=>!$('nrf').value||b.from.includes($('nrf').value));
+function poolCount(){const n=picks.filter(b=>b.on).length,v=shown();$('nrc').textContent=`${n} ausgewählt`;$('nrall').hidden=!v.length;$('nrall').textContent=v.every(b=>b.on)?'Keine auswählen':'Alle auswählen';
+  $('nrgo').disabled=adding&&!n;$('nrgo').textContent=adding?`${n||''} ${n===1?'Boot':'Boote'} hinzufügen`.trim():n?`Regatta mit ${n} ${n===1?'Boot':'Booten'} anlegen`:'Regatta ohne Boote anlegen'}
+function poolList(){
+  $('nrl').replaceChildren(...shown().map(b=>{const li=el('li'),l=el('label','ck'),c=el('input'),t=el('span'),d=el('div','two');c.type='checkbox';c.checked=b.on;
+    t.append(el('b','',b.n),el('small','',[b.c,b.y?'YS '+pt(b.y):''].filter(Boolean).join(', ')||'ohne Klasse und Yardstickzahl'));l.append(c,t);
+    for(const[f,h,x]of[['m','Steuermann',60],['w','Crew',120]]){const i=el('input');i.type='text';i.maxLength=x;i.value=b[f];i.placeholder=h;i.autocomplete='off';i.setAttribute('aria-label',`${h} von ${b.n}`);i.oninput=()=>b[f]=i.value;d.append(i)}
+    d.hidden=!b.on;c.onchange=()=>{b.on=c.checked;d.hidden=!b.on;poolCount()};li.append(l,d);return li}));poolCount()}
+$('nrf').onchange=()=>poolList();$('nrall').onclick=()=>{const v=shown(),on=!v.every(b=>b.on);for(const b of v)b.on=on;poolList()};
+$('nrn').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('nrn').blur()}};
+const chosenBoats=()=>picks.filter(b=>b.on).map(b=>({n:b.n,m:b.m.trim(),w:b.w.trim(),c:b.c,y:b.y,f:1}));
+$('nrgo').onclick=()=>{const l=chosenBoats();
+  if(!adding){$('nr').close();return create($('nrn').value.trim(),l)}
+  const u=undoBoats(`${l.length} ${l.length===1?'Boot':'Boote'} hinzugefügt.`);for(const b of l)if(!boats.some(o=>tight(o.n)===tight(b.n)))boats.push(b);
+  for(const x of pool)for(const k of x.k)if(!klassen.some(z=>norm(z.c)===norm(k.c)))klassen.push({...k});saveBoats();$('nr').close();finishes();u()};
+async function create(title,l){
+  const k=await crypto.subtle.generateKey(ALG,true,['sign']),j=await crypto.subtle.exportKey('jwk',k.privateKey),h='L.'+[j.d,j.x,j.y].join('.'),c=await codeOf(h),ks=[];
+  for(const x of await regattas())for(const z of x.k)if(!ks.some(q=>norm(q.c)===norm(z.c)))ks.push(z);
+  fresh=title;navigator.storage?.persist?.().catch(()=>{});store.set(c+':boote',l);store.set(c+':klassen',ks);hello=true;location.hash=h}
+let hello=false;
+$('new').onclick=()=>openNew(false,$('nm0').value.trim());$('nrb').onclick=()=>openNew(false);$('badds').onclick=()=>openNew(true);
+async function others(){const mine=code,l=(await regattas()).filter(x=>x.c!==mine);if(mine!==code)return;$('badds').hidden=!l.some(x=>x.b.length);
+  $('others').replaceChildren(...l.map(x=>{const b=el('button','q');b.type='button';b.append(el('span','',x.r),el('small','',x.last?day(x.last):'ohne Termin'));b.setAttribute('aria-label',`Zu ${x.r} wechseln`);b.onclick=()=>location.hash=x.h;return b}))}
 
 /* ---------- Bereiche der Regattaleitung ---------- */
 let tab='start';
@@ -1735,9 +1791,10 @@ for(const b of $('tabs').querySelectorAll('button'))b.onclick=()=>{go(b.dataset.
 
 /* ---------- Start ---------- */
 if(self!==top){document.body.textContent='Aus Sicherheitsgründen lässt sich diese Seite nicht in eine andere einbetten.';throw Error('eingebettet')}
-let fresh='';
+let fresh='',first=true;
 async function boot(){
-  const h=location.hash.slice(1);disconnect();S={n:0,r:'',p:[],h:0,e:[],l:[],f:[]};raw='';if(lk)lockOff();noUndo();selKey='';cur=null;dirty=false;listKey='';queue=null;prep=false;runs=[];view='home';name();
+  const h=location.hash.slice(1),top=leads()[0]?.h;if(first){first=false;if(app()&&top&&top!==h&&leads().some(x=>x.h===h))return location.replace('#'+top)}
+  disconnect();S={n:0,r:'',p:[],h:0,e:[],l:[],f:[]};raw='';if(lk)lockOff();noUndo();selKey='';cur=null;dirty=false;listKey='';queue=null;prep=false;runs=[];view='home';name();
   if(h.startsWith('L.'))try{const[,d,x,y]=h.split('.'),jwk={kty:'EC',crv:'P-256',d,x,y,ext:true};
     key=await crypto.subtle.importKey('jwk',jwk,ALG,false,['sign']);const raw=new Uint8Array([4,...un64(x),...un64(y)]);
     pub=b64(raw);code=b64(await crypto.subtle.digest('SHA-256',raw)).slice(0,16);view='lead'}catch{say('Dieser Leitungs-Link ist unvollständig.',0)}
@@ -1749,7 +1806,7 @@ async function boot(){
   topic='regatta-start/'+code;raw=store.get(code+':post')||'';S=clean({...S,...store.get(code)});runs=store.get(code+':laeufe')||[];boats=store.get(code+':boote')||[];klassen=store.get(code+':klassen')||[];$('find').value='';$('dis').value=store.get(code+':streicher')||'0';$('ysl').dataset.k='';name();finishes();plan();if(view==='lead'){remember();safety()}news();
   if(view==='lead'){$('url').textContent=link();try{const q=new QRCode(-1,1);q.addData(link());q.make();const n=q.getModuleCount();let p='';for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.isDark(y,x))p+=`M${x+2} ${y+2}h1v1h-1z`;
     $('qr').innerHTML=`<svg viewBox="0 0 ${n+4} ${n+4}" shape-rendering="crispEdges"><path d="${p}" fill="#000"/></svg>`}catch{$('qr').hidden=true}}
-  draw();connect();awake();syncClock();status();if(view==='lead'&&fresh){send([],0,fresh);fresh=''}}
+  draw();connect();awake();syncClock();status();if(view==='lead'){others();if(hello||fresh)send([],0,fresh,{say:'Neue Regatta angelegt. Teil jetzt den neuen Link mit den Booten.'}).catch(()=>{});if(hello)go('club');fresh='';hello=false}}
 addEventListener('hashchange',boot);
 // Nur die sichtbare Seite hält die Verbindung. Im Hintergrund ruht sie und holt beim Öffnen alles nach.
 addEventListener('online',()=>{if(view!=='home'&&(!document.hidden||locked())){disconnect();connect()}});addEventListener('offline',()=>{disconnect();status()});

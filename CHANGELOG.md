@@ -1,5 +1,13 @@
 # Änderungen
 
+## V08 (17.12.2026)
+
+- „Neue Regatta anlegen“ im Bereich „Regatta“, dort wechselst du auch zu früheren Regatten
+- Boote aus früheren Regatten übernehmen, beim Anlegen oder später im Bereich „Boote“. Steuermann und Crew lassen sich dabei ändern, frühere Regatten bleiben unverändert
+- Neues Feld „Crew“, auch beim Einlesen von Listen und im Export
+- Das Symbol auf dem Home-Bildschirm öffnet die zuletzt benutzte Regatta
+- Behoben: Auf dem iPhone war das Fenster „Fehlstart“ abgeschnitten, ebenso „Boot bearbeiten“
+
 ## V07 (17.12.2026)
 
 - „Fehlstart melden“: entweder alle Boote zurück oder nur einzelne Segelnummern. Alle Boote sehen und hören die Meldung, sie steht auch im Protokoll und im Ergebnis
