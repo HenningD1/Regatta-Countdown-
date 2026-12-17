@@ -8,6 +8,8 @@
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#071a2c" media="(prefers-color-scheme:dark)">
 <meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Regatta">
+<link rel="apple-touch-icon" href="icon.png"><link rel="icon" type="image/png" href="icon.png">
 <style>
 :root{color-scheme:light dark;--sky1:#fff;--sky2:#c4e8f9;--ink:#0a1e33;--soft:#3d5166;--sea:#0a4c86;--deep:#083d6d;--card:#1b5a93;--line:#ffffffb3;--on:#fff;--key:#fff;--keyink:#0a1e33;--go1:#d23c1f;--go2:#bd2c12;--last1:#ffd21f;--last2:#ffe784;--lastink:#0a1e33;--hull:#0a1e33;--sail:#fff;--wood:#8a5a34;--pink:#ff4fa3;--pinkd:#d42a7f;--pinkl:#ff8ac4;--ease:cubic-bezier(.22,1,.36,1)}
 @media (prefers-color-scheme:dark){:root{--sky1:#071a2c;--sky2:#0d3350;--ink:#f2f8fc;--soft:#b4c8d8;--sea:#05263f;--deep:#041d31;--card:#0d3856;--key:#1b5078;--keyink:#fff;--last1:#071a2c;--last2:#0d3350;--lastink:#ffd21f;--hull:#dcebf5;--sail:#dcebf5}}
@@ -75,11 +77,13 @@ input[type=datetime-local]{background:var(--key);color:var(--keyink);min-height:
 #score table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}#score th:last-child,#score td:last-child{padding-right:0}#score th,#score td{padding:8px 8px 8px 0;text-align:right;white-space:nowrap}#score th{font-weight:500}#score tr>:nth-child(2){text-align:left;white-space:normal;overflow-wrap:anywhere;min-width:64px}#score tbody tr{border-top:1px solid #ffffff3d}
 .scroll{overflow-x:auto}#score h3{font-size:17px;font-weight:600;margin:16px 0 0}#ysl{list-style:none;margin:0;padding:0;display:grid;gap:8px}#ysl li{display:grid;grid-template-columns:minmax(0,1fr) 88px;gap:8px;align-items:center;overflow-wrap:anywhere}
 input[type=number],select{background:var(--key);color:var(--keyink);border:0;border-radius:12px;min-height:48px;padding:0 12px;font:inherit;font-size:17px;width:100%}#disc{display:grid;grid-template-columns:minmax(0,1fr) 88px;gap:8px;align-items:center}
+#upd{background:#ffd21f;color:#0a1e33;border-radius:12px;padding:8px 8px 8px 16px;display:flex;justify-content:space-between;align-items:center;gap:16px}#upd button{flex:none;background:#0a1e33;color:#fff;padding:0 16px}
+#nt2{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}#ver{font-size:15px;text-align:center}#ver a{color:inherit}#resume{display:grid;gap:8px}#resume:empty{display:none}details.card ol.how{margin:0;padding-left:24px;display:grid;gap:8px}
 #plan .go{min-height:48px;font-size:17px;border-radius:12px}#pm:empty{display:none}
 #st{font-size:15px;display:grid;gap:4px}
 #st span{display:flex;gap:8px;align-items:center}#st span::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:#5fe08a}
 #st .w::before{background:none;border:2px solid #ffd21f}
-#say{min-height:24px}
+#say{min-height:24px;flex:1}#undo{flex:none}
 @media (orientation:landscape) and (max-height:560px){#app{grid-template:auto/1.200fr 1fr;align-items:stretch}.sky{position:sticky;top:0;height:100vh}#t{font-size:min(22vw,44vh)}#t.mid{font-size:min(17vw,40vh)}#t.long{font-size:min(12.500vw,36vh)}.sea{overflow:auto}}
 @media (prefers-contrast:more){:root{--line:#fff;--soft:var(--ink)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
@@ -105,6 +109,8 @@ input[type=number],select{background:var(--key);color:var(--keyink);border:0;bor
 <div class="grp" data-v="home" hidden>
 <label for="nm0">Name der Regatta (kannst du später ändern)</label><input id="nm0" type="text" maxlength="60" placeholder="z. B. Pfingstregatta" autocomplete="off" enterkeyhint="done">
 <button class="go" id="new" type="button">Regatta anlegen</button>
+<div id="resume"></div>
+<button class="lnk" type="button" data-load>Sicherung laden</button>
 <p>Du bekommst einen Link für alle Boote. Wer mitsegelt, braucht hier nichts zu tun und öffnet einfach den Link der Regattaleitung.</p></div>
 
 <div class="grp" id="fin" hidden>
@@ -122,13 +128,16 @@ input[type=number],select{background:var(--key);color:var(--keyink);border:0;bor
 
 <div class="grp" id="run" hidden>
 <p id="shl">Verschieben</p>
-<div class="keys"><button type="button" data-m="5" disabled><b>+5</b>min</button><button type="button" data-m="10" disabled><b>+10</b>min</button><button type="button" data-m="15" disabled><b>+15</b>min</button><button type="button" data-m="30" disabled><b>+30</b>min</button></div>
+<div class="keys"><button type="button" data-m="5" disabled><b>+5</b>min</button><button type="button" data-m="10" disabled><b>+10</b>min</button><button type="button" data-m="15" disabled><b>+15</b>min</button><button type="button" data-m="30" disabled><b>+30</b>min</button><button type="button" data-m="45" disabled><b>+45</b>min</button><button type="button" data-m="60" disabled><b>+60</b>min</button><button type="button" data-m="90" disabled><b>+90</b>min</button><button type="button" data-m="120" disabled><b>+120</b>min</button></div>
+<label for="nt" id="ntl">Oder direkt eine neue Startzeit</label>
+<div id="nt2"><input id="nt" type="datetime-local"><button class="q" id="ntgo" type="button">Festlegen</button></div>
 <div class="two" id="sec"><button class="q" type="button" id="m1">1 s früher</button><button class="q" type="button" id="p1s">1 s später</button></div>
 <button class="q h" id="stop" type="button"><i></i><span>Start aussetzen (gedrückt halten)</span></button></div>
 
 <button class="go" data-v="boat" id="son" type="button" hidden>Ton einschalten</button>
 <div class="grp"><div class="lab"><p id="say" role="status"></p><button class="lnk" id="undo" type="button" hidden>Rückgängig</button></div>
 <div id="st" data-v="lead boat" hidden><span id="net" class="w">Verbinde …</span><span id="clk" class="w">Uhr wird abgeglichen …</span></div></div>
+<div id="upd" hidden><span id="updt"></span><button type="button" id="updgo">Jetzt laden</button></div>
 
 <section class="card" id="plist" hidden><h2>Geplante Läufe</h2><ol></ol></section>
 
@@ -151,9 +160,17 @@ input[type=number],select{background:var(--key);color:var(--keyink);border:0;bor
 <div class="two"><button class="q" id="share" type="button">Link teilen</button><button class="q" id="copy" type="button">Link kopieren</button></div>
 <p id="url"></p><p>Der Link bleibt gleich und gilt auch für die nächsten Starts.</p></section>
 
+<details class="card" id="safe" data-v="lead" hidden><summary>Daten sichern</summary><div>
+<p id="how"></p>
+<ol class="how" id="steps"><li>Diese Seite in Safari öffnen.</li><li>Auf „Teilen“ tippen, dann „Zum Home-Bildschirm“.</li><li>Ab dann nur noch über das neue Symbol öffnen. Die App hat einen eigenen Speicher. Bisherige Läufe nimmst du mit der Sicherung mit.</li></ol>
+<div class="two"><button class="q" id="bsave" type="button">Speichern</button><button class="q" type="button" data-load>Laden</button></div>
+<p>Die Sicherung enthält alle Zeiten, Yardstickzahlen und den Zugang zur Leitung. Gib sie nur an die Regattaleitung weiter.</p></div></details>
+<input id="bfile" type="file" accept=".json,application/json" hidden>
+
 <details class="card" data-v="lead" hidden><summary>Leitung übergeben</summary><div>
 <p>Mit diesem Link kann auch ein anderes Handy die Startzeit festlegen. Nur an die Regattaleitung geben. Als Lesezeichen gespeichert, bleibt er dir erhalten.</p><button class="q" id="copyl" type="button">Leitungs-Link kopieren</button></div></details>
 
+<p id="ver"></p>
 </div></section>
 </main>
 <script>/* QRCode for JavaScript, Copyright (c) 2009 Kazuhiko Arase, http://www.d-project.com/ - MIT license, http://www.opensource.org/licenses/mit-license.php */
@@ -1046,6 +1063,7 @@ module.exports = QRCode;
 M["index"]=module.exports})({});
 return M.index})();</script>
 <script>{
+const VERSION='V05',STAND='17.12.2026';   // bei jeder Änderung erhöhen, ebenso version.json und CHANGELOG.md
 const $=i=>document.getElementById(i),MIN=6e4,RACE=6*36e5;
 const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=/g,'');
 const un64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
@@ -1162,7 +1180,7 @@ function signal(s){if(!snd||ac?.state!=='running')return;
 /* ---------- Name und Zieleinlauf ----------
    Die Zielzeiten verlassen dieses Gerät nicht. Gespeichert wird der Zeitpunkt auf der gemeinsamen Uhr,
    die gesegelte Zeit ergibt sich daraus minus Startzeit. */
-const name=()=>{$('h').textContent=S.r||'Regatta-Start';document.title=S.r||'Regatta-Start';if(document.activeElement!==$('nm'))$('nm').value=S.r};
+const name=()=>{$('h').textContent=S.r||'Regatta-Start';document.title=S.r||'Regatta-Start';if(document.activeElement!==$('nm'))$('nm').value=S.r;if(view==='lead'&&S.r&&leads()[0]?.r!==S.r)remember()};
 let runs=[],undoFT,before=null,cur=null;
 const saveRuns=()=>store.set(code+':laeufe',runs),run=()=>runs.find(x=>x.start===cur);
 const dur=ms=>fmt(Math.floor(ms/1000))+','+Math.floor(ms%1000/100);
@@ -1218,9 +1236,44 @@ function score(){
 function change(f){before=JSON.stringify(runs);f();saveRuns();finishes();clearTimeout(undoFT);$('undoF').hidden=false;undoFT=setTimeout(()=>$('undoF').hidden=true,10000)}
 const shareRun=async x=>{const s=[`${x.title||'Regatta'}${x.no?', Lauf '+x.no:''}, Start ${day(x.start)} ${clockSync(x.start)}`,...ranked(x).map(e=>`${e.place}. ${e.n}  gesegelt ${dur(e.ms)}${e.y?`, YS ${e.y}, berechnet ${dur(e.c*100)}`:''}`)].join('\n');
   if(!navigator.share)return copy(s,'Ergebnis kopiert.');try{await navigator.share({text:s})}catch{}};
-const file=(name,rows)=>{const q=v=>'"'+String(v).replace(/^([=+\-@])/,"'$1").replace(/"/g,'""')+'"',a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob(['\ufeff'+rows.map(l=>l.map(q).join(';')).join('\r\n')],{type:'text/csv'}));
-  a.download=name.replace(/[^\p{L}\p{N} ._-]/gu,'')+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e4)};
+async function give(name,text,type){   // Auf dem Handy über das Teilen-Menü (auch „In Dateien sichern“), sonst als Download
+  const f=new File([text],name.replace(/[^\p{L}\p{N} ._-]/gu,''),{type});
+  if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]}))try{await navigator.share({files:[f]});return true}catch(e){if(e.name==='AbortError')return false}
+  const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e4);return true}
+const file=(name,rows)=>{const q=v=>'"'+String(v).replace(/^([=+\-@])/,"'$1").replace(/"/g,'""')+'"';give(name+'.csv','\ufeff'+rows.map(l=>l.map(q).join(';')).join('\r\n'),'text/csv')};
+
+/* ---------- Sicherung und Home-Bildschirm ---------- */
+const app=()=>navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
+async function safety(){
+  const keep=await navigator.storage?.persisted?.().catch(()=>false);
+  $('steps').hidden=app();
+  $('how').textContent=app()?'Du nutzt die Seite als App vom Home-Bildschirm. Die Daten bleiben damit auch nach längerer Pause erhalten. Eine Sicherung schützt zusätzlich, falls das Handy verloren geht oder die App gelöscht wird.'
+    :keep?'Dieser Browser hat dauerhaften Speicher zugesagt. Auf dem iPhone ist die App auf dem Home-Bildschirm trotzdem der sicherere Weg:':'Im Browser können Daten nach längerer Pause gelöscht werden. Als App auf dem Home-Bildschirm sind sie besser geschützt:'}
+const leads=()=>store.get('leitung')||[];
+const remember=()=>{const h=location.hash.slice(1);store.set('leitung',[{h,r:S.r},...leads().filter(x=>x.h!==h)].slice(0,6))};
+$('bsave').onclick=async()=>{const ok=await give(`Sicherung ${S.r||'Regatta'} ${day(now())}.json`,JSON.stringify({app:'regatta-start',version:VERSION,leitung:location.hash.slice(1),stand:S,post:raw,laeufe:runs,boote:boats,streicher:$('dis').value}),'application/json');if(ok)say('Sicherung erstellt.')};
+for(const b of document.querySelectorAll('[data-load]'))b.onclick=()=>$('bfile').click();
+$('bfile').onchange=async()=>{const f=$('bfile').files[0];$('bfile').value='';if(!f)return;
+  try{const d=JSON.parse(await f.text());if(d.app!=='regatta-start'||!/^L\.[\w-]+\.[\w-]+\.[\w-]+$/.test(d.leitung)||!Array.isArray(d.laeufe))throw 0;
+    const[,,x,y]=d.leitung.split('.'),c=b64(await crypto.subtle.digest('SHA-256',new Uint8Array([4,...un64(x),...un64(y)]))).slice(0,16);
+    const good=d.laeufe.filter(x=>Number.isFinite(x.start)&&Array.isArray(x.f)).map(x=>({start:x.start,title:String(x.title||''),no:+x.no||0,f:x.f.filter(e=>Number.isFinite(e.at)).map(e=>({at:e.at,name:String(e.name||'').slice(0,60)}))}));
+    const all=new Map((store.get(c+':laeufe')||[]).map(x=>[x.start,x]));for(const x of good)if(!all.has(x.start)||all.get(x.start).f.length<=x.f.length)all.set(x.start,x);   // zusammenführen, nichts verlieren
+    const bs=store.get(c+':boote')||[];for(const b of d.boote||[]){const o=bs.find(z=>norm(z.n)===norm(String(b.n)));if(o)o.y=o.y||+b.y||0;else bs.push({n:String(b.n).slice(0,60),y:+b.y||0})}
+    store.set(c+':laeufe',[...all.values()].sort((a,b)=>b.start-a.start));store.set(c+':boote',bs);if(d.streicher)store.set(c+':streicher',String(d.streicher));
+    const was=store.get(c);if(d.stand&&!(was?.n>=d.stand.n)){store.set(c,clean(d.stand));store.set(c+':post',String(d.post||''))}
+    if(location.hash.slice(1)===d.leitung)await boot();else{location.hash=d.leitung;await sleep(300)}
+    say(`Sicherung geladen: ${good.length} ${good.length===1?'Lauf':'Läufe'}.`)}
+  catch{say('Diese Datei ist keine gültige Sicherung.')}};
+function resume(){$('resume').replaceChildren(...leads().map(x=>{const b=document.createElement('button');b.className='q';b.type='button';b.textContent=`Weiter: ${x.r||'Regatta ohne Namen'}`;b.onclick=()=>location.hash=x.h;return b}))}
+
+/* ---------- Version ---------- */
+$('ver').innerHTML=`Version ${VERSION} vom ${STAND}, <a href="https://github.com/HenningD1/Regatta-Countdown-/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Änderungen</a>`;
+let looked=0;
+async function news(){if(document.hidden||Date.now()-looked<6e5)return;looked=Date.now();
+  try{const v=(await limit(5000,signal=>fetch('version.json?'+Date.now(),{cache:'no-store',signal}).then(r=>r.json()))).version;
+    if(/^V\d+$/.test(v)&&+v.slice(1)>+VERSION.slice(1)){$('updt').textContent=`Neue Version ${v} ist da.`;$('upd').hidden=false}}catch{}}
+$('updgo').onclick=()=>location.reload();
+if('serviceWorker'in navigator&&isSecureContext)navigator.serviceWorker.register('sw.js').catch(()=>{});   // damit die Seite auch ohne Netz startet
 const runRows=(x,no)=>ranked(x).map(e=>[x.title,no,day(x.start),clockSync(x.start).slice(0,8),e.i,e.n,clockSync(x.start+e.ms).slice(0,8),dur(e.ms),e.y||'',dur(e.c*100),e.place,pt(e.pts)]);
 const runCols=['Regatta','Lauf','Datum','Start','Einlauf Nr.','Segelnummer oder Name','Zieleinlauf','Gesegelte Zeit','Yardstick','Berechnete Zeit','Platz','Punkte'];
 const csv=x=>file(`${x.title||'Regatta'}${x.no?' Lauf '+x.no:''} ${day(x.start)}`,[runCols,...runRows(x,x.no||'')]);
@@ -1259,6 +1312,8 @@ function draw(){
   $('fin').hidden=!fin;$('back').hidden=!(prep&&L.last!==null);$('begin').hidden=!beg;$('run').hidden=!lead||L.next===null||!beg&&!S.h;$('stop').hidden=!!S.h;$('sec').hidden=!L.soon;
   const k=(S.p.length?`Lauf ${L.no}: `:'')+'Start in 5 Minuten';if($('k5').textContent!==k)$('k5').textContent=k;
   $('shl').textContent=S.p.length>L.no?`Lauf ${L.no} und alle folgenden verschieben`:'Start verschieben';
+  if(L.next!==null&&$('nt').dataset.k!==L.next+''){$('nt').dataset.k=L.next;$('nt').value=local(L.next)}
+  $('ntl').textContent=S.p.length>1?`Oder Lauf ${L.no} direkt neu ansetzen auf`:'Oder direkt eine neue Startzeit';
   $('sail').style.transform=(k=>`translate(${205-44*k}px,${112-112*k}px) scale(${k})`)(on&&!past?+(1-.45*Math.min(ms,3e5)/3e5).toFixed(3):1);   // das Boot kommt aus der Ferne auf die Linie zwischen Tonne und Steg zu
   list(L);
   if(on){const c=past?0:r;if(a.t!==prevT){prevT=a.t;prev=null}if(prev!==null&&c<prev&&prev-c<=2)signal(c);prev=c;tickT=setTimeout(draw,((ms%1000)+1000)%1000+3)}else prev=null}
@@ -1297,9 +1352,9 @@ async function awake(){if(view==='home'||document.hidden||lock&&!lock.released)r
 
 /* ---------- Bedienung ---------- */
 $('keys').innerHTML=[4,3,2,1].map(n=>`<button type="button" id="k${n}" data-n="${n}" aria-label="Start in ${n} ${n===1?'Minute':'Minuten'}" disabled><b>${n}</b>min</button>`).join('');
-// Einen Lauf neu setzen. Verspätet er sich deutlich, rutschen die folgenden Läufe in 5-Minuten-Schritten mit.
-function setRun(i,t){
-  const p=[...S.p],was=p[i],k=was===undefined?0:Math.max(0,Math.round((t-was)/(5*MIN))*5*MIN);p[i]=t;
+// Einen Lauf neu setzen. Verspätet er sich, rutschen die folgenden mit: beim Antippen in 5-Minuten-Schritten, bei freier Uhrzeit auf die Minute.
+function setRun(i,t,step=5*MIN){
+  const p=[...S.p],was=p[i],k=was===undefined?0:Math.max(0,Math.round((t-was)/step)*step);p[i]=t;
   for(let j=i+1;j<p.length;j++)p[j]=Math.max(p[j]+k,p[j-1]+5*MIN);
   note=k&&i<p.length-1?` Folgende Läufe rutschen um ${k/MIN} min mit.`:'';dirty=false;send(p)}
 for(const b of document.querySelectorAll('[data-n]'))b.onclick=()=>setRun(look().no-1,now()+b.dataset.n*MIN);
@@ -1316,6 +1371,8 @@ $('nm').onchange=()=>{const v=$('nm').value.trim();if(v===S.r)return;const same=
   if(same.length&&confirm(`Bisherige Läufe auch in „${v||'ohne Namen'}“ umbenennen?\n\nOK: nur der Name ändert sich. Abbrechen: Es beginnt eine neue Regatta mit eigener Wertung.`))for(const x of same)x.title=v;
   saveRuns();send(S.p,S.h,v).then(finishes)};
 $('undo').onclick=()=>{if(old){dirty=false;send(old.p,old.h).catch(()=>{})}$('undo').hidden=true};
+$('ntgo').onclick=()=>{const L=look(),t=new Date($('nt').value).getTime();if(L.next===null)return;
+  if(!Number.isFinite(t))return say('Bitte Datum und Uhrzeit wählen.');if(t<=now())return say('Diese Zeit liegt in der Vergangenheit.');setRun(L.i,t,MIN)};
 const nudge=d=>{const L=look();if(L.soon&&L.next+d>now()+1000)send(S.p.map((t,j)=>j===L.i?t+d:t))};$('m1').onclick=()=>nudge(-1000);$('p1s').onclick=()=>nudge(1000);
 // Was einen Start umwirft, braucht 1 Sekunde Halten
 function holdable(b,f){let t;const hold=on=>{clearTimeout(t);b.classList.toggle('on',on&&!b.disabled);if(on&&!b.disabled)t=setTimeout(()=>{hold(false);f()},1000)};
@@ -1341,15 +1398,15 @@ async function boot(){
   else if(h)say('Dieser Link ist unvollständig. Bitte noch einmal vollständig kopieren.',0);
   for(const e of document.querySelectorAll('[data-v]'))e.hidden=!e.dataset.v.split(' ').includes(view);
   $('snd').hidden=view==='home';$('son').hidden=view!=='boat'||snd;for(const i of['run','fin','old','plist','undo','score'])$(i).hidden=true;
-  if(view==='home')return;
-  topic='regatta-start/'+code;raw=store.get(code+':post')||'';S=clean({...S,...store.get(code)});runs=store.get(code+':laeufe')||[];boats=store.get(code+':boote')||[];$('dis').value=store.get(code+':streicher')||'0';$('ysl').dataset.k='';name();finishes();plan();
+  if(view==='home'){resume();news();return}
+  topic='regatta-start/'+code;raw=store.get(code+':post')||'';S=clean({...S,...store.get(code)});runs=store.get(code+':laeufe')||[];boats=store.get(code+':boote')||[];$('dis').value=store.get(code+':streicher')||'0';$('ysl').dataset.k='';name();finishes();plan();if(view==='lead'){remember();safety()}news();
   if(view==='lead'){$('url').textContent=link();try{const q=new QRCode(-1,1);q.addData(link());q.make();const n=q.getModuleCount();let p='';for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.isDark(y,x))p+=`M${x+2} ${y+2}h1v1h-1z`;
     $('qr').innerHTML=`<svg viewBox="0 0 ${n+4} ${n+4}" shape-rendering="crispEdges"><path d="${p}" fill="#000"/></svg>`}catch{$('qr').hidden=true}}
   draw();connect();awake();syncClock();status();if(view==='lead'&&fresh){send([],0,fresh);fresh=''}}
 addEventListener('hashchange',boot);
 // Nur die sichtbare Seite hält die Verbindung. Im Hintergrund ruht sie und holt beim Öffnen alles nach.
 addEventListener('online',()=>{if(view!=='home'&&!document.hidden){disconnect();connect()}});addEventListener('offline',()=>{disconnect();status()});
-document.addEventListener('visibilitychange',()=>{if(view==='home')return;if(document.hidden){disconnect();return}prev=null;draw();connect();status();awake();syncClock()});
+document.addEventListener('visibilitychange',()=>{if(view==='home')return;if(document.hidden){disconnect();return}prev=null;draw();connect();status();awake();syncClock();news()});
 setInterval(()=>{if(view==='home'||document.hidden)return;for(const h of hubs)h.ping();
   if(view==='boat'&&Date.now()-Math.max(heard,asked)>25000){asked=Date.now();for(const h of hubs)h.ask()}
   if(Date.now()-synced>3e5)syncClock()},15000);
