@@ -1,5 +1,9 @@
 # Änderungen
 
+## V11 (17.12.2026)
+
+- Ränder auf dem iPhone: oben ein fester Balken hinter Uhrzeit und Akku, unten Abstand zum Home-Balken. Auch quer und in allen Fenstern
+
 ## V10 (17.12.2026)
 
 - Eigene Symbole und Namen auf dem Home-Bildschirm: „Regattaleitung“ (gelb, mit Tute) und „Regatta-Segler“ (Boot)

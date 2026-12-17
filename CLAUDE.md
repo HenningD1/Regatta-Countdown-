@@ -21,3 +21,7 @@ Gespeicherte Daten (localStorage, Schlüssel `regatta:…`) und alte Sicherungen
 - Neue Server oder Programme von außen müssen dort eingetragen werden
 - Text von außen nur mit `textContent` oder `esc()` anzeigen
 - Nachrichten sind mit AES-GCM verschlüsselt. Kanalname und Schlüssel entstehen aus dem Teil des Links hinter dem #. Dieser Teil darf nie an einen Server gehen
+
+## Gestaltung
+- Abstände zum Displayrand nur über die Variablen `--st`, `--sb`, `--sl`, `--sr` (Uhrzeit-Leiste, Home-Balken, Kamera quer)
+- `icon.png` ist das Symbol der Segler, `icon-leitung.png` das der Regattaleitung
