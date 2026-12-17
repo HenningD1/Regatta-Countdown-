@@ -20,3 +20,4 @@ Gespeicherte Daten (localStorage, Schlüssel `regatta:…`) und alte Sicherungen
 - Die Content-Security-Policy in `index.html` enthält die Prüfsummen der beiden eingebetteten Skripte. Nach jeder Änderung an einem Skript neu berechnen (sha256 des Inhalts zwischen den script-Tags), sonst startet die Seite nicht
 - Neue Server oder Programme von außen müssen dort eingetragen werden
 - Text von außen nur mit `textContent` oder `esc()` anzeigen
+- Nachrichten sind mit AES-GCM verschlüsselt. Kanalname und Schlüssel entstehen aus dem Teil des Links hinter dem #. Dieser Teil darf nie an einen Server gehen

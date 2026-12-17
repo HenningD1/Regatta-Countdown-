@@ -1,5 +1,11 @@
 # Änderungen
 
+## V09 (17.12.2026)
+
+- Verschlüsselung: Startzeiten, Regattaname und Fehlstarts kann nur noch lesen, wer den Link der Regatta hat. Die Server sehen nur unlesbare Daten
+- Sperrbildschirm auf dem iPhone: zur Auswahl stehen jetzt der iPhone-Timer (einmal einen Kurzbefehl einrichten) und die bisherige Wiedergabe
+- Alle Handys brauchen V09. Wer die Seite noch von früher offen hat, muss sie einmal neu laden
+
 ## V08 (17.12.2026)
 
 - „Neue Regatta anlegen“ im Bereich „Regatta“, dort wechselst du auch zu früheren Regatten
