@@ -2,7 +2,7 @@
 
 ## Stimme der Ansagen
 
-Die Ansagen in `ansagen-2.mp3` sind künstlich erzeugt. Nach Angabe des Erstellers ist die Stimme selbst künstlich und keiner echten Person nachgebildet.
+Die Ansagen in `ansagen-3.mp3` sind künstlich erzeugt. Nach Angabe des Erstellers ist die Stimme selbst künstlich und keiner echten Person nachgebildet.
 
 - Erstellt mit VoiceStudio und dem Sprachmodell **OmniVoice** (k2-fsa, https://huggingface.co/k2-fsa/OmniVoice). Das Modell steht unter **CC BY-NC 4.0**, https://creativecommons.org/licenses/by-nc/4.0/deed.de
 - **Built with Higgs Materials licensed from Boson AI USA, Inc.**, Copyright Boson AI USA, Inc., All Rights Reserved, **and Meta Llama 3**, licensed under the Meta Llama 3 Community License, Copyright Meta Platforms, Inc., All Rights Reserved

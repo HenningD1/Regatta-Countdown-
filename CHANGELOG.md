@@ -1,5 +1,17 @@
 # Änderungen
 
+## V25 (18.12.2026)
+
+- Segler-App mit zwei Seiten, „Start“ und „Regatta“. Auf der Seite „Regatta“ stehen alle eigenen Regatten mit Code und Datum, ein Tipp wechselt hin und her. Ein grüner Punkt zeigt, wo heute gesegelt wird, vom ersten Start bis „Regatta beenden“. Der Code steht auch klein unter dem Namen oben
+- „Läufe“ sind nach Regatta geordnet: je Regatta eine Karte zum Aufklappen, darin die einzelnen Läufe und die Wertung. Gleicher Name an aufeinanderfolgenden Tagen ist eine Regatta, nach mehr als drei Tagen beginnt eine neue, und der Laufplan fängt wieder bei Lauf 1 an
+- Serienregatta, zum Beispiel ein Wanderpokal an mehreren Wochenenden: Alle Termine eines Jahres zählen zusammen. Wählbar ist, ob jeder Lauf zählt oder jeder Termin einmal, und was verpasste Läufe bedeuten. Läufe mit anderem Namen lassen sich hinzufügen und wieder lösen
+- Löschen durch Wischen nach links: Regatten, Läufe und geplante Starts, immer mit Rückfrage. Bei einem Lauf ist wählbar, ob die nächsten aufrücken oder ihre Nummer behalten. Ein laufender Lauf wird dabei auf allen Booten zurückgenommen
+- Mehrere Regatten auf einmal löschen über „Auswählen“. Gelöschtes bleibt 30 Tage unter „Zuletzt gelöscht“ und lässt sich wiederherstellen
+- Neue, gut lesbare Fenster für Rückfragen, auch beim Umbenennen und bei „Regatta beenden“
+- Darstellung wählbar: Automatisch, Hell oder Dunkel
+- Die Ansage „Die Regatta ist beendet“ ist jetzt aufgenommen und klingt auf jedem Handy gleich
+- Behoben: Die Kopfzeile rutschte bei offener Tastatur unter die Uhrzeit-Leiste, Pfeile zum Aufklappen waren verrutscht, und lange Namen schoben den Ton-Knopf aus dem Bild
+
 ## V24 (18.12.2026)
 
 - Neuer Knopf „Regatta beenden“ im Bereich „Start“ und bei der Wertung. Die App prüft vorher, ob etwas fehlt, beendet alles und öffnet die Auswertung. Die Boote sehen „Regatta beendet“. Danach lässt sich die Regatta wieder fortsetzen
