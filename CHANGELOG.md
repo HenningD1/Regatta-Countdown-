@@ -1,5 +1,11 @@
 # Änderungen
 
+## V24 (18.12.2026)
+
+- Neuer Knopf „Regatta beenden“ im Bereich „Start“ und bei der Wertung. Die App prüft vorher, ob etwas fehlt, beendet alles und öffnet die Auswertung. Die Boote sehen „Regatta beendet“. Danach lässt sich die Regatta wieder fortsetzen
+- Briefpapier für die Auswertung, im Bereich „Läufe“: ein PDF oder Bild mit Logo oder Wappen einlesen. Eine ganze Seite wird zum Hintergrund, ein einzelnes Logo steht oben rechts. Die App misst selbst, wie viel Platz oben und unten bleiben muss, per Regler lässt es sich ändern
+- Die Pause lässt sich auch einlegen, wenn der nächste geplante Start noch mehr als zehn Minuten entfernt ist
+
 ## V23 (18.12.2026)
 
 - Start zur vollen Uhrzeit: Drei neue Tasten zeigen die nächsten vollen fünf Minuten, um 1:23 Uhr also 1:25, 1:30 und 1:35. Darunter steht, wie lange es bis dahin noch ist. Was in weniger als einer Minute wäre, wird übersprungen

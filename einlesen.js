@@ -145,3 +145,24 @@ export async function readFile(file,tell=()=>{}){
   else rows=readText(decode(buf));
   if(!rows.length)throw Error('In dieser Datei wurde kein Text gefunden.');
   return rows.slice(0,1000)}
+
+/* ---------- Briefpapier ----------
+   Seite 1 eines PDFs oder ein Bild. Misst, wo auf der Seite Platz frei ist, und liefert ein JPEG. */
+export async function readSheet(file){
+  if(file.size>3e7)throw Error('Diese Datei ist zu groß, höchstens 30 MB.');
+  if(/\.(docx?|dotx?|odt|pages)$/i.test(file.name))throw Error('Word- und Pages-Dateien kann die App nicht lesen. Bitte dort als PDF sichern und das PDF wählen.');
+  const cv=document.createElement('canvas'),size=(w,h)=>{cv.width=Math.max(1,Math.round(w));cv.height=Math.max(1,Math.round(h));const c=cv.getContext('2d',{willReadFrequently:true});c.fillStyle='#fff';c.fillRect(0,0,cv.width,cv.height);return c};let c;
+  if(/\.pdf$/i.test(file.name)||file.type==='application/pdf'){
+    const pdf=await import('./lib/pdf.min.mjs');pdf.GlobalWorkerOptions.workerSrc=new URL('./lib/pdf.worker.min.mjs',import.meta.url).href;
+    let doc;try{doc=await pdf.getDocument({data:new Uint8Array(await file.arrayBuffer()),isEvalSupported:false,useSystemFonts:true}).promise}catch(e){throw Error(e.name==='PasswordException'?'Dieses PDF ist mit einem Passwort geschützt. Bitte ohne Passwort sichern.':'Diese PDF-Datei ließ sich nicht lesen.')}
+    const p=await doc.getPage(1),a=p.getViewport({scale:1}),v=p.getViewport({scale:Math.min(1654/Math.min(a.width,a.height),3000/Math.max(a.width,a.height))});c=size(v.width,v.height);await p.render({canvasContext:c,viewport:v}).promise;doc.loadingTask?.destroy?.()}
+  else{const u=URL.createObjectURL(file),i=new Image;try{i.src=u;await i.decode();const w=i.naturalWidth||1200,h=i.naturalHeight||1200,k=/svg/.test(file.type)?1600/Math.max(w,h):Math.min(1,2339/Math.max(w,h));c=size(w*k,h*k);c.drawImage(i,0,0,cv.width,cv.height)}finally{URL.revokeObjectURL(u)}}
+  const W=cv.width,H=cv.height,d=c.getImageData(0,0,W,H).data,step=Math.max(1,Math.floor(W/600)),dark=(x,y)=>{const i=(y*W+x)*4;return d[i]*.3+d[i+1]*.59+d[i+2]*.11};
+  // größte freie Höhe zwischen Kopf und Fuß, ganz helle Wasserzeichen zählen nicht
+  const row=[];for(let y=0;y<H;y+=step){let n=0;for(let x=Math.floor(W*.07);x<W*.93;x+=step)if(dark(x,y)<200)n++;row.push(n>1)}
+  let best=[0,0],s=0;row.push(true);row.forEach((v,i)=>{if(v){if(i-s>best[1]-best[0])best=[s,i];s=i+1}});const top=best[0]*step/H,end=Math.min(1,best[1]*step/H),q=W/H,page=q>.66&&q<.76&&end-top>.45;
+  // Ausschnitt fürs Logo: bei einer ganzen Seite nur der Kopf
+  let x0=W,x1=0,y0=H,y1=0;const to=page&&top>.01?top*H:H;for(let y=0;y<to;y+=step)for(let x=0;x<W;x+=step)if(dark(x,y)<244){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
+  if(x1<=x0||y1<=y0)throw Error('Auf dieser Seite ist nichts zu sehen. Bitte eine andere Datei wählen.');x1=Math.min(W,x1+step);y1=Math.min(H,y1+step);
+  const buf=await (await new Promise(ok=>cv.toBlob(ok,'image/jpeg',.9))).arrayBuffer();
+  return{kind:page?'a4':'logo',buf,w:W,h:H,t:page?Math.round(Math.max(42,top*842+18)):120,b:page?Math.round(Math.max(42,(1-end)*842+20)):60,all:page,box:[x0/W,y0/H,(x1-x0)/W,(y1-y0)/H]}}

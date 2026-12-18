@@ -12,7 +12,7 @@ Gespeicherte Daten (localStorage, Schlüssel `regatta:…`) und alte Sicherungen
 
 ## Dateien
 - `index.html`: die ganze App
-- `einlesen.js`: liest Bootslisten (Excel, CSV, PDF, Foto), wird erst bei Bedarf geladen
+- `einlesen.js`: liest Bootslisten (Excel, CSV, PDF, Foto) und Briefpapier (PDF, Bild), wird erst bei Bedarf geladen
 - `ansagen-2.mp3`: alle gesprochenen Ansagen hintereinander, am Anfang ein Messton. Beginn und Länge jeder Ansage stehen in `index.html` (`CLIP`). Neue Aufnahmen bekommen eine neue Nummer im Dateinamen, auch in `sw.js` und `ANSF`, weil die Handys die Datei dauerhaft behalten. Fehlt eine Aufnahme, spricht die Stimme des Handys
 - `lib/`: pdf.js von Mozilla (Apache 2.0). Die Texterkennung für Fotos (Tesseract.js 5.1.1) kommt bei Bedarf von cdn.jsdelivr.net
 - `LIZENZEN.md`: Herkunft der Stimme und fremder Programmteile. Die Stimme darf nur nicht-kommerziell genutzt werden, der Hinweis unten in der App muss stehen bleiben
@@ -25,6 +25,7 @@ Gespeicherte Daten (localStorage, Schlüssel `regatta:…`) und alte Sicherungen
 - Nachrichten sind mit AES-GCM verschlüsselt. Kanalname und Schlüssel entstehen aus dem Teil des Links hinter dem #. Dieser Teil darf nie an einen Server gehen
 - Abgleich zwischen Handys der Leitung: eigener Kanal und Schlüssel, abgeleitet aus dem geheimen Teil des Leitungs-Links. Boote dürfen davon nichts lesen können
 - Steuermann und Crew werden nie übertragen (`n|`-Einträge nur lokal), Ergebnisse nie an die Boote
+- Das Briefpapier liegt nur auf dem Gerät (IndexedDB `regatta`, Eintrag `bogen`) und in der Sicherung. Es wird nie übertragen
 - Änderungen an Läufen und Booten immer über `saveRuns()` oder `saveBoats()` speichern, sonst kommen sie auf den anderen Handys nicht an. „Rückgängig“ immer über `undoable()`
 
 - Kurzer Code (acht Zeichen): folgt rechnerisch aus dem Regatta-Code (`shortOf`). Eine Antwort zählt nur, wenn sich daraus wieder derselbe kurze Code ergibt. Salz und Rundenzahl nie ändern, sonst gelten alte Codes nicht mehr
