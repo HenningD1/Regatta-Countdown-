@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#071a2c" media="(prefers-color-scheme:dark)">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-phb1rF7hsV480u0xi0HAp81mWHudUAR4pxt+sNgHpag=' 'sha256-bVE7bpY4OAP7uJVJi9d8UH4/Gf40Iuy3NSA9f5cUcd0=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/; worker-src 'self' blob:; style-src 'unsafe-inline'; img-src 'self' blob: data:; media-src blob:; font-src data:; manifest-src 'self'; connect-src 'self' blob: data: wss://public.cloud.shiftr.io wss://broker.hivemq.com:8884 wss://broker.emqx.io:8084 https://www.cloudflare.com https://ntfy.sh https://cdn.jsdelivr.net/npm/; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-phb1rF7hsV480u0xi0HAp81mWHudUAR4pxt+sNgHpag=' 'sha256-HYyeVOd2LL1UBv2LkmpnyrTO5hbeBuW3jzelzSZO4Ys=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/; worker-src 'self' blob:; style-src 'unsafe-inline'; img-src 'self' blob: data:; media-src blob:; font-src data:; manifest-src 'self'; connect-src 'self' blob: data: wss://public.cloud.shiftr.io wss://broker.hivemq.com:8884 wss://broker.emqx.io:8084 https://www.cloudflare.com https://ntfy.sh https://cdn.jsdelivr.net/npm/; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Regatta">
 <link rel="apple-touch-icon" href="icon.png"><link rel="icon" type="image/png" href="icon.png">
@@ -204,7 +204,9 @@ dialog>header button{background:none;width:48px;padding:0;flex:none}dialog>heade
 <button class="q" id="back" type="button" hidden>Zurück zum Zieleinlauf</button>
 <button class="go" id="k5" data-n="5" type="button" disabled>Start in 5 Minuten</button>
 <p>Oder Restzeit setzen</p>
-<div class="keys" id="keys"></div></div>
+<div class="keys" id="keys"></div>
+<p id="volh">Oder zur vollen Uhrzeit starten</p>
+<div class="keys three" id="voll" role="group" aria-labelledby="volh"><button type="button" data-w="0" disabled><b></b><span></span></button><button type="button" data-w="1" disabled><b></b><span></span></button><button type="button" data-w="2" disabled><b></b><span></span></button></div></div>
 
 <div class="grp" id="run" data-t="start" hidden>
 <fieldset id="pick" hidden><legend>Diese Läufe verschieben</legend><div id="pk1"></div><details id="pk2"><summary>Andere Tage</summary><div></div></details></fieldset>
@@ -1223,7 +1225,7 @@ module.exports = QRCode;
 M["index"]=module.exports})({});
 return M.index})();</script>
 <script>{
-const VERSION='V22',STAND='18.12.2026';   // bei jeder Änderung erhöhen, ebenso version.json und CHANGELOG.md
+const VERSION='V23',STAND='18.12.2026';   // bei jeder Änderung erhöhen, ebenso version.json und CHANGELOG.md
 const $=i=>document.getElementById(i),MIN=6e4,RACE=6*36e5;
 const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=/g,'');
 const un64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
@@ -1399,7 +1401,7 @@ setInterval(()=>{if(queue){if(!online())say('Noch nicht gesendet, kein Netz. Neu
 function status(){
   const net=online();$('net').className=net?'':'w';$('net').textContent=net?'Mit der Regatta verbunden':look().a?.t?'Kein Netz, der Countdown läuft weiter':'Kein Netz, neuer Versuch läuft …';
   $('clk').className=synced?'':'w';$('clk').textContent=synced?`Uhr abgeglichen, auf ${(Math.max(acc,10)/1000).toFixed(2).replace('.',',')} s genau`:syncing?'Uhr wird abgeglichen …':'Uhr nicht abgeglichen, es gilt die Handy-Uhr';
-  zstate();const ready=synced||!syncing;for(const b of document.querySelectorAll('[data-n],[data-m],#recall,#end,#fsb'))b.disabled=!ready}
+  zstate();const ready=synced||!syncing;for(const b of document.querySelectorAll('[data-n],[data-w],[data-m],#recall,#end,#fsb'))b.disabled=!ready}
 
 /* ---------- Mehrere Handys als Leitung ----------
    Alles zu Zieleinläufen, Booten und Wertung liegt zusätzlich als Liste einzelner Einträge vor: zm[Name] = [geändert um, Wert], null = gelöscht.
@@ -1951,7 +1953,7 @@ function draw(){
   $('p3').textContent=on?(past?'Start war '+when(a.t):date(a.t)):'';
   $('app').className=pz?.on?'pause':on&&!past&&r<=60?'last':'';red(on?ms:0);
   const fin=lead&&L.last!==null&&!prep,beg=lead&&(L.last===null||prep||L.soon);
-  $('fin').hidden=!fin;document.body.classList.toggle('race',fin&&!L.soon);$('back').hidden=!(prep&&L.last!==null);pauCard();$('begin').hidden=!beg||!!pz?.on;$('run').hidden=!lead||!!pz?.on||L.next===null||!beg&&!S.h;$('stop').hidden=!!S.h;$('fsx').hidden=!(ff&&!ff.b.length);$('fsb').textContent=ff&&ff.b.length?'Fehlstart ändern':'Fehlstart melden';$('sec').hidden=!L.soon;$('recall').hidden=L.last===null||L.lastNo<S.p.filter(started).length;
+  $('fin').hidden=!fin;document.body.classList.toggle('race',fin&&!L.soon);$('back').hidden=!(prep&&L.last!==null);pauCard();$('begin').hidden=!beg||!!pz?.on;voll();$('run').hidden=!lead||!!pz?.on||L.next===null||!beg&&!S.h;$('stop').hidden=!!S.h;$('fsx').hidden=!(ff&&!ff.b.length);$('fsb').textContent=ff&&ff.b.length?'Fehlstart ändern':'Fehlstart melden';$('sec').hidden=!L.soon;$('recall').hidden=L.last===null||L.lastNo<S.p.filter(started).length;
   const k=(S.p.length?`Lauf ${L.no}: `:'')+'Start in 5 Minuten';if($('k5').textContent!==k)$('k5').textContent=k;
   choose(L);const c0=chosen(L);$('shl').textContent=c0.length>1?`${c0.length} gewählte Läufe verschieben`:S.p.length>1&&c0.length?`Lauf ${c0[0]+1} verschieben`:'Start verschieben';
   if(c0.length&&$('nt').dataset.k!==S.p[c0[0]]+''){$('nt').dataset.k=S.p[c0[0]];$('nt').value=local(S.p[c0[0]])}
@@ -2027,6 +2029,12 @@ function setRun(i,t){
   for(let j=i+1;j<p.length;j++){const go=i===L.i?sel.has(j):day(S.p[j])===day(was),a=p[j];if(go)p[j]+=k;if(p[j]<p[j-1]+(go?5*MIN:1000))p[j]=p[j-1]+5*MIN;if(p[j]!==a)moved.push(j+1)}
   note=moved.length?` Lauf ${moved.join(', ').replace(/, (\d+)$/,' und $1')} ${moved.length>1?'rutschen':'rutscht'} mit.`:'';dirty=false;send(p)}
 for(const b of document.querySelectorAll('[data-n]'))b.onclick=()=>setRun(look().no-1,now()+b.dataset.n*MIN);
+// Die nächsten drei Uhrzeiten, die auf 5 Minuten glatt sind. Was in weniger als einer Minute wäre, wird übersprungen
+const glatt=i=>(Math.ceil((now()+MIN)/(5*MIN))+i)*5*MIN;
+function voll(){if(view!=='lead'||document.hidden||$('begin').hidden)return;for(const b of $('voll').children){const t=glatt(+b.dataset.w),x=hm(t),y=`in ${fmt(Math.ceil((t-now())/1000))} min`;b.dataset.um=t;
+  if(b.firstChild.textContent!==x){b.firstChild.textContent=x;b.setAttribute('aria-label',`Start um ${x} Uhr`)}if(b.lastChild.textContent!==y)b.lastChild.textContent=y}}
+setInterval(voll,1000);
+for(const b of $('voll').children){let d=0;b.onpointerdown=()=>d=+b.dataset.um;b.onclick=()=>{const t=d||+b.dataset.um;d=0;if(t-now()>5000)setRun(look().no-1,t);else voll()}}   // es gilt die Uhrzeit, die beim Antippen auf der Taste stand
 for(const b of document.querySelectorAll('[data-m]'))b.onclick=()=>shift(b.dataset.m*MIN);
 $('plus').onclick=()=>{const at=Math.round(now());change(()=>here().f.push({i:newId(at),at,name:''}));navigator.vibrate?.(40);if(snd)blip()};
 $('undoF').onclick=()=>{before?.();before=null;$('undoF').hidden=true};

@@ -1,5 +1,9 @@
 # Änderungen
 
+## V23 (18.12.2026)
+
+- Start zur vollen Uhrzeit: Drei neue Tasten zeigen die nächsten vollen fünf Minuten, um 1:23 Uhr also 1:25, 1:30 und 1:35. Darunter steht, wie lange es bis dahin noch ist. Was in weniger als einer Minute wäre, wird übersprungen
+
 ## V22 (18.12.2026)
 
 - Auch die Pause wird jetzt mit der neuen Stimme angesagt: Beginn mit Uhrzeit, Verlängerung und Ende
