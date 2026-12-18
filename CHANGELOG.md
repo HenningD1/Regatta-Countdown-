@@ -1,5 +1,12 @@
 # Änderungen
 
+## V22 (18.12.2026)
+
+- Auch die Pause wird jetzt mit der neuen Stimme angesagt: Beginn mit Uhrzeit, Verlängerung und Ende
+- Vier leise Knackser am Anfang von Aufnahmen entfernt
+- Mitteilungen bleiben auch auf Android alle stehen, damit man den Verlauf sieht. Auf dem iPhone war das schon so
+- Hinweis zur Herkunft der Stimme ganz unten in der App, Einzelheiten in `LIZENZEN.md`
+
 ## V21 (18.12.2026)
 
 - Neue Stimme: Restzeiten, neue Startzeiten, Fehlstart und die vorbereiteten Nachrichten sind jetzt aufgenommen und klingen auf jedem Handy gleich
