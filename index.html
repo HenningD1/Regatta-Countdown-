@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#071a2c" media="(prefers-color-scheme:dark)">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-6+xqAeOlTnpjREsQyZLXVxj45qA7X5UysL180GTZxCw=' 'sha256-phb1rF7hsV480u0xi0HAp81mWHudUAR4pxt+sNgHpag=' 'sha256-6qabXrjaJkcM4LBI4lVwbWE0WkFUxS3SXn7GBLwCO1k=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/; worker-src 'self' blob:; style-src 'unsafe-inline'; img-src 'self' blob: data:; media-src blob:; font-src data:; manifest-src 'self'; connect-src 'self' blob: data: wss://public.cloud.shiftr.io wss://broker.hivemq.com:8884 wss://broker.emqx.io:8084 https://www.cloudflare.com https://ntfy.sh https://cdn.jsdelivr.net/npm/; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-6+xqAeOlTnpjREsQyZLXVxj45qA7X5UysL180GTZxCw=' 'sha256-phb1rF7hsV480u0xi0HAp81mWHudUAR4pxt+sNgHpag=' 'sha256-URJ6ka79eB5nEU9FwhjFVU+elJjN+c9mEeWQuTHK/Mo=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/; worker-src 'self' blob:; style-src 'unsafe-inline'; img-src 'self' blob: data:; media-src blob:; font-src data:; manifest-src 'self'; connect-src 'self' blob: data: wss://public.cloud.shiftr.io wss://broker.hivemq.com:8884 wss://broker.emqx.io:8084 https://www.cloudflare.com https://ntfy.sh https://cdn.jsdelivr.net/npm/; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Regatta">
 <link rel="apple-touch-icon" href="icon.png"><link rel="icon" type="image/png" href="icon.png">
@@ -247,7 +247,7 @@ dialog>header button{background:none;width:48px;padding:0;flex:none}dialog>heade
 <p class="sub" id="tmp"></p>
 <button class="q" id="tmgo" type="button">Kurzbefehl einrichten</button></div>
 <div class="grp" id="lockp"><button class="q" id="lock" type="button" aria-pressed="false">Auf dem Sperrbildschirm anzeigen</button>
-<p class="sub">Countdown, Signale und Meldungen laufen dann auch bei gesperrtem Handy weiter. Andere Musik hält dabei an.</p></div></section>
+<p class="sub">Countdown, Signale und Meldungen laufen dann auch bei gesperrtem Handy weiter. Andere Musik hält dabei an. Schalte die Anzeige hier aus, bevor du die App schließt.</p><p class="sub" id="lockh" hidden>Die App wurde geschlossen, während die Anzeige lief. Reagiert der Player oben am Bildschirm nicht mehr, starte die Anzeige hier neu. Danach kannst du sie wieder beenden.</p></div></section>
 <p id="off" role="status" data-t="start" hidden></p><button class="q" id="wahl" type="button" data-t="start" hidden>Andere Regatta wählen</button>
 <div id="st" data-v="lead boat" data-t="start club" hidden><span id="net" class="w">Verbinde …</span><span id="clk" class="w">Uhr wird abgeglichen …</span><span id="zst" hidden></span></div>
 <div id="upd" hidden><span id="updt"></span><button type="button" id="updgo">Jetzt laden</button></div>
@@ -1272,7 +1272,7 @@ module.exports = QRCode;
 M["index"]=module.exports})({});
 return M.index})();</script>
 <script>{
-const VERSION='V25',STAND='18.12.2026';   // bei jeder Änderung erhöhen, ebenso version.json und CHANGELOG.md
+const VERSION='V26',STAND='18.12.2026';   // bei jeder Änderung erhöhen, ebenso version.json und CHANGELOG.md
 const $=i=>document.getElementById(i),MIN=6e4,RACE=6*36e5;
 const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=/g,'');
 const un64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
@@ -1592,16 +1592,22 @@ function tune(){   // Spur auf die gemeinsame Uhr schieben. Das Springen selbst 
   if(!lk||lk.paused||!lkNear)return;const w=(now()-lkBase)/1000,e=w-lk.currentTime;if(Math.abs(e)<.025||lkTry>4)return;
   lkTry++;lkLag=Math.min(.6,Math.max(-.2,lkLag+e));lk.currentTime=Math.max(0,w+lkLag);setTimeout(tune,500)}
 function position(){if(!('mediaSession'in navigator))return;try{const p=lkPos;p?navigator.mediaSession.setPositionState({duration:p.duration,playbackRate:1,position:Math.min(p.duration,Math.max(0,(now()-p.from)/1000))}):navigator.mediaSession.setPositionState()}catch{}}
-function lockShow(){const on=locked();$('lock').setAttribute('aria-pressed',on);$('lock').textContent=on?'Sperrbildschirm-Anzeige läuft, beenden':lkOn?'Sperrbildschirm-Anzeige fortsetzen':'Auf dem Sperrbildschirm anzeigen'}
-function lockOff(){lkOn=false;lockKey='';const a=lk;lk=null;if(a){a.pause();if(a.src.startsWith('blob:'))URL.revokeObjectURL(a.src);a.remove()}if('mediaSession'in navigator){navigator.mediaSession.metadata=null;try{navigator.mediaSession.setPositionState()}catch{}}lockShow()}
+function lockShow(){const on=locked();if('mediaSession'in navigator)navigator.mediaSession.playbackState=on?'playing':lkOn?'paused':'none';$('lock').setAttribute('aria-pressed',on);const t=store.get('player')||0,tot=!lkOn&&Date.now()-t<12*36e5;$('lockh').hidden=!tot;$('lock').textContent=on?'Sperrbildschirm-Anzeige läuft, beenden':tot?'Sperrbildschirm-Anzeige neu starten':lkOn?'Sperrbildschirm-Anzeige fortsetzen':'Auf dem Sperrbildschirm anzeigen'}
+function lockOff(){lkOn=false;store.set('player',0);lockKey='';cue=[];const a=lk;lk=null;if(a){const u=a.src;a.onpause=a.onended=a.onplaying=a.onseeked=a.onerror=null;a.pause();a.removeAttribute('src');a.load();if(u.startsWith('blob:'))URL.revokeObjectURL(u);a.remove()}   // ohne Quelle und load() bleibt beim iPhone ein toter Player in der Dynamic Island stehen
+  if('mediaSession'in navigator){navigator.mediaSession.metadata=null;navigator.mediaSession.playbackState='none';for(const k of['play','pause'])try{navigator.mediaSession.setActionHandler(k,null)}catch{}try{navigator.mediaSession.setPositionState()}catch{}}lockShow()}
 $('lock').onclick=()=>{
   if(locked())return lockOff();
   if(!lk){lk=document.createElement('audio');lk.hidden=true;document.body.append(lk);const a=lk;
     a.onplaying=()=>{if(!lkTry){lkTry=1;setTimeout(tune,300)}position();lockShow()};
-    a.onseeked=position;a.onpause=()=>{if(!a.ended)lockShow()};a.onended=()=>{lockKey='';lockTrack()};
+    a.onerror=()=>{if(lk===a&&a.src)lkStuck()};a.onseeked=position;a.onpause=()=>{if(!a.ended)lockShow()};a.onended=()=>{lockKey='';lockTrack()};
     if('mediaSession'in navigator)for(const[k,f]of[['play',()=>{lockKey='';lockTrack()}],['pause',()=>a.pause()],['seekbackward',null],['seekforward',null],['seekto',null],['previoustrack',null],['nexttrack',null]])try{navigator.mediaSession.setActionHandler(k,f)}catch{}}
-  lkOn=true;lockKey='';if(!snd)setSnd(true);else{wake().catch(()=>{});lockTrack()}
+  lkOn=true;store.set('player',Date.now());lockKey='';if(!snd)setSnd(true);else{wake().catch(()=>{});lockTrack()}
   if('Notification'in window&&Notification.permission==='default')try{Notification.requestPermission()?.catch?.(()=>{})}catch{}};
+// Bleibt die Wiedergabe stehen, obwohl sie laufen soll, wird sie neu aufgebaut. Hilft das dreimal nicht, geht sie ehrlich aus
+let lkSeen=-1,lkSame=0,lkFix=0;
+function lkStuck(){if(++lkFix>3){lockOff();say('Die Anzeige auf dem Sperrbildschirm ist stehen geblieben. Bitte schalte sie noch einmal ein.',12000);return}lockKey='';lockTrack()}
+setInterval(()=>{if(!locked()||lk.seeking){lkSame=0;return}if(lk.currentTime!==lkSeen){if(lkSame===0)lkFix=0;lkSeen=lk.currentTime;lkSame=0;return}if(++lkSame>=2){lkSame=0;lkStuck()}},3000);
+addEventListener('pagehide',()=>{if(lk&&!document.hidden)lockOff()});   // Neuladen oder Verlassen der Seite, nicht das Sperren des Handys
 // Zweite Möglichkeit, nur auf iPhone und iPad: Apples eigener Timer, gestellt über einen Kurzbefehl namens „Regatta-Timer“
 const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1;
 let tmFor=0;
@@ -2184,12 +2190,12 @@ async function news(){if(document.hidden||Date.now()-looked<6e5)return;looked=Da
     if(/^V\d+$/.test(v)&&+v.slice(1)>+VERSION.slice(1)){$('updt').textContent=`Neue Version ${v} ist da.`;$('upd').hidden=false}}catch{}}
 // Der Knopf zeigt sein Ergebnis selbst. Gibt es etwas Neues, lädt der nächste Tipp die neue Version
 let newer3=false,vT;
-$('vchk').onclick=async()=>{const b=$('vchk');if(newer3)return location.reload();clearTimeout(vT);b.disabled=true;b.textContent='Suche …';let t;
+$('vchk').onclick=async()=>{const b=$('vchk');if(newer3){if(lk)lockOff();return location.reload()}clearTimeout(vT);b.disabled=true;b.textContent='Suche …';let t;
   try{const v=(await limit(8000,signal=>fetch('version.json?'+Date.now(),{cache:'no-store',signal}).then(r=>r.json()))).version;if(!/^V\d+$/.test(v))throw 0;
     newer3=+v.slice(1)>+VERSION.slice(1);t=newer3?`${v} ist da. Jetzt laden`:`${VERSION} ist die neueste Version`;if(newer3)navigator.serviceWorker?.getRegistration().then(r=>r?.update()).catch(()=>{})}
   catch{t='Kein Netz. Noch einmal versuchen'}
   b.disabled=false;b.textContent=t;if(!newer3)vT=setTimeout(()=>b.textContent='Nach neuer Version suchen',6000)};
-$('updgo').onclick=()=>location.reload();
+$('updgo').onclick=()=>{if(lk)lockOff();location.reload()};
 if('serviceWorker'in navigator&&isSecureContext)navigator.serviceWorker.register('sw.js').catch(()=>{});   // damit die Seite auch ohne Netz startet
 const runRows=(x,no)=>ranked(x).map(e=>[x.title,no,day(x.start),clockSync(x.start).slice(0,8),e.i,e.n,e.m,e.w,e.c2,clockSync(x.start+e.ms).slice(0,8),dur(e.ms),e.y||'',dur(e.c*100),e.place,pt(e.pts)]).concat(outs(x).map(z=>[x.title,no,day(x.start),clockSync(x.start).slice(0,8),'',z.n,z.m,z.w,z.c2,'',z.ms?dur(z.ms):'',z.y||'','',ST[z.st][0],'']));
 const runCols=['Regatta','Lauf','Datum','Start','Einlauf Nr.','Segelnummer oder Name','Name','Crew','Bootsklasse','Zieleinlauf','Gesegelte Zeit','Yardstick','Berechnete Zeit','Platz','Punkte'];
@@ -2420,9 +2426,10 @@ function farbe(){const f=store.get('farbe')||'',e=document.documentElement,[a,b]
 for(const i of $('frb').querySelectorAll('input'))i.onchange=()=>{store.set('farbe',i.value);farbe()};
 farbe();addEventListener('storage',e=>{if(e.key==='regatta:farbe')farbe()});
 /* ---------- Tastatur ----------
-   Auf dem iPhone schiebt die offene Tastatur die ganze Seite nach oben. Der Streifen hinter der Uhrzeit-Leiste und offene Fenster wandern deshalb mit. */
+   Auf dem iPhone schiebt die offene Tastatur die ganze Seite nach oben. Der Streifen hinter der Uhrzeit-Leiste und offene Fenster wandern deshalb mit,
+   aber nur dann: Beim Wischen über das Ende der Seite hinaus meldet das iPhone ebenfalls eine Verschiebung, da bleibt der Streifen stehen. */
 const vv=window.visualViewport;
-function tasten(){if(!vv)return;const e=document.documentElement,kb=vv.scale<1.05&&innerHeight-vv.height>120,y=vv.scale<1.05?Math.max(0,vv.offsetTop):0;$('cap').style.transform=y?`translateY(${y}px)`:'';e.classList.toggle('kb',kb);e.style.setProperty('--vt',y+'px');e.style.setProperty('--vh',vv.height+'px')}
+function tasten(){if(!vv)return;const e=document.documentElement,kb=vv.scale<1.05&&Math.max(innerHeight,e.clientHeight)-vv.height>120,y=kb?Math.max(0,vv.offsetTop):0;$('cap').style.transform=y?`translateY(${y}px)`:'';e.classList.toggle('kb',kb);e.style.setProperty('--vt',y+'px');e.style.setProperty('--vh',vv.height+'px')}
 vv?.addEventListener('resize',tasten);vv?.addEventListener('scroll',tasten);
 let seit=Date.now();
 function netz(){const t=online()?synced||syncing?'':'Die Uhr ist noch nicht abgeglichen, es gilt die Uhr dieses Handys.':'Kein Netz. Der Countdown läuft weiter, neue Startzeiten kommen erst mit Netz.',e=$('off');e.hidden=view!=='boat'||!t||Date.now()-seit<6000;if(e.textContent!==t)e.textContent=t}
@@ -2448,7 +2455,7 @@ async function boot(){
   else if(/^[\w-]{16}$/.test(h)){code=h;view='boat'}
   else if(h)say('Dieser Link ist unvollständig. Bitte noch einmal vollständig kopieren.',0);
   for(const e of document.querySelectorAll('[data-v]'))e.hidden=!e.dataset.v.split(' ').includes(view);
-  $('snd').hidden=view==='home';$('son').hidden=view!=='boat'||snd;for(const i of['ueb','msg','run','fin','plist','log','kl','off','wahl'])$(i).hidden=true;go('start');tmFor=0;lockWay();korbShow();if(view!=='home'&&talk)voice();
+  $('snd').hidden=view==='home';$('son').hidden=view!=='boat'||snd;for(const i of['ueb','msg','run','fin','plist','log','kl','off','wahl'])$(i).hidden=true;go('start');tmFor=0;lockWay();lockShow();korbShow();if(view!=='home'&&talk)voice();
   if(view==='home'){boats=[];klassen=[];fern=[];mrShow(1);joinCard();news();heim();return}
   const mine=code,[w,kz]=await Promise.all([keys(),short(code)]);if(mine!==code)return;kt=kz.t;kx=kz.x;ks=kz.s;$('kz').hidden=false;$('kz').children[1].textContent=nice(ks);box=w.k;topic=w.t;sealed={m:'',x:''};job={m:''};
   // Regatten aus der Zeit vor V09: die alte, lesbare Nachricht auf den Servern löschen

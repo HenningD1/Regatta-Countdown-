@@ -1,5 +1,11 @@
 # Änderungen
 
+## V26 (18.12.2026)
+
+- Behoben: Beim Wischen bis ans Ende einer Seite rutschte der dunkle Streifen hinter der Uhrzeit-Leiste ins Bild. Er bleibt jetzt stehen und wandert nur noch bei offener Tastatur mit
+- Anzeige auf dem Sperrbildschirm: Beim Ausschalten, beim Wechsel der Regatta und vor dem Laden einer neuen Version wird der Player vollständig beendet. Bleibt er stehen, merkt die App das und startet ihn neu
+- Wurde die App geschlossen, während der Player lief, bietet sie beim nächsten Öffnen einen Neustart an
+
 ## V25 (18.12.2026)
 
 - Segler-App mit zwei Seiten, „Start“ und „Regatta“. Auf der Seite „Regatta“ stehen alle eigenen Regatten mit Code und Datum, ein Tipp wechselt hin und her. Ein grüner Punkt zeigt, wo heute gesegelt wird, vom ersten Start bis „Regatta beenden“. Der Code steht auch klein unter dem Namen oben
